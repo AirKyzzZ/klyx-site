@@ -144,4 +144,46 @@ export const CONTENT_RESULTS = [
   { key: "scene", views: 924, followers: 96 },
 ] as const;
 
+export const CONTENT_CHANNELS = [
+  { key: "linkedin", color: "#0A66C2" },
+  { key: "instagram", color: "#E4405F" },
+  { key: "x", color: null },
+  { key: "tiktok", color: null },
+  { key: "youtube", color: "#FF0000" },
+  { key: "xiaohongshu", color: "#FF2442" },
+] as const;
+
+export const CONTENT_LANGUAGES = [
+  {
+    key: "fr",
+    flag: "fr",
+    name: "Français",
+    hook: "J'ai 20 ans, je suis encore en école, et la startup sur laquelle je bosse fait 12\u00a0000\u00a0€ de revenu récurrent par mois.",
+  },
+  {
+    key: "en",
+    flag: "gb",
+    name: "English",
+    hook: "I'm 20, still in school, and the startup I work on makes €12,000 in monthly recurring revenue.",
+  },
+  {
+    key: "zh",
+    flag: "cn",
+    name: "中文",
+    hook: "我20岁，还在上学，而我参与的这家创业公司，每月经常性收入已经达到1.2万欧元。",
+  },
+  {
+    key: "es",
+    flag: "es",
+    name: "Español",
+    hook: "Tengo 20 años, sigo estudiando y la startup en la que trabajo factura 12.000\u00a0€ de ingresos recurrentes al mes.",
+  },
+  {
+    key: "de",
+    flag: "de",
+    name: "Deutsch",
+    hook: "Ich bin 20, studiere noch, und das Startup, an dem ich arbeite, macht 12.000\u00a0€ wiederkehrenden Umsatz im Monat.",
+  },
+] as const;
+
 export const PIPELINE_STEPS = ["voice", "draft", "review", "publish"] as const;

@@ -11,10 +11,19 @@ import {
   CONTENT_SLIDES,
 } from "@/lib/offer-block-data";
 
+import { BrandIcon } from "./brand-icons";
 import { PhoneFrame } from "./phone-frame";
 import { ReelVideo } from "./reel-video";
 
 import "./content.css";
+
+const HERO_PLATFORMS = [
+  { brand: "instagram", color: "#E4405F" },
+  { brand: "tiktok", color: null },
+  { brand: "youtube", color: "#FF0000" },
+] as const;
+
+const HERO_FLAGS = ["fr", "gb", "cn"] as const;
 
 export async function ContentHeroShowcase({
   locale,
@@ -49,6 +58,21 @@ export async function ContentHeroShowcase({
               {t("reelTag")}
             </span>
           </PhoneFrame>
+          <div
+            role="img"
+            aria-label={t("platforms")}
+            className="cx-float-slow border-line bg-surface-1 shadow-float absolute top-[62%] -right-5 z-10 flex flex-col gap-1.5 rounded-full border p-1.5"
+          >
+            {HERO_PLATFORMS.map(({ brand, color }) => (
+              <span
+                key={brand}
+                className="bg-surface-2 text-text flex size-8 items-center justify-center rounded-full"
+                style={color ? { color } : undefined}
+              >
+                <BrandIcon brand={brand} className="size-4" />
+              </span>
+            ))}
+          </div>
         </div>
 
         <div
@@ -71,6 +95,10 @@ export async function ContentHeroShowcase({
                 {t("postRole")}
               </p>
             </div>
+            <BrandIcon
+              brand="linkedin"
+              className="ml-auto size-[18px] shrink-0 self-start text-[#0A66C2]"
+            />
           </div>
           <p className="text-text-2 mt-3 line-clamp-4 text-[0.8125rem] leading-[1.45]">
             {t("postExcerpt")}
@@ -107,6 +135,26 @@ export async function ContentHeroShowcase({
           </div>
           <span className="bg-surface-1 border-line text-text-2 shadow-panel absolute -right-3 -bottom-3 rounded-full border px-2 py-0.5 text-[0.6875rem] font-medium">
             {t("slideTag")}
+          </span>
+          <span
+            role="img"
+            aria-label={t("languages")}
+            className="bg-surface-1 border-line shadow-float absolute -top-4 -right-16 flex items-center gap-1 rounded-full border py-1 pr-2.5 pl-1.5"
+          >
+            {HERO_FLAGS.map((flag) => (
+              <Image
+                key={flag}
+                src={`/content/flags/${flag}.svg`}
+                alt=""
+                width={20}
+                height={15}
+                unoptimized
+                className="h-[15px] w-5 rounded-[3px] object-cover shadow-[0_0_0_1px_rgb(0_0_0/0.08)]"
+              />
+            ))}
+            <span className="text-text-2 ml-1 text-[0.6875rem] font-semibold">
+              FR · EN · 中文
+            </span>
           </span>
         </div>
 

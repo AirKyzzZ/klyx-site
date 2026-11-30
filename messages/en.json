@@ -1459,7 +1459,9 @@
       "impressions": "{count} impressions",
       "slideAlt": "Carousel slide: an AI agent tried to run CiteMe without the dashboard",
       "slideTag": "Carousel",
-      "approved": "Approved by you"
+      "approved": "Approved by you",
+      "platforms": "Published on LinkedIn, Instagram, TikTok and YouTube",
+      "languages": "In French, English and Chinese"
     },
     "pipeline": {
       "title": "From voice note to published post.",
@@ -1580,6 +1582,39 @@
       "disclosure": {
         "title": "What we don't do",
         "body": "Nothing is published without your approval. No generated voice or face without your written consent, and any video with a generated voice is labelled as such. No bought followers, no fake comments."
+      }
+    },
+    "channels": {
+      "title": "One idea, every network, several languages.",
+      "intro": "The same idea becomes a LinkedIn post, an Instagram carousel, a TikTok video or a YouTube Short. And if your clients are abroad, we rewrite it in their language, not word for word.",
+      "platformsTitle": "Networks",
+      "languagesTitle": "Languages",
+      "note": "Every version goes through your approval before it is published, like everything else. Other languages are available on request.",
+      "items": {
+        "linkedin": {
+          "name": "LinkedIn",
+          "formats": "Posts, carousels, videos"
+        },
+        "instagram": {
+          "name": "Instagram",
+          "formats": "Reels, carousels"
+        },
+        "x": {
+          "name": "X",
+          "formats": "Posts, threads"
+        },
+        "tiktok": {
+          "name": "TikTok",
+          "formats": "Short videos"
+        },
+        "youtube": {
+          "name": "YouTube",
+          "formats": "Shorts"
+        },
+        "xiaohongshu": {
+          "name": "RedNote",
+          "formats": "Notes and videos, in Chinese"
+        }
       }
     },
     "results": {
