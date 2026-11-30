@@ -1365,7 +1365,7 @@
   },
   "content": {
     "hero": {
-      "title": "Création de contenu IA pour dirigeants : LinkedIn et vidéo, dans votre voix.",
+      "title": "Création de contenu IA pour dirigeants : LinkedIn et vidéo, dans votre voix.",
       "subtitle": "Vous savez que LinkedIn vous amène des clients, mais vous n'avez pas le temps d'écrire. Des agents IA rédigent à partir de ce que vous vivez, on relit, et rien ne part sans votre accord.",
       "duration": "Premiers posts en 1 semaine",
       "note": "Mise en place à {contentSetupPrice}, une fois. 3 mois minimum, puis 30 jours de préavis."
@@ -1450,6 +1450,94 @@
         }
       }
     },
+    "showcase": {
+      "reelLabel": "Vidéo courte montée par Klyx à partir de rushes filmés au téléphone",
+      "reelTag": "Vidéo · 20 s",
+      "postAuthor": "Maxime Mansiet",
+      "postRole": "Fondateur de Klyx",
+      "postExcerpt": "J'ai 20 ans, je suis encore en école, et la startup sur laquelle je bosse fait 12 000 € de revenu récurrent par mois.",
+      "impressions": "{count} impressions",
+      "slideAlt": "Slide de carrousel : un agent IA a essayé de piloter CiteMe sans le dashboard",
+      "slideTag": "Carrousel",
+      "approved": "Validé par vous"
+    },
+    "pipeline": {
+      "title": "De la note vocale au post publié.",
+      "intro": "Quatre étapes, dont une seule vous demande quelque chose : valider. Le reste tourne pendant que vous travaillez.",
+      "steps": {
+        "voice": {
+          "label": "Vous",
+          "title": "Une idée en 2 minutes",
+          "body": "Une note vocale, un lien ou une photo de chantier. Pas besoin de rédiger.",
+          "duration": "1:42"
+        },
+        "draft": {
+          "label": "Les agents",
+          "title": "Un brouillon dans votre voix",
+          "body": "Les agents rédigent à partir de votre guide de voix et de vos anciens textes."
+        },
+        "review": {
+          "label": "Klyx",
+          "title": "Une relecture humaine",
+          "body": "On vérifie les faits, le ton, et on retire les tournures qui sentent l'IA.",
+          "checks": {
+            "voice": "Votre ton",
+            "facts": "Chiffres vérifiés",
+            "ai": "Tournures IA retirées"
+          }
+        },
+        "publish": {
+          "label": "Vous",
+          "title": "Vous validez, c'est publié",
+          "body": "Un clic pour valider. Le post part au créneau prévu, depuis un outil à votre nom.",
+          "when": "Mardi, 8 h 30",
+          "where": "LinkedIn · programmé",
+          "status": "Publié"
+        }
+      }
+    },
+    "formats": {
+      "title": "Ce que ça donne, en vrai.",
+      "intro": "Ces exemples ne sont pas des maquettes : ce sont des contenus produits avec cette méthode pour le compte du fondateur et de CiteMe.",
+      "tabs": {
+        "post": "Post LinkedIn",
+        "carousel": "Carrousel",
+        "video": "Vidéo courte"
+      },
+      "post": {
+        "author": "Maxime Mansiet",
+        "role": "Fondateur de Klyx",
+        "time": "9 oct. 2026",
+        "paragraphs": {
+          "a": "J'ai 20 ans, je suis encore en école, et la startup sur laquelle je bosse fait 12 000 € de revenu récurrent par mois.",
+          "b": "À l'école, ce n'est pas vraiment un sujet.",
+          "c": "Le chemin par défaut est tracé : une alternance en ESN, puis un CDI. Quelques profs évoquent l'entrepreneuriat, mais ça reste une parenthèse. Personne ne te pousse à essayer.",
+          "d": "J'ai plus appris en livrant à des gens qui paient qu'avec n'importe quel projet noté."
+        },
+        "more": "… voir plus",
+        "less": "Voir moins",
+        "impressions": "{count} impressions",
+        "caption": "Un post écrit à partir d'une note vocale, publié tel quel après validation."
+      },
+      "carousel": {
+        "caption": "Des carrousels à vos couleurs, générés à partir d'un modèle et de vos chiffres.",
+        "prev": "Slide précédente",
+        "next": "Slide suivante",
+        "slides": {
+          "timeline": "Un agent IA a essayé de piloter CiteMe sans le dashboard",
+          "flow": "Pour aller au-delà du score, il faut l'interface web",
+          "montage": "12 000 € de revenu récurrent par mois, photo du bureau"
+        }
+      },
+      "video": {
+        "caption": "Montées à partir de rushes filmés au téléphone : coupes, sous-titres, schémas animés.",
+        "items": {
+          "agents": "40 agents IA, un seul goulot",
+          "podcast": "Mon agent me fait des podcasts",
+          "byd": "BYD s'installe en France"
+        }
+      }
+    },
     "block": {
       "title": "Une semaine de contenu, avant publication.",
       "intro": "Ce que vous recevez chaque lundi : les contenus de la semaine, prêts à relire. C'est un exemple type, pas un client.",
@@ -1484,12 +1572,28 @@
             "source": "Appel mensuel"
           }
         },
-        "summary": "{total} contenus, dont {review} à valider. Environ 20 minutes de votre côté."
+        "summary": "{total} contenus, dont {review} à valider. Environ 20 minutes de votre côté.",
+        "approve": "Valider",
+        "pending": "{review} contenu(s) à valider. Cliquez pour essayer.",
+        "done": "Tout est validé. Les contenus partent aux créneaux prévus."
       },
       "disclosure": {
         "title": "Ce qu'on ne fait pas",
         "body": "Rien n'est publié sans votre accord. Pas de voix ni de visage générés sans votre accord écrit, et toute vidéo avec une voix générée est signalée comme telle. Pas d'achat d'abonnés, pas de faux commentaires."
       }
+    },
+    "results": {
+      "title": "On écrit pour gagner des clients, pas des vues.",
+      "intro": "Sur douze mois du compte LinkedIn du fondateur, les vues et les abonnés gagnés n'étaient presque pas liés. Le post le plus vu n'est pas celui qui a le plus rapporté.",
+      "metrics": {
+        "views": "Vues",
+        "followers": "Abonnés gagnés en 3 jours"
+      },
+      "rows": {
+        "viral": "Le post le plus vu",
+        "scene": "Un récit de conférence"
+      },
+      "note": "Chiffres réels du compte LinkedIn de Maxime Mansiet, export LinkedIn sur 12 mois. C'est pour ça que le rapport mensuel suit les abonnés et les demandes, pas seulement les vues."
     },
     "pricing": {
       "title": "Combien coûte la création de contenu IA ?",

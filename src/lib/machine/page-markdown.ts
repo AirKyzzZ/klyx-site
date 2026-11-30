@@ -34,6 +34,9 @@ import {
   AUDIT_COLUMNS,
   AUTOMATION_EXAMPLES,
   CONTENT_QUEUE,
+  CONTENT_REELS,
+  CONTENT_RESULTS,
+  CONTENT_SLIDES,
   contentReviewCount,
   FDE_DEFINITION_SLUG,
   formatDay,
@@ -44,6 +47,7 @@ import {
   getLighthouseProof,
   LIGHTHOUSE_KEYS,
   pageSpeedUrl,
+  PIPELINE_STEPS,
 } from "@/lib/offer-block-data";
 import { type OfferPageConfig, offerPages } from "@/lib/offer-pages";
 import { OFFER_POST_SLUGS, PRICING_POST_SLUG } from "@/lib/related-content";
@@ -522,6 +526,30 @@ function blockMarkdown(
       ];
     case "content-review":
       return [
+        `## ${t("pipeline.title")}`,
+        t("pipeline.intro"),
+        list(
+          PIPELINE_STEPS.map((step) =>
+            labelled(
+              locale,
+              t(`pipeline.steps.${step}.title`),
+              t(`pipeline.steps.${step}.body`),
+            ),
+          ),
+        ),
+        `## ${t("formats.title")}`,
+        t("formats.intro"),
+        `### ${t("formats.tabs.post")}`,
+        messageStrings(t, "formats.post.paragraphs").join("\n\n"),
+        t("formats.post.caption"),
+        `### ${t("formats.tabs.carousel")}`,
+        list(
+          CONTENT_SLIDES.map(({ key }) => t(`formats.carousel.slides.${key}`)),
+        ),
+        t("formats.carousel.caption"),
+        `### ${t("formats.tabs.video")}`,
+        list(CONTENT_REELS.map(({ key }) => t(`formats.video.items.${key}`))),
+        t("formats.video.caption"),
         `## ${t("block.title")}`,
         t("block.intro"),
         `### ${t("block.card.client")} (${t("block.card.label")})`,
@@ -533,6 +561,15 @@ function blockMarkdown(
         ),
         t("block.card.summary", contentReviewCount()),
         ...card(t, "block.disclosure"),
+        `## ${t("results.title")}`,
+        t("results.intro"),
+        list(
+          CONTENT_RESULTS.map(
+            (row) =>
+              `${t(`results.rows.${row.key}`)} : ${row.views} ${t("results.metrics.views").toLowerCase()}, ${row.followers} ${t("results.metrics.followers").toLowerCase()}`,
+          ),
+        ),
+        t("results.note"),
       ];
   }
 }

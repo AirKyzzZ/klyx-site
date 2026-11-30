@@ -9,6 +9,7 @@ export function OfferPageHero({
   subtitle,
   actions,
   aside,
+  wideAside = false,
   children,
   className,
 }: {
@@ -16,6 +17,7 @@ export function OfferPageHero({
   subtitle: string;
   actions?: ReactNode;
   aside?: ReactNode;
+  wideAside?: boolean;
   children?: ReactNode;
   className?: string;
 }) {
@@ -26,7 +28,11 @@ export function OfferPageHero({
           className={cn(
             "grid gap-10",
             aside &&
+              !wideAside &&
               "lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end lg:gap-16",
+            aside &&
+              wideAside &&
+              "lg:grid-cols-[minmax(0,1fr)_460px] lg:items-center lg:gap-12",
           )}
         >
           <div className="flex flex-col">

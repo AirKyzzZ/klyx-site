@@ -1450,6 +1450,94 @@
         }
       }
     },
+    "showcase": {
+      "reelLabel": "Short video edited by Klyx from phone footage",
+      "reelTag": "Video · 20 s",
+      "postAuthor": "Maxime Mansiet",
+      "postRole": "Founder of Klyx",
+      "postExcerpt": "I'm 20, still in school, and the startup I work on makes €12,000 in monthly recurring revenue.",
+      "impressions": "{count} impressions",
+      "slideAlt": "Carousel slide: an AI agent tried to run CiteMe without the dashboard",
+      "slideTag": "Carousel",
+      "approved": "Approved by you"
+    },
+    "pipeline": {
+      "title": "From voice note to published post.",
+      "intro": "Four steps, and only one asks anything of you: approving. The rest runs while you work.",
+      "steps": {
+        "voice": {
+          "label": "You",
+          "title": "An idea in 2 minutes",
+          "body": "A voice note, a link or a photo from the job. No writing needed.",
+          "duration": "1:42"
+        },
+        "draft": {
+          "label": "The agents",
+          "title": "A draft in your voice",
+          "body": "The agents write from your voice guide and your past writing."
+        },
+        "review": {
+          "label": "Klyx",
+          "title": "A human review",
+          "body": "We check the facts and the tone, and strip out phrasing that reads as AI.",
+          "checks": {
+            "voice": "Your tone",
+            "facts": "Numbers checked",
+            "ai": "AI phrasing removed"
+          }
+        },
+        "publish": {
+          "label": "You",
+          "title": "You approve, it goes out",
+          "body": "One click to approve. The post goes out at its slot, from a tool in your name.",
+          "when": "Tuesday, 8:30 am",
+          "where": "LinkedIn · scheduled",
+          "status": "Published"
+        }
+      }
+    },
+    "formats": {
+      "title": "What it looks like, for real.",
+      "intro": "These are not mock-ups: they are pieces produced with this method for the founder's own accounts and for CiteMe.",
+      "tabs": {
+        "post": "LinkedIn post",
+        "carousel": "Carousel",
+        "video": "Short video"
+      },
+      "post": {
+        "author": "Maxime Mansiet",
+        "role": "Founder of Klyx",
+        "time": "9 Oct 2026",
+        "paragraphs": {
+          "a": "I'm 20, still in school, and the startup I work on makes €12,000 in monthly recurring revenue.",
+          "b": "At school, it barely comes up.",
+          "c": "The default path is set: a work-study job at an IT services firm, then a permanent contract. A few teachers mention entrepreneurship, but it stays a footnote. Nobody pushes you to try.",
+          "d": "I learned more shipping to people who pay than from any graded project."
+        },
+        "more": "… see more",
+        "less": "See less",
+        "impressions": "{count} impressions",
+        "caption": "A post written from a voice note, published as is after approval. Originally in French."
+      },
+      "carousel": {
+        "caption": "Carousels in your colours, generated from a template and your numbers.",
+        "prev": "Previous slide",
+        "next": "Next slide",
+        "slides": {
+          "timeline": "An AI agent tried to run CiteMe without the dashboard",
+          "flow": "Going beyond the score takes the web interface",
+          "montage": "€12,000 in monthly recurring revenue, a photo of the desk"
+        }
+      },
+      "video": {
+        "caption": "Edited from phone footage: cuts, captions, animated diagrams.",
+        "items": {
+          "agents": "40 AI agents, one bottleneck",
+          "podcast": "My agent makes me podcasts",
+          "byd": "BYD is building in France"
+        }
+      }
+    },
     "block": {
       "title": "A week of content, before it goes out.",
       "intro": "What lands every Monday: the week's content, ready to review. This is a typical example, not a client.",
@@ -1484,12 +1572,28 @@
             "source": "Monthly call"
           }
         },
-        "summary": "{total} pieces, {review} to approve. About 20 minutes on your side."
+        "summary": "{total} pieces, {review} to approve. About 20 minutes on your side.",
+        "approve": "Approve",
+        "pending": "{review} piece(s) to approve. Click to try it.",
+        "done": "Everything is approved. The content goes out at its slots."
       },
       "disclosure": {
         "title": "What we don't do",
         "body": "Nothing is published without your approval. No generated voice or face without your written consent, and any video with a generated voice is labelled as such. No bought followers, no fake comments."
       }
+    },
+    "results": {
+      "title": "We write to win clients, not views.",
+      "intro": "Over twelve months of the founder's LinkedIn account, views and followers gained were barely related. The most viewed post is not the one that paid off.",
+      "metrics": {
+        "views": "Views",
+        "followers": "Followers gained in 3 days"
+      },
+      "rows": {
+        "viral": "The most viewed post",
+        "scene": "A conference story"
+      },
+      "note": "Real numbers from Maxime Mansiet's LinkedIn account, 12-month LinkedIn export. That is why the monthly report tracks followers and enquiries, not just views."
     },
     "pricing": {
       "title": "How much does AI content creation cost?",

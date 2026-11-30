@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { AgentLog } from "@/components/offer-blocks/agent-log";
 import { AuditDocument } from "@/components/offer-blocks/audit-document";
 import { AutomationUseCases } from "@/components/offer-blocks/automation-use-cases";
+import { ContentHeroShowcase } from "@/components/offer-blocks/content/content-hero-showcase";
 import { ContentReview } from "@/components/offer-blocks/content-review";
 import { FdeDefinition } from "@/components/offer-blocks/fde-definition";
 import { GeoVisibility } from "@/components/offer-blocks/geo-visibility";
@@ -157,6 +158,16 @@ export async function OfferPage({
         };
       });
 
+  const priceCard = (
+    <OfferPriceCard
+      label={anchor.priceLabel ?? ""}
+      price={anchor.price}
+      unit={anchor.unit}
+      duration={t("hero.duration")}
+      note={t("hero.note", prices)}
+    />
+  );
+
   return (
     <>
       <JsonLd
@@ -187,14 +198,13 @@ export async function OfferPage({
             </ActionButton>
           </>
         }
+        wideAside={config.key === "content"}
         aside={
-          <OfferPriceCard
-            label={anchor.priceLabel ?? ""}
-            price={anchor.price}
-            unit={anchor.unit}
-            duration={t("hero.duration")}
-            note={t("hero.note", prices)}
-          />
+          config.key === "content" ? (
+            <ContentHeroShowcase locale={locale} priceCard={priceCard} />
+          ) : (
+            priceCard
+          )
         }
       />
 
