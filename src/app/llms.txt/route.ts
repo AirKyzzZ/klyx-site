@@ -16,6 +16,7 @@ const KEY_PAGES: { pathname: AppPathname; metaKey: string }[] = [
   { pathname: "/services/audit-ia", metaKey: "audit" },
   { pathname: "/services/automatisation-ia", metaKey: "automation" },
   { pathname: "/services/geo-referencement-ia", metaKey: "geo" },
+  { pathname: "/services/creation-contenu-ia", metaKey: "content" },
   { pathname: "/forward-deployed-engineer", metaKey: "fde" },
   { pathname: "/agence-ia-bordeaux", metaKey: "bordeaux" },
   { pathname: "/cas-usage", metaKey: "useCases" },

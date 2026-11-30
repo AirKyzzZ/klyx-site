@@ -44,6 +44,16 @@ export async function SiteHeader() {
                 description: t("hints.automation"),
                 price: from(getOfferPrice("automation")),
               },
+              {
+                href: "/services/creation-contenu-ia",
+                title: t("content"),
+                description: t("hints.content"),
+                price: prices("priceFrom", {
+                  price: prices("perMonth", {
+                    price: formatPrice(getOfferPrice("content"), locale),
+                  }),
+                }),
+              },
             ],
           },
           {

@@ -33,6 +33,7 @@ describe("sitemap", () => {
       ["/services/audit-ia", "/en/services/ai-audit"],
       ["/services/automatisation-ia", "/en/services/ai-automation"],
       ["/services/geo-referencement-ia", "/en/services/ai-search-visibility"],
+      ["/services/creation-contenu-ia", "/en/services/ai-content-creation"],
     ];
     for (const [fr, en] of pairs) {
       const entry = entries.find((e) => e.url === `https://klyx.fr${fr}`);

@@ -2,7 +2,7 @@ import type { OfferId } from "./offers";
 import type { SectorKey } from "./sector-pages";
 
 export type OfferPageKey =
-  "sites" | "agents" | "fde" | "audit" | "automation" | "geo";
+  "sites" | "agents" | "fde" | "audit" | "automation" | "geo" | "content";
 
 export type OfferPathname =
   | "/services/creation-site-web"
@@ -10,7 +10,8 @@ export type OfferPathname =
   | "/forward-deployed-engineer"
   | "/services/audit-ia"
   | "/services/automatisation-ia"
-  | "/services/geo-referencement-ia";
+  | "/services/geo-referencement-ia"
+  | "/services/creation-contenu-ia";
 
 export type OfferBlock =
   | "trace"
@@ -18,7 +19,8 @@ export type OfferBlock =
   | "fde-definition"
   | "audit-document"
   | "automation-examples"
-  | "geo-visibility";
+  | "geo-visibility"
+  | "content-review";
 
 export type OfferAction = "book" | "quote";
 
@@ -103,6 +105,17 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: ["citeme"],
     cta: ["book", "quote"],
     sectors: ["agencies"],
+  },
+  content: {
+    key: "content",
+    pathname: "/services/creation-contenu-ia",
+    namespace: "content",
+    tiers: ["content-setup", "content", "content-video"],
+    anchor: "content",
+    block: "content-review",
+    proofSlugs: [],
+    cta: ["book", "quote"],
+    sectors: ["services", "agencies"],
   },
 };
 

@@ -13,7 +13,10 @@ export type OfferId =
   | "automation"
   | "automation-care"
   | "geo"
-  | "geo-care";
+  | "geo-care"
+  | "content-setup"
+  | "content"
+  | "content-video";
 
 export type Offer = {
   id: OfferId;
@@ -101,9 +104,30 @@ export const offers: Offer[] = [
     unit: "month",
     durationKey: "geoCare",
   },
+  {
+    id: "content-setup",
+    page: "/services/creation-contenu-ia",
+    priceFrom: 900,
+    unit: "project",
+    durationKey: "contentSetup",
+  },
+  {
+    id: "content",
+    page: "/services/creation-contenu-ia",
+    priceFrom: 690,
+    unit: "month",
+    durationKey: "content",
+  },
+  {
+    id: "content-video",
+    page: "/services/creation-contenu-ia",
+    priceFrom: 1290,
+    unit: "month",
+    durationKey: "contentVideo",
+  },
 ];
 
-export type PriceGroupKey = "sites" | "ai" | "fde";
+export type PriceGroupKey = "sites" | "ai" | "content" | "fde";
 
 export type CatalogueEntry = { id: OfferId; care?: OfferId };
 
@@ -126,6 +150,14 @@ export const PRICE_CATALOGUE: {
       { id: "audit-ia" },
       { id: "automation", care: "automation-care" },
       { id: "sprint-ia", care: "retainer" },
+    ],
+  },
+  {
+    key: "content",
+    cards: [
+      { id: "content-setup" },
+      { id: "content" },
+      { id: "content-video" },
     ],
   },
   { key: "fde", cards: [{ id: "fde" }] },
@@ -175,6 +207,9 @@ export function getPriceValues(locale: Locale) {
     automationCarePrice: price("automation-care"),
     geoPrice: price("geo"),
     geoCarePrice: price("geo-care"),
+    contentSetupPrice: price("content-setup"),
+    contentPrice: price("content"),
+    contentVideoPrice: price("content-video"),
     fdeDayPrice: price("fde"),
     fdeMinimum: formatPrice(
       getOfferPrice("fde") * FDE_MIN_DAYS_PER_WEEK * FDE_MIN_WEEKS,

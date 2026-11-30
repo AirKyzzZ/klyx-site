@@ -78,6 +78,7 @@ export const ALSO_OFFERS = [
   { key: "audit", href: "/services/audit-ia" },
   { key: "automation", href: "/services/automatisation-ia" },
   { key: "geo", href: "/services/geo-referencement-ia" },
+  { key: "content", href: "/services/creation-contenu-ia" },
   { key: "useCases", href: "/cas-usage" },
 ] as const;
 

@@ -78,6 +78,11 @@ const EXPECTATIONS: Record<AppPathname, Expectation> = {
     prices: ["geo", "geo-care", "site-ia"],
     faqNamespace: "geo",
   },
+  "/services/creation-contenu-ia": {
+    h1: plainTitle("content", "hero.title"),
+    prices: ["content-setup", "content", "content-video"],
+    faqNamespace: "content",
+  },
   "/forward-deployed-engineer": {
     h1: plainTitle("fde", "hero.title"),
     prices: ["fde"],
@@ -96,6 +101,9 @@ const EXPECTATIONS: Record<AppPathname, Expectation> = {
       "automation",
       "automation-care",
       "sprint-ia",
+      "content-setup",
+      "content",
+      "content-video",
       "fde",
     ],
     faqNamespace: "pricing",

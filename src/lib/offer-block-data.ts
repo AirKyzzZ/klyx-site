@@ -87,3 +87,24 @@ export function geoSampleCount() {
     total: all.length,
   };
 }
+
+export type ContentFormat = "post" | "carousel" | "video";
+export type ContentState = "review" | "approved" | "scheduled";
+
+export const CONTENT_QUEUE: {
+  key: string;
+  format: ContentFormat;
+  state: ContentState;
+}[] = [
+  { key: "refused", format: "post", state: "review" },
+  { key: "deductions", format: "carousel", state: "approved" },
+  { key: "einvoice", format: "video", state: "approved" },
+  { key: "intern", format: "post", state: "scheduled" },
+];
+
+export function contentReviewCount() {
+  return {
+    total: CONTENT_QUEUE.length,
+    review: CONTENT_QUEUE.filter((item) => item.state === "review").length,
+  };
+}

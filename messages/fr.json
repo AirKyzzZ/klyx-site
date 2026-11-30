@@ -20,10 +20,12 @@
     "audit": "Audit IA",
     "automation": "Automatisation IA",
     "geo": "Référencement IA",
+    "content": "Contenu IA",
     "hints": {
       "audit": "Vos process passés en revue et un plan sur 90 jours.",
       "automation": "Une automatisation IA branchée sur vos outils en une semaine.",
-      "geo": "Être cité par ChatGPT et Perplexity, mesuré avant et après."
+      "geo": "Être cité par ChatGPT et Perplexity, mesuré avant et après.",
+      "content": "Posts LinkedIn et vidéos courtes dans votre voix, validés par vous."
     },
     "useCases": "Cas d'usage",
     "faq": "FAQ",
@@ -89,6 +91,7 @@
         "audit": "Audit IA",
         "automation": "Automatisations",
         "geo": "Référencement sur ChatGPT",
+        "content": "Contenu LinkedIn et vidéo",
         "useCases": "Exemples par secteur"
       },
       "art": {
@@ -436,6 +439,21 @@
       "geoCare": {
         "name": "Suivi du référencement IA",
         "summary": "Les 30 questions relancées chaque mois, 2 contenus et un rapport.",
+        "duration": "Mensuel, 3 mois minimum"
+      },
+      "contentSetup": {
+        "name": "Mise en place du contenu",
+        "summary": "Votre voix, vos sujets et vos modèles de carrousel, avec les 4 premiers posts.",
+        "duration": "1 semaine"
+      },
+      "content": {
+        "name": "Contenu LinkedIn",
+        "summary": "12 posts et 2 carrousels par mois, écrits dans votre voix, validés par vous.",
+        "duration": "Mensuel, 3 mois minimum"
+      },
+      "contentVideo": {
+        "name": "Contenu LinkedIn et vidéo",
+        "summary": "Le contenu LinkedIn, plus 8 vidéos courtes par mois montées à partir de vos rushes.",
         "duration": "Mensuel, 3 mois minimum"
       }
     }
@@ -1345,6 +1363,175 @@
       "ctaSecondary": "Demander un devis gratuit"
     }
   },
+  "content": {
+    "hero": {
+      "title": "Création de contenu IA pour dirigeants : LinkedIn et vidéo, dans votre voix.",
+      "subtitle": "Vous savez que LinkedIn vous amène des clients, mais vous n'avez pas le temps d'écrire. Des agents IA rédigent à partir de ce que vous vivez, on relit, et rien ne part sans votre accord.",
+      "duration": "Premiers posts en 1 semaine",
+      "note": "Mise en place à {contentSetupPrice}, une fois. 3 mois minimum, puis 30 jours de préavis."
+    },
+    "problem": {
+      "title": "Vous avez des choses à dire, pas le temps de les écrire.",
+      "intro": "Vos clients vous choisissent pour ce que vous savez. Le problème n'est pas le sujet, c'est le temps et la manière de le raconter.",
+      "items": {
+        "silence": {
+          "title": "Un compte à l'arrêt",
+          "before": "Le dernier post date de plusieurs mois, faute de temps.",
+          "after": "Trois posts par semaine, prêts à relire, tirés de ce que vous vivez."
+        },
+        "generic": {
+          "title": "Des textes qui sonnent faux",
+          "before": "Les textes générés par ChatGPT ressemblent à ceux de tout le monde.",
+          "after": "Des posts calés sur vos anciens écrits : vos tournures, vos exemples, vos chiffres."
+        },
+        "views": {
+          "title": "Des vues, pas de clients",
+          "before": "Un post fait des vues, mais personne ne vous contacte ensuite.",
+          "after": "On suit les abonnés et les demandes gagnés, et on écrit ce qui les déclenche."
+        }
+      }
+    },
+    "deliverables": {
+      "title": "Ce que vous recevez, au forfait.",
+      "intro": "Une mise en place unique, puis un abonnement mensuel : LinkedIn seul, ou LinkedIn avec la vidéo courte.",
+      "tiers": {
+        "contentSetup": {
+          "audience": "Une fois, avant le premier mois.",
+          "items": {
+            "interview": "Un entretien d'une heure sur votre métier et vos clients",
+            "corpus": "L'analyse de vos anciens posts, e-mails et statistiques LinkedIn",
+            "voice": "Un guide de votre voix et 3 sujets de fond",
+            "templates": "Des modèles de carrousel à vos couleurs",
+            "first": "Les 4 premiers posts, prêts à valider"
+          }
+        },
+        "content": {
+          "audience": "Pour être présent chaque semaine sur LinkedIn.",
+          "items": {
+            "posts": "12 posts LinkedIn par mois, 3 par semaine",
+            "carousels": "2 carrousels par mois",
+            "ideas": "Vos idées par note vocale, plus un appel de 20 minutes par mois",
+            "review": "Chaque texte relu par un humain avant de vous être envoyé",
+            "report": "Un rapport mensuel : abonnés et demandes gagnés, pas seulement les vues",
+            "minimum": "3 mois minimum, puis 30 jours de préavis"
+          }
+        },
+        "contentVideo": {
+          "audience": "Pour être vu aussi sur Instagram, TikTok et YouTube.",
+          "items": {
+            "linkedin": "Tout le contenu LinkedIn",
+            "videos": "8 vidéos courtes par mois, au format vertical",
+            "scripts": "Des scripts de tournage fournis, environ 30 minutes de tournage par mois",
+            "edit": "Coupes, sous-titres et accroche montés pour chaque plateforme",
+            "minimum": "3 mois minimum, puis 30 jours de préavis"
+          }
+        }
+      }
+    },
+    "process": {
+      "title": "Comment ça se passe.",
+      "intro": "Une semaine pour poser votre voix, puis environ 20 minutes par semaine de votre côté.",
+      "steps": {
+        "call": {
+          "title": "Un appel de 30 minutes",
+          "body": "On regarde vos derniers posts et on vérifie que l'offre vous convient."
+        },
+        "voice": {
+          "title": "La mise en place",
+          "body": "Un entretien et l'analyse de vos écrits. On en tire votre guide de voix et les 4 premiers posts."
+        },
+        "weekly": {
+          "title": "Chaque semaine",
+          "body": "Vous envoyez une idée ou une note vocale. Les agents rédigent, on relit, vous validez ou corrigez."
+        },
+        "report": {
+          "title": "Chaque mois",
+          "body": "Un rapport sur ce qui vous a amené des abonnés et des demandes, et le plan du mois suivant."
+        }
+      }
+    },
+    "block": {
+      "title": "Une semaine de contenu, avant publication.",
+      "intro": "Ce que vous recevez chaque lundi : les contenus de la semaine, prêts à relire. C'est un exemple type, pas un client.",
+      "card": {
+        "client": "Cabinet d'expertise comptable",
+        "label": "Contenus de la semaine",
+        "formats": {
+          "post": "Post",
+          "carousel": "Carrousel",
+          "video": "Vidéo de 45 s"
+        },
+        "states": {
+          "review": "À valider",
+          "approved": "Validé",
+          "scheduled": "Programmé"
+        },
+        "items": {
+          "refused": {
+            "title": "Pourquoi on a refusé un client la semaine dernière",
+            "source": "Note vocale de 2 minutes"
+          },
+          "deductions": {
+            "title": "5 dépenses que vos clients oublient de déduire",
+            "source": "Questions reçues ce mois-ci"
+          },
+          "einvoice": {
+            "title": "La facture électronique en 45 secondes",
+            "source": "Rushes tournés le 3 du mois"
+          },
+          "intern": {
+            "title": "Ce que m'a appris notre premier stagiaire",
+            "source": "Appel mensuel"
+          }
+        },
+        "summary": "{total} contenus, dont {review} à valider. Environ 20 minutes de votre côté."
+      },
+      "disclosure": {
+        "title": "Ce qu'on ne fait pas",
+        "body": "Rien n'est publié sans votre accord. Pas de voix ni de visage générés sans votre accord écrit, et toute vidéo avec une voix générée est signalée comme telle. Pas d'achat d'abonnés, pas de faux commentaires."
+      }
+    },
+    "pricing": {
+      "title": "Combien coûte la création de contenu IA ?",
+      "body": "La mise en place coûte {contentSetupPrice}, une fois. Ensuite, le contenu LinkedIn coûte {contentPrice} par mois, et {contentVideoPrice} par mois avec la vidéo courte, 3 mois minimum. Les outils de planification éventuels sont à votre nom.",
+      "link": "Voir tous les tarifs"
+    },
+    "faq": {
+      "title": "Questions sur la création de contenu.",
+      "items": {
+        "voice": {
+          "question": "Les posts vont-ils sonner comme ChatGPT ?",
+          "answer": "C'est le risque principal, donc c'est là qu'on passe le plus de temps. La mise en place part de vos propres écrits : anciens posts, e-mails, échanges avec vos clients. Les agents s'appuient sur ce guide, puis chaque texte passe une relecture humaine qui retire les tournures typiques de l'IA. Vous corrigez les premiers posts, et vos corrections affinent les suivants."
+        },
+        "time": {
+          "question": "Combien de temps ça me prend chaque semaine ?",
+          "answer": "Environ 20 minutes. Vous envoyez une idée, un lien ou une note vocale de deux minutes sur ce qui s'est passé dans la semaine. Lundi, vous recevez les contenus prêts à relire, et vous validez ou corrigez en quelques minutes. Une fois par mois, un appel de 20 minutes sert à récolter les sujets du mois suivant."
+        },
+        "publish": {
+          "question": "Qui publie les posts ?",
+          "answer": "Vous, ou un outil de planification ouvert à votre nom, une fois le contenu validé. On ne se connecte pas à votre compte LinkedIn et rien ne part sans votre accord. C'est plus sûr pour votre compte, et c'est la seule façon de garder la main sur ce qui est publié sous votre nom."
+        },
+        "video": {
+          "question": "Faut-il se filmer pour l'offre vidéo ?",
+          "answer": "Oui, c'est le plus crédible. On vous envoie des scripts courts, vous tournez environ 30 minutes par mois avec votre téléphone, et on monte 8 vidéos à partir de ces rushes. Une voix de synthèse à partir de la vôtre est possible, seulement avec votre accord écrit, et chaque vidéo concernée est alors signalée comme générée par IA."
+        },
+        "method": {
+          "question": "D'où vient la méthode ?",
+          "answer": "On l'applique d'abord au compte LinkedIn du fondateur. Sur douze mois, les vues et les abonnés gagnés n'étaient presque pas liés : un post à 33 800 vues a rapporté 10 abonnés, le récit d'une conférence à 924 vues en a rapporté 96. On écrit donc pour gagner des clients et des abonnés, pas pour faire des vues."
+        },
+        "agencies": {
+          "question": "Je suis une agence, puis-je proposer l'offre à mes clients ?",
+          "answer": "Oui. On peut produire le contenu en marque blanche : vous gardez la relation client et la validation, on s'occupe de la mise en place, de la rédaction et du montage. Le prix dépend du nombre de comptes et des formats, on le fixe sur devis après un appel de 30 minutes pour voir vos clients."
+        }
+      }
+    },
+    "cta": {
+      "title": "Quand avez-vous publié sur LinkedIn pour la dernière fois ?",
+      "body": "30 minutes en visio. On regarde vos derniers posts et on vous montre ce qu'on écrirait le mois prochain.",
+      "ctaPrimary": "Réserver un appel de 30 min",
+      "ctaSecondary": "Demander un devis gratuit"
+    }
+  },
   "pricing": {
     "hero": {
       "title": "Tarifs : prix d'un site web, d'un agent IA et d'un développeur dédié",
@@ -1356,6 +1543,7 @@
       "groups": {
         "sites": "Sites et référencement",
         "ai": "Agents et automatisations",
+        "content": "Contenu LinkedIn et vidéo",
         "fde": "Développeur dédié"
       },
       "notes": {
@@ -1375,7 +1563,10 @@
         "auditIa": "Pour savoir quoi automatiser en premier.",
         "automation": "Pour une tâche simple qui revient chaque jour.",
         "sprintIa": "Pour confier une tâche entière à l'IA.",
-        "fde": "Pour avancer vite sur vos projets IA."
+        "fde": "Pour avancer vite sur vos projets IA.",
+        "contentSetup": "Pour poser votre voix avant le premier post.",
+        "content": "Pour publier chaque semaine sans y passer vos soirées.",
+        "contentVideo": "Pour ajouter la vidéo courte à LinkedIn."
       }
     },
     "market": {
@@ -2799,6 +2990,10 @@
     "geo": {
       "title": "Référencement sur ChatGPT et Perplexity (GEO) | Klyx",
       "description": "Être cité par ChatGPT, Perplexity et Gemini : 30 questions testées et 5 pages corrigées dès {geoPrice}, nouveau test à 30 jours. Pour un site existant."
+    },
+    "content": {
+      "title": "Création de contenu IA pour LinkedIn et la vidéo | Klyx",
+      "description": "Posts LinkedIn, carrousels et vidéos courtes écrits dans votre voix par des agents IA, relus par un humain, validés par vous. Dès {contentPrice} par mois."
     },
     "useCases": {
       "title": "Cas d'usage de l'IA en PME, par secteur | Klyx",

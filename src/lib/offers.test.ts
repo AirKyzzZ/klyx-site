@@ -18,12 +18,17 @@ describe("offers", () => {
       "automation-care": 190,
       geo: 1200,
       "geo-care": 590,
+      "content-setup": 900,
+      content: 690,
+      "content-video": 1290,
     });
   });
 
   it("bills the follow-up options per month", () => {
     expect(getOffer("automation-care").unit).toBe("month");
     expect(getOffer("geo-care").unit).toBe("month");
+    expect(getOffer("content").unit).toBe("month");
+    expect(getOffer("content-video").unit).toBe("month");
   });
 
   it("links each offer to its own service page", () => {
@@ -34,6 +39,7 @@ describe("offers", () => {
     );
     expect(getOffer("geo").page).toBe("/services/geo-referencement-ia");
     expect(getOffer("geo-care").page).toBe("/services/geo-referencement-ia");
+    expect(getOffer("content").page).toBe("/services/creation-contenu-ia");
   });
 });
 
@@ -57,6 +63,9 @@ describe("getPriceValues", () => {
       "auditPrice",
       "automationCarePrice",
       "automationPrice",
+      "contentPrice",
+      "contentSetupPrice",
+      "contentVideoPrice",
       "fdeDayPrice",
       "fdeMinimum",
       "geoCarePrice",
