@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { AgentLog } from "@/components/offer-blocks/agent-log";
 import { AuditDocument } from "@/components/offer-blocks/audit-document";
 import { AutomationUseCases } from "@/components/offer-blocks/automation-use-cases";
+import { ContentReview } from "@/components/offer-blocks/content-review";
 import { FdeDefinition } from "@/components/offer-blocks/fde-definition";
 import { GeoVisibility } from "@/components/offer-blocks/geo-visibility";
 import { LighthouseBlock } from "@/components/offer-blocks/lighthouse-block";
@@ -57,6 +58,7 @@ const BLOCKS: Record<
   "audit-document": AuditDocument,
   "automation-examples": AutomationUseCases,
   "geo-visibility": GeoVisibility,
+  "content-review": ContentReview,
 };
 
 const LINK_CLASS =

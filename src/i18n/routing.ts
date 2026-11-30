@@ -28,6 +28,10 @@ export const routing = defineRouting({
       fr: "/services/geo-referencement-ia",
       en: "/services/ai-search-visibility",
     },
+    "/services/creation-contenu-ia": {
+      fr: "/services/creation-contenu-ia",
+      en: "/services/ai-content-creation",
+    },
     "/forward-deployed-engineer": "/forward-deployed-engineer",
     "/tarifs": { fr: "/tarifs", en: "/pricing" },
     "/realisations": { fr: "/realisations", en: "/work" },

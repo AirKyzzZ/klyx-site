@@ -33,6 +33,8 @@ import {
   AGENT_LOG,
   AUDIT_COLUMNS,
   AUTOMATION_EXAMPLES,
+  CONTENT_QUEUE,
+  contentReviewCount,
   FDE_DEFINITION_SLUG,
   formatDay,
   formatSeconds,
@@ -516,6 +518,20 @@ function blockMarkdown(
           ),
         ].join("\n"),
         t("block.card.summary", geoSampleCount()),
+        ...card(t, "block.disclosure"),
+      ];
+    case "content-review":
+      return [
+        `## ${t("block.title")}`,
+        t("block.intro"),
+        `### ${t("block.card.client")} (${t("block.card.label")})`,
+        list(
+          CONTENT_QUEUE.map(
+            (item) =>
+              `${t(`block.card.items.${item.key}.title`)} (${t(`block.card.formats.${item.format}`)}, ${t(`block.card.items.${item.key}.source`)}) : ${t(`block.card.states.${item.state}`)}`,
+          ),
+        ),
+        t("block.card.summary", contentReviewCount()),
         ...card(t, "block.disclosure"),
       ];
   }
@@ -1382,6 +1398,8 @@ const BUILDERS = {
     offerPageMarkdown(locale, offerPages.automation),
   "/services/geo-referencement-ia": (locale) =>
     offerPageMarkdown(locale, offerPages.geo),
+  "/services/creation-contenu-ia": (locale) =>
+    offerPageMarkdown(locale, offerPages.content),
   "/forward-deployed-engineer": (locale) =>
     offerPageMarkdown(locale, offerPages.fde),
   "/tarifs": pricing,

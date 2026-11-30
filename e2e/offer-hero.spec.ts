@@ -7,12 +7,14 @@ const OFFER_PAGES = [
   "/services/audit-ia",
   "/services/automatisation-ia",
   "/services/geo-referencement-ia",
+  "/services/creation-contenu-ia",
   "/en/services/websites",
   "/en/services/ai-agents",
   "/en/forward-deployed-engineer",
   "/en/services/ai-audit",
   "/en/services/ai-automation",
   "/en/services/ai-search-visibility",
+  "/en/services/ai-content-creation",
 ];
 
 const PRICE = /\d\s?€|€\s?\d/;

@@ -56,6 +56,7 @@ test("OpenGraph images render in both locales without redirect", async ({
     "/fr/tarifs/opengraph-image",
     "/en/services/agents-ia/opengraph-image",
     "/fr/services/geo-referencement-ia/opengraph-image",
+    "/fr/services/creation-contenu-ia/opengraph-image",
     "/fr/blog/opengraph-image",
     "/en/blog/cout-agent-ia-pme/opengraph-image",
     "/fr/blog/etre-cite-par-chatgpt-perplexity/opengraph-image",
@@ -115,6 +116,11 @@ const NEW_SERVICES = [
     fr: "/services/geo-referencement-ia",
     en: "/en/services/ai-search-visibility",
     price: 1200,
+  },
+  {
+    fr: "/services/creation-contenu-ia",
+    en: "/en/services/ai-content-creation",
+    price: 690,
   },
 ];
 

@@ -11,6 +11,7 @@ const SERVICE_OFFERS: Record<OfferPageKey, OfferId> = {
   audit: "audit-ia",
   automation: "automation",
   geo: "geo",
+  content: "content",
 };
 
 export const POST_SERVICES: Record<string, readonly OfferPageKey[]> = {

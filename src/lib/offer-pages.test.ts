@@ -9,7 +9,7 @@ import { OFFER_PAGE_KEYS, type OfferPageKey, offerPages } from "./offer-pages";
 
 const MESSAGES = { fr, en } as const;
 const REQUIRED = ["hero", "problem", "deliverables", "process", "faq", "cta"];
-const NEW_PAGES: OfferPageKey[] = ["audit", "automation", "geo"];
+const NEW_PAGES: OfferPageKey[] = ["audit", "automation", "geo", "content"];
 
 type Faq = Record<string, { question: string; answer: string }>;
 
@@ -48,6 +48,7 @@ const H1_KEYWORDS: Record<
     audit: "audit IA",
     automation: "Automatisation IA",
     geo: "Référencement sur ChatGPT",
+    content: "Création de contenu IA",
   },
   en: {
     sites: "Website design in Bordeaux",
@@ -56,6 +57,7 @@ const H1_KEYWORDS: Record<
     audit: "AI audit",
     automation: "AI automation",
     geo: "ChatGPT search visibility",
+    content: "AI content creation",
   },
 };
 
@@ -66,8 +68,8 @@ function strings(value: unknown): string[] {
 }
 
 describe("offerPages", () => {
-  it("covers the six offer pages with routed pathnames", () => {
-    expect(OFFER_PAGE_KEYS).toHaveLength(6);
+  it("covers the seven offer pages with routed pathnames", () => {
+    expect(OFFER_PAGE_KEYS).toHaveLength(7);
     for (const key of OFFER_PAGE_KEYS) {
       expect(Object.keys(routing.pathnames)).toContain(
         offerPages[key].pathname,
