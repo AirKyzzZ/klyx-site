@@ -97,7 +97,7 @@ export const CONTENT_QUEUE: {
   state: ContentState;
 }[] = [
   { key: "refused", format: "post", state: "review" },
-  { key: "deductions", format: "carousel", state: "approved" },
+  { key: "deductions", format: "carousel", state: "review" },
   { key: "einvoice", format: "video", state: "approved" },
   { key: "intern", format: "post", state: "scheduled" },
 ];
@@ -108,3 +108,40 @@ export function contentReviewCount() {
     review: CONTENT_QUEUE.filter((item) => item.state === "review").length,
   };
 }
+
+export const CONTENT_REELS = [
+  {
+    key: "agents",
+    src: "/content/reel-agents-40.mp4",
+    poster: "/content/reel-agents-40.jpg",
+  },
+  {
+    key: "podcast",
+    src: "/content/reel-agent-podcast.mp4",
+    poster: "/content/reel-agent-podcast.jpg",
+  },
+  {
+    key: "byd",
+    src: "/content/reel-byd-france.mp4",
+    poster: "/content/reel-byd-france.jpg",
+  },
+] as const;
+
+export const CONTENT_SLIDES = [
+  { key: "timeline", src: "/content/slide-citeme-agent-timeline-fr.jpg" },
+  { key: "flow", src: "/content/slide-citeme-agent-flow-fr.jpg" },
+  { key: "montage", src: "/content/slide-ecole-startup-montage.jpg" },
+] as const;
+
+export const CONTENT_POST_STATS = {
+  impressions: 3946,
+  reactions: 11,
+  comments: 5,
+};
+
+export const CONTENT_RESULTS = [
+  { key: "viral", views: 33800, followers: 10 },
+  { key: "scene", views: 924, followers: 96 },
+] as const;
+
+export const PIPELINE_STEPS = ["voice", "draft", "review", "publish"] as const;
