@@ -1459,7 +1459,9 @@
       "impressions": "{count} impressions",
       "slideAlt": "Slide de carrousel : un agent IA a essayé de piloter CiteMe sans le dashboard",
       "slideTag": "Carrousel",
-      "approved": "Validé par vous"
+      "approved": "Validé par vous",
+      "platforms": "Publié sur LinkedIn, Instagram, TikTok et YouTube",
+      "languages": "En français, en anglais et en chinois"
     },
     "pipeline": {
       "title": "De la note vocale au post publié.",
@@ -1580,6 +1582,39 @@
       "disclosure": {
         "title": "Ce qu'on ne fait pas",
         "body": "Rien n'est publié sans votre accord. Pas de voix ni de visage générés sans votre accord écrit, et toute vidéo avec une voix générée est signalée comme telle. Pas d'achat d'abonnés, pas de faux commentaires."
+      }
+    },
+    "channels": {
+      "title": "Un contenu, tous vos réseaux, plusieurs langues.",
+      "intro": "La même idée devient un post LinkedIn, un carrousel Instagram, une vidéo TikTok ou un Short YouTube. Et si vos clients sont à l'étranger, on la réécrit dans leur langue, sans traduction mot à mot.",
+      "platformsTitle": "Les réseaux",
+      "languagesTitle": "Les langues",
+      "note": "Chaque version passe par votre validation avant publication, comme le reste. D'autres langues sont possibles sur demande.",
+      "items": {
+        "linkedin": {
+          "name": "LinkedIn",
+          "formats": "Posts, carrousels, vidéos"
+        },
+        "instagram": {
+          "name": "Instagram",
+          "formats": "Reels, carrousels"
+        },
+        "x": {
+          "name": "X",
+          "formats": "Posts, fils"
+        },
+        "tiktok": {
+          "name": "TikTok",
+          "formats": "Vidéos courtes"
+        },
+        "youtube": {
+          "name": "YouTube",
+          "formats": "Shorts"
+        },
+        "xiaohongshu": {
+          "name": "RedNote",
+          "formats": "Notes et vidéos, en chinois"
+        }
       }
     },
     "results": {

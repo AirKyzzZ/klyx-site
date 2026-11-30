@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/ui-kit/section-header";
 import type { Locale } from "@/i18n/routing";
 import { CONTENT_QUEUE } from "@/lib/offer-block-data";
 
+import { ContentChannels } from "./content/content-channels";
 import { ContentFormats } from "./content/content-formats";
 import { ContentPipeline } from "./content/content-pipeline";
 import { ContentResults } from "./content/content-results";
@@ -21,6 +22,7 @@ export async function ContentReview({ locale }: { locale: Locale }) {
     <>
       <ContentPipeline locale={locale} />
       <ContentFormats locale={locale} />
+      <ContentChannels locale={locale} />
       <PageSection id="validation">
         <SectionHeader title={t("title")} intro={t("intro")} />
         <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">

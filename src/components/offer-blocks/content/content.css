@@ -28,6 +28,10 @@
     animation: cx-pop 420ms var(--ease-intro) backwards;
   }
 
+  .cx-countdown {
+    animation: cx-countdown var(--t) linear forwards;
+  }
+
   .cx-state {
     animation: cx-pop 360ms var(--ease-intro) backwards;
   }
@@ -130,5 +134,14 @@
 @keyframes cx-blink {
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes cx-countdown {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
   }
 }
