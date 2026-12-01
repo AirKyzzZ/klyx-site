@@ -98,12 +98,20 @@ export const HOME_USE_CASES = [
 }[];
 
 export const HOME_CAROUSEL = [
-  { key: "cronolyss", slug: "cronolyss", image: "/realisations/cronolyss.png" },
-  { key: "citeme", slug: "citeme", image: "/realisations/citeme-1440.png" },
+  {
+    key: "cronolyss",
+    slug: "cronolyss",
+    image: "/realisations/montage-cronolyss-tall.jpg",
+  },
+  {
+    key: "citeme",
+    slug: "citeme",
+    image: "/realisations/montage-citeme-tall.jpg",
+  },
   {
     key: "hoppy",
     slug: "hop-hop-immo",
-    image: "/realisations/hop-hop-immo-assistant-1440.png",
+    image: "/realisations/montage-hop-hop-immo-tall.jpg",
   },
 ] as const;
 
