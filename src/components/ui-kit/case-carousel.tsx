@@ -149,17 +149,15 @@ export function CaseCarousel({
                 </span>
               </div>
             </div>
-            <div className="case-stage relative flex items-start justify-center overflow-hidden px-6 pt-10 pb-0 sm:px-10 lg:min-h-[480px] lg:justify-start lg:pt-[60px] lg:pl-[58px]">
-              <div className="carousel-shot w-full max-w-[600px] overflow-hidden rounded-[10px] border border-white/25 shadow-[0_24px_48px_-8px_rgb(0_0_0/0.35)]">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  width={1440}
-                  height={900}
-                  sizes="(min-width: 1024px) 600px, 90vw"
-                  className="block h-auto w-full"
-                />
-              </div>
+            <div className="relative overflow-hidden bg-[#141414] lg:min-h-[480px]">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                width={1600}
+                height={1264}
+                sizes="(min-width: 1024px) 720px, 100vw"
+                className="carousel-shot block h-auto w-full lg:absolute lg:inset-0 lg:h-full lg:object-cover"
+              />
             </div>
           </div>
         ))}

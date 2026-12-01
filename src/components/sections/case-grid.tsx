@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import type { CaseStatus, CaseStudyMeta } from "@/lib/content";
+import { getMontage } from "@/lib/montages";
 import { getSiteShot } from "@/lib/proof";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +43,7 @@ export function CaseCard({
   as?: "h2" | "h3";
   className?: string;
 }) {
+  const montage = getMontage(item.slug);
   const image = getSiteShot(item.slug)?.image ?? item.image;
   return (
     <Link
@@ -53,15 +55,25 @@ export function CaseCard({
       )}
     >
       <div className="bg-surface-2 border-line relative aspect-[16/10] overflow-hidden border-b">
-        <div className="border-line shadow-panel absolute inset-x-[8%] top-[10%] aspect-[16/10] overflow-hidden rounded-[10px] border transition-transform duration-(--d-ui) ease-(--ease-out) group-hover:-translate-y-1">
+        {montage ? (
           <Image
-            src={image}
+            src={montage}
             alt={item.name}
             fill
             sizes={sizes}
-            className="object-cover object-top"
+            className="object-cover transition-transform duration-(--d-ui) ease-(--ease-out) group-hover:scale-[1.02]"
           />
-        </div>
+        ) : (
+          <div className="border-line shadow-panel absolute inset-x-[8%] top-[10%] aspect-[16/10] overflow-hidden rounded-[10px] border transition-transform duration-(--d-ui) ease-(--ease-out) group-hover:-translate-y-1">
+            <Image
+              src={image}
+              alt={item.name}
+              fill
+              sizes={sizes}
+              className="object-cover object-top"
+            />
+          </div>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">

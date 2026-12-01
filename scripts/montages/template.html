@@ -1,0 +1,209 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1600px;
+        height: 100vh;
+        overflow: hidden;
+        font-family:
+          Inter,
+          -apple-system,
+          system-ui,
+          sans-serif;
+      }
+      .canvas {
+        position: relative;
+        width: 1600px;
+        height: 100vh;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .scene {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1000px;
+      }
+      .glow {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(55% 55% at 28% 30%, var(--g1), transparent 70%),
+          radial-gradient(45% 50% at 82% 88%, var(--g2), transparent 70%);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(70% 70% at 50% 45%, #000, transparent);
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        perspective: 2400px;
+      }
+      .window {
+        position: absolute;
+        left: 170px;
+        top: 150px;
+        width: 1120px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow:
+          0 60px 120px -30px rgb(0 0 0 / 0.55),
+          0 0 0 1px rgb(255 255 255 / 0.12);
+        transform: rotateY(-14deg) rotateX(6deg) rotateZ(1deg);
+        transform-origin: 20% 50%;
+      }
+      .bar {
+        height: 38px;
+        background: #f3f3f4;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        border-bottom: 1px solid #e5e5e7;
+      }
+      .bar i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .bar i:nth-child(2) {
+        background: #febc2e;
+      }
+      .bar i:nth-child(3) {
+        background: #28c840;
+      }
+      .bar span {
+        margin-left: 18px;
+        flex: 0 0 360px;
+        height: 22px;
+        border-radius: 6px;
+        background: #fff;
+        font-size: 12px;
+        color: #888;
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+      }
+      .window img {
+        display: block;
+        width: 100%;
+      }
+      .phone {
+        position: absolute;
+        right: 140px;
+        top: 400px;
+        width: 300px;
+        border-radius: 50px;
+        padding: 12px;
+        background: #0d0d10;
+        box-shadow:
+          0 50px 100px -20px rgb(0 0 0 / 0.6),
+          inset 0 0 0 2px #2a2a30;
+        transform: rotateZ(-4deg);
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        border-radius: 38px;
+      }
+      .card {
+        position: absolute;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45);
+        padding: 22px 24px;
+        font-size: 18px;
+        line-height: 1.4;
+        color: #111;
+      }
+      .card small {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .chip {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: rgb(255 255 255 / 0.97);
+        border-radius: 999px;
+        padding: 12px 22px 12px 12px;
+        box-shadow: 0 20px 40px -14px rgb(0 0 0 / 0.45);
+        font-weight: 600;
+        font-size: 20px;
+        color: #111;
+      }
+      .dot {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 18px;
+      }
+      .dot svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      .logo {
+        position: absolute;
+        left: 70px;
+        top: 56px;
+        background: rgb(255 255 255 / 0.96);
+        padding: 12px 18px;
+        border-radius: 14px;
+      }
+      .logo img {
+        height: 30px;
+        display: block;
+      }
+      .logo span {
+        display: block;
+        font-weight: 700;
+        font-size: 26px;
+        letter-spacing: -0.4px;
+        line-height: 30px;
+      }
+      .tag {
+        position: absolute;
+        right: 70px;
+        top: 66px;
+        color: var(--ink);
+        opacity: 0.78;
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .crop {
+        position: absolute;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.5);
+        background: #fff;
+      }
+      .crop img {
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas" id="canvas"></div>
+  </body>
+</html>
