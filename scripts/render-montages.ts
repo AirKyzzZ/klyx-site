@@ -16,6 +16,7 @@ const CLAUDE = `<svg viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.
 
 type Montage = {
   slug: string;
+  tall?: boolean;
   palette: { bg: string; g1: string; g2: string; line: string; ink: string };
   url: string;
   desktop: string;
@@ -26,10 +27,43 @@ type Montage = {
 };
 
 const asset = (file: string) => pathToFileURL(path.join(PUBLIC, file)).href;
+const source = (file: string) =>
+  pathToFileURL(path.join(ROOT, "scripts/montages", file)).href;
+
+const stroke = (d: string) =>
+  `<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="${d}"/></svg>`;
+const CHECK = stroke("M20 6 9 17l-5-5");
+const VIDEO = stroke(
+  "m16 10 6-4v12l-6-4M4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2",
+);
+const LINK = stroke(
+  "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700",
+);
+const BAG = stroke(
+  "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0",
+);
+const PIN = stroke(
+  "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
+);
+const USERS = stroke(
+  "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M22 21v-2a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800",
+);
+const RULER = stroke(
+  "m21.300 15.300-6 6-12.600-12.600 6-6ZM14.500 12.500l2-2M11.500 9.500l2-2M8.500 6.500l2-2M17.500 15.500l2-2",
+);
+const FILTER = stroke("M22 3H2l8 9.500V19l4 2v-8.500Z");
+const SPARK = stroke(
+  "M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600 5.600 18.400",
+);
+const flag = (code: string) =>
+  `<img src="${asset(`content/flags/${code}.svg`)}" style="width:32px;height:24px;border-radius:5px;object-fit:cover">`;
+const chip = (position: string, color: string, icon: string, label: string) =>
+  `<div class="chip" style="${position}"><span class="dot" style="background:${color}">${icon}</span>${label}</div>`;
 
 const MONTAGES: Montage[] = [
   {
     slug: "cronolyss",
+    tall: true,
     palette: {
       bg: "#14110d",
       g1: "rgb(201 162 92 / 0.45)",
@@ -38,7 +72,7 @@ const MONTAGES: Montage[] = [
       ink: "#f3e9d8",
     },
     url: "atelier.cronolyss.fr",
-    desktop: "realisations/cronolyss.png",
+    desktop: asset("realisations/cronolyss.png"),
     logo: `<img src="${asset("clients/cronolyss.svg")}">`,
     tag: "Horlogerie de luxe · logiciel interne",
     extras: `
@@ -49,6 +83,7 @@ const MONTAGES: Montage[] = [
   },
   {
     slug: "citeme",
+    tall: true,
     palette: {
       bg: "#160f2e",
       g1: "rgb(124 77 255 / 0.55)",
@@ -57,8 +92,8 @@ const MONTAGES: Montage[] = [
       ink: "#ece6ff",
     },
     url: "citeme.app",
-    desktop: "realisations/citeme-1440.png",
-    mobile: "realisations/citeme-390.png",
+    desktop: asset("realisations/citeme-1440.png"),
+    mobile: asset("realisations/citeme-390.png"),
     logo: '<span style="color:#6d3df5">Citeme</span>',
     tag: "SaaS · visibilité dans les IA",
     extras: `
@@ -68,6 +103,7 @@ const MONTAGES: Montage[] = [
   },
   {
     slug: "hop-hop-immo",
+    tall: true,
     palette: {
       bg: "#062a33",
       g1: "rgb(20 184 166 / 0.45)",
@@ -76,13 +112,151 @@ const MONTAGES: Montage[] = [
       ink: "#dff7f4",
     },
     url: "hophopimmo.fr/hoppy",
-    desktop: "realisations/hop-hop-immo-assistant-1440.png",
-    mobile: "realisations/hop-hop-immo-assistant-390.png",
+    desktop: asset("realisations/hop-hop-immo-assistant-1440.png"),
+    mobile: asset("realisations/hop-hop-immo-assistant-390.png"),
     logo: `<img src="${asset("clients/hop-hop-immo.svg")}" style="height:44px">`,
     tag: "Immobilier · assistant vocal IA",
     extras: `
       <div class="card" style="left:90px;top:720px;width:430px;border-bottom-left-radius:4px"><small style="color:#0e7490">Vous</small>« Un T3 près de Bordeaux, budget 300 000 €, avec jardin »</div>
       <div class="card" style="left:200px;top:870px;width:400px;background:#0e7490;color:#fff;border-bottom-right-radius:4px"><small style="opacity:.8">Hoppy</small>J'ai trouvé 12 biens qui correspondent.</div>`,
+  },
+  {
+    slug: "2060-io",
+    palette: {
+      bg: "#140d2b",
+      g1: "rgb(91 60 168 / 0.6)",
+      g2: "rgb(70 110 255 / 0.3)",
+      line: "rgb(255 255 255 / 0.06)",
+      ink: "#e9e4fb",
+    },
+    url: "2060.io",
+    desktop: source("shots/2060-1440.png"),
+    mobile: source("shots/2060-390.png"),
+    logo: `<img src="${asset("clients/2060-io.svg")}">`,
+    tag: "Conseil · agents IA vérifiables",
+    extras:
+      chip(
+        "left:90px;top:640px",
+        "#5b3ca8",
+        LINK,
+        "Agents orchestrés par MCP",
+      ) +
+      chip("left:90px;top:895px", "#111", VIDEO, "Avatar vidéo en direct") +
+      chip("left:860px;top:112px", "#16a34a", CHECK, "Preuve de confiance"),
+  },
+  {
+    slug: "pkba",
+    palette: {
+      bg: "#04143d",
+      g1: "rgb(0 102 255 / 0.55)",
+      g2: "rgb(250 204 21 / 0.2)",
+      line: "rgb(255 255 255 / 0.06)",
+      ink: "#e2ecff",
+    },
+    url: "pkba.vertiflow.fr",
+    desktop: asset("realisations/pkba-1440.png"),
+    mobile: asset("realisations/pkba-390.png"),
+    logo: `<img src="${asset("clients/pkba.svg")}" style="height:40px">`,
+    tag: "Club de parkour · site web",
+    extras:
+      chip(
+        "left:860px;top:112px",
+        "#0066ff",
+        CHECK,
+        "Préinscriptions de la saison",
+      ) + chip("left:90px;top:885px", "#111", BAG, "Boutique du club"),
+  },
+  {
+    slug: "vertiflow",
+    palette: {
+      bg: "#1c130a",
+      g1: "rgb(232 148 44 / 0.5)",
+      g2: "rgb(200 70 30 / 0.25)",
+      line: "rgb(255 255 255 / 0.05)",
+      ink: "#fbeedd",
+    },
+    url: "vertiflow.fr",
+    desktop: source("shots/vertiflow-1440.png"),
+    mobile: asset("realisations/vertiflow-390.png"),
+    logo: '<span style="color:#111;letter-spacing:0">VERTI<b style="color:#e8942c">FLOW</b></span>',
+    tag: "Vêtements de parkour · boutique",
+    extras:
+      chip("left:90px;top:780px", "#e8942c", BAG, "Boutique en ligne") +
+      chip("left:860px;top:112px", "#111", PIN, "Bassin d'Arcachon"),
+  },
+  {
+    slug: "lady-gallery",
+    palette: {
+      bg: "#2a0c0f",
+      g1: "rgb(160 22 22 / 0.6)",
+      g2: "rgb(196 164 120 / 0.35)",
+      line: "rgb(255 255 255 / 0.05)",
+      ink: "#f7e9dc",
+    },
+    url: "lady-gallery.netlify.app",
+    desktop: asset("realisations/lady-gallery.png"),
+    mobile: source("shots/lady-gallery-390.png"),
+    logo: `<img src="${source("logos/lady-gallery.svg")}" style="height:56px">`,
+    tag: "Événement étudiant · site bilingue",
+    extras:
+      `<div class="chip" style="left:860px;top:112px;padding-left:18px">${flag("fr")}${flag("gb")}Français et anglais</div>` +
+      chip(
+        "left:700px;top:870px",
+        "#a01616",
+        SPARK,
+        "Artistes femmes anglophones",
+      ),
+  },
+  {
+    slug: "reciproq",
+    palette: {
+      bg: "#101a52",
+      g1: "rgb(76 99 245 / 0.6)",
+      g2: "rgb(255 168 220 / 0.35)",
+      line: "rgb(255 255 255 / 0.06)",
+      ink: "#e6eaff",
+    },
+    url: "reciproq.com",
+    desktop: source("shots/reciproq-1440.png"),
+    mobile: source("shots/reciproq-390.png"),
+    logo: `<img src="${source("logos/reciproq.png")}" style="height:40px">`,
+    tag: "Application pour psychologues · site web",
+    extras:
+      chip("left:90px;top:770px", "#4c63f5", USERS, "Orienter un patient") +
+      chip("left:170px;top:865px", "#f9b713", CHECK, "Trouver une supervision"),
+  },
+  {
+    slug: "crealogique",
+    palette: {
+      bg: "#2b1604",
+      g1: "rgb(255 122 0 / 0.5)",
+      g2: "rgb(226 222 212 / 0.2)",
+      line: "rgb(255 255 255 / 0.06)",
+      ink: "#fdeedd",
+    },
+    url: "Créalogique · aperçu",
+    desktop: asset("realisations/crealogique.png"),
+    mobile: source("shots/crealogique-390.png"),
+    logo: `<img src="${source("logos/crealogique.svg")}" style="height:40px">`,
+    tag: "Maquettes pédagogiques · refonte en cours",
+    extras:
+      chip("left:90px;top:770px", "#ff7a00", RULER, "Maquettes au 1/10e") +
+      chip("left:170px;top:865px", "#222", FILTER, "Réalisations filtrables"),
+  },
+  {
+    slug: "kenzi",
+    palette: {
+      bg: "#1f0303",
+      g1: "rgb(190 10 20 / 0.6)",
+      g2: "rgb(255 140 50 / 0.25)",
+      line: "rgb(255 255 255 / 0.05)",
+      ink: "#ffe5e0",
+    },
+    url: "kenzievents.com",
+    desktop: source("shots/kenzi.png"),
+    logo: '<span style="color:#b00610">Kenzi Events</span>',
+    tag: "Événementiel · site vitrine",
+    extras: chip("left:1130px;top:690px", "#b00610", SPARK, "Site vitrine"),
   },
 ];
 
@@ -91,9 +265,7 @@ const FORMATS = [
   { suffix: "-tall", height: 1264, offset: 132 },
 ] as const;
 
-function paint(
-  montage: Montage & { desktopUrl: string; mobileUrl?: string; offset: number },
-) {
+function paint(montage: Montage & { offset: number }) {
   const canvas = document.getElementById("canvas")!;
   for (const [key, value] of Object.entries(montage.palette)) {
     canvas.style.setProperty(`--${key}`, value);
@@ -101,8 +273,8 @@ function paint(
   canvas.innerHTML = `<div class="glow"></div><div class="grid"></div>
     <div class="logo">${montage.logo}</div><div class="tag">${montage.tag}</div>
     <div class="scene" style="top:${montage.offset}px">
-    <div class="stage"><div class="window"><div class="bar"><i></i><i></i><i></i><span>${montage.url}</span></div><img src="${montage.desktopUrl}"></div></div>
-    ${montage.mobileUrl ? `<div class="phone"><img src="${montage.mobileUrl}"></div>` : ""}
+    <div class="stage"><div class="window"><div class="bar"><i></i><i></i><i></i><span>${montage.url}</span></div><img src="${montage.desktop}"></div></div>
+    ${montage.mobile ? `<div class="phone"><img src="${montage.mobile}"></div>` : ""}
     ${montage.extras}
     </div>`;
   return Promise.all(
@@ -117,11 +289,10 @@ async function main() {
   for (const format of FORMATS) {
     await page.setViewportSize({ width: 1600, height: format.height });
     for (const montage of MONTAGES) {
+      if (format.suffix && !montage.tall) continue;
       await page.goto(TEMPLATE.href);
       await page.evaluate(paint, {
         ...montage,
-        desktopUrl: asset(montage.desktop),
-        mobileUrl: montage.mobile && asset(montage.mobile),
         offset: format.offset,
       });
       const file = path.join(
