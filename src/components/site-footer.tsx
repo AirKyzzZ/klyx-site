@@ -1,10 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { ConsentSettingsButton } from "@/components/analytics/consent-settings-button";
 import { KlyxMark } from "@/components/brand/klyx-mark";
 import { PageViewToggle } from "@/components/machine-view/view-toggle";
 import { Hr } from "@/components/section";
 import { Link } from "@/i18n/navigation";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics/consent";
 import { site, socialLinks } from "@/lib/site";
 
 const columnTitle = "text-text-3 text-[0.8125rem] font-medium";
@@ -164,6 +166,14 @@ export async function SiteFooter() {
                 {t("privacy")}
               </Link>
             </li>
+            {GA_MEASUREMENT_ID && (
+              <li>
+                <ConsentSettingsButton
+                  label={t("cookieSettings")}
+                  className="hover:text-text transition-colors duration-(--d-fast)"
+                />
+              </li>
+            )}
           </ul>
         </div>
       </div>

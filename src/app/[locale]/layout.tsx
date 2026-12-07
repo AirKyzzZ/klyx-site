@@ -9,6 +9,7 @@ import {
 } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { AnalyticsConsent } from "@/components/analytics/analytics-consent";
 import { AnalyticsIsland } from "@/components/analytics/analytics-island";
 import { JsonLd } from "@/components/json-ld";
 import { MachineView } from "@/components/machine-view/machine-view";
@@ -70,6 +71,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         <NextIntlClientProvider messages={{ machine }}>
           <div className="relative isolate">
             <Rails />
+            <AnalyticsConsent />
             <SiteHeader />
             <main className="relative">{children}</main>
             <SiteFooter />

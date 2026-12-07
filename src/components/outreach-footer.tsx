@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
 
+import { ConsentSettingsButton } from "@/components/analytics/consent-settings-button";
 import { Hr } from "@/components/section";
 import { Link } from "@/i18n/navigation";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics/consent";
 import { OUTREACH_PROOF_LINE } from "@/lib/outreach-pages";
 
 const footerLink = "hover:text-text transition-colors duration-(--d-fast)";
@@ -38,6 +40,14 @@ export async function OutreachFooter() {
                 {privacy("title")}
               </Link>
             </li>
+            {GA_MEASUREMENT_ID && (
+              <li>
+                <ConsentSettingsButton
+                  label={footer("cookieSettings")}
+                  className={footerLink}
+                />
+              </li>
+            )}
           </ul>
         </div>
       </div>

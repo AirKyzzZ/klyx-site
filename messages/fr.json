@@ -48,7 +48,15 @@
     "legal": "Mentions légales",
     "privacy": "Confidentialité",
     "copyright": "© {year} Klyx, par Maxime Mansiet. Prix en € HT.",
-    "siret": "SIRET {siret}"
+    "siret": "SIRET {siret}",
+    "cookieSettings": "Gérer les cookies"
+  },
+  "consent": {
+    "title": "Mesure d'audience",
+    "body": "Avec votre accord, nous utilisons Google Analytics pour savoir quelles pages sont lues. Il dépose des cookies sur votre appareil. Sans accord, rien n'est chargé, et vous pouvez changer d'avis à tout moment.",
+    "more": "En savoir plus",
+    "accept": "Accepter",
+    "refuse": "Refuser"
   },
   "home": {
     "hero": {
@@ -2372,10 +2380,20 @@
     "analytics": {
       "title": "Mesure d'audience et cookies",
       "body": "Nous mesurons la fréquentation du site avec PostHog, sur son infrastructure européenne (PostHog Cloud EU, données hébergées dans l'Union européenne). L'outil fonctionne sans cookie et n'écrit rien dans votre navigateur, ni cookie ni stockage local : une visite n'est pas reliée à vos visites précédentes, ni suivie sur d'autres sites. Seuls sont mesurés les pages vues, les clics sur les boutons de rendez-vous et de devis, et le résultat de l'envoi du formulaire de contact (réussi ou non), jamais son contenu.",
-      "purpose": "Finalité : produire des statistiques de fréquentation agrégées, pour savoir quelles pages servent. Ces données ne sont ni croisées avec d'autres traitements, ni cédées, ni utilisées pour de la publicité, et l'adresse IP n'est pas conservée. Cette mesure remplit les conditions posées par la CNIL pour exempter la mesure d'audience de consentement, c'est pourquoi aucun bandeau ne vous est présenté.",
+      "purpose": "Finalité : produire des statistiques de fréquentation agrégées, pour savoir quelles pages servent. Ces données ne sont ni croisées avec d'autres traitements, ni cédées, ni utilisées pour de la publicité, et l'adresse IP n'est pas conservée. Cette mesure remplit les conditions posées par la CNIL pour exempter la mesure d'audience de consentement, c'est pourquoi elle ne vous demande pas votre accord.",
       "retention": "Durée de conservation : 13 mois au plus, réglée dans le projet PostHog de Klyx.",
       "optOut": "Pour vous opposer à cette mesure, activez l'option « Do Not Track » ou « Global Privacy Control » de votre navigateur : l'outil n'est alors pas chargé. Un bloqueur de contenu a le même effet. Comme rien n'est stocké sur votre appareil, il n'y a pas de choix à enregistrer de notre côté. Vous pouvez aussi écrire à {email}.",
-      "cookies": "En dehors de cela, le site dépose un seul cookie technique, qui retient la langue d'affichage, et aucun cookie publicitaire."
+      "cookies": "En dehors de cela, le site dépose un seul cookie technique, qui retient la langue d'affichage, et aucun cookie publicitaire.",
+      "cookiesWithGa": "En dehors de cela, le site dépose un cookie technique qui retient la langue d'affichage et, seulement si vous l'acceptez, les cookies de Google Analytics décrits ci-dessous. Aucun cookie publicitaire."
+    },
+    "googleAnalytics": {
+      "title": "Google Analytics, avec votre accord",
+      "body": "Si vous l'acceptez dans le bandeau cookies, nous mesurons aussi l'audience avec Google Analytics 4. Sans votre accord, ce service n'est pas chargé et aucune donnée n'est envoyée à Google. Votre choix et sa date sont enregistrés dans le stockage local de votre navigateur, pas dans un cookie, et le bandeau vous est reproposé au bout de 6 mois.",
+      "cookies": "Avec votre accord, Google Analytics dépose deux cookies : _ga, qui distingue un navigateur d'un autre, et {gaCookie}, qui garde l'état de la visite en cours. Ils durent 13 mois au plus. Sont mesurés les pages vues, les clics sur les boutons de rendez-vous et de devis, et le résultat de l'envoi du formulaire de contact, jamais son contenu.",
+      "purpose": "Finalité : des statistiques de fréquentation plus fines (provenance des visites, parcours d'une page à l'autre, demandes de contact abouties), pour améliorer le site. Les signaux publicitaires et Google Signals sont désactivés : ces données ne servent pas à la publicité et ne sont pas croisées avec un compte Google.",
+      "processor": "Google Ireland Limited traite ces données pour notre compte, en tant que sous-traitant. Google pouvant y accéder depuis les États-Unis, un transfert hors de l'Union européenne est possible : il repose sur le Data Privacy Framework UE-États-Unis, auquel Google LLC adhère.",
+      "retention": "Durée de conservation : 13 mois au plus pour les cookies, 14 mois au plus pour les données dans Google Analytics.",
+      "withdraw": "Vous pouvez retirer votre accord à tout moment avec le lien « Gérer les cookies » en bas de chaque page : la mesure s'arrête aussitôt et les cookies _ga sont effacés de votre navigateur. Refuser ne change rien à l'accès au site."
     },
     "hosting": {
       "title": "Hébergement et transferts",

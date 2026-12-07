@@ -6,28 +6,11 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 import { track } from "@/lib/analytics/track";
 
+import { whenIdle } from "./when-idle";
+
 type Runtime = typeof import("./analytics-runtime");
 
 const PRICING_PATHS = new Set(["/tarifs", "/en/pricing"]);
-
-function whenIdle(callback: () => void) {
-  let cancel = () => {};
-  const schedule = () => {
-    if ("requestIdleCallback" in window) {
-      const id = requestIdleCallback(callback, { timeout: 4000 });
-      cancel = () => cancelIdleCallback(id);
-    } else {
-      const id = setTimeout(callback, 1500);
-      cancel = () => clearTimeout(id);
-    }
-  };
-  if (document.readyState === "complete") schedule();
-  else window.addEventListener("load", schedule, { once: true });
-  return () => {
-    window.removeEventListener("load", schedule);
-    cancel();
-  };
-}
 
 export function AnalyticsIsland() {
   const pathname = usePathname();
