@@ -9,7 +9,7 @@ const run = (path: string) => proxy(new NextRequest(`https://klyx.fr${path}`));
 
 describe("proxy legacy redirects", () => {
   it.each([
-    ["/agence-web-bordeaux", "/"],
+    ["/agence-web-bordeaux", "/services/creation-site-web"],
     ["/category/actualites", "/"],
     ["/author/maxime", "/"],
     ["/feed", "/blog/rss.xml"],
@@ -26,7 +26,9 @@ describe("proxy legacy redirects", () => {
   it("redirects a legacy path with a trailing slash in one hop", () => {
     const response = run("/agence-web-bordeaux/");
     expect(response.status).toBe(308);
-    expect(new URL(response.headers.get("location") ?? "").pathname).toBe("/");
+    expect(new URL(response.headers.get("location") ?? "").pathname).toBe(
+      "/services/creation-site-web",
+    );
   });
 
   it("still returns 410 for WordPress internals", () => {

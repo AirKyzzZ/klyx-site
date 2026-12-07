@@ -30,10 +30,12 @@ test("unknown blog post returns 404", async ({ request }) => {
 
 const LEAD_MAGNET = "/wp-content/uploads/2025/07/guide_vitrine_essentiels.pdf";
 
-test("old /agence-web-bordeaux/ ends up on /", async ({ request }) => {
+test("old /agence-web-bordeaux/ ends up on the website service page", async ({
+  request,
+}) => {
   const response = await request.get("/agence-web-bordeaux/");
   expect(response.status()).toBe(200);
-  expect(new URL(response.url()).pathname).toBe("/");
+  expect(new URL(response.url()).pathname).toBe("/services/creation-site-web");
 });
 
 for (const path of ["/category/actualites/", "/author/maxime/"]) {

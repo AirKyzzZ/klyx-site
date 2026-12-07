@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
@@ -19,10 +19,20 @@ import { resolvePageLocale } from "@/i18n/page-locale";
 import { type Locale, routing } from "@/i18n/routing";
 import { getCaseStudies, getCaseStudy } from "@/lib/content";
 import { caseStudyJsonLd } from "@/lib/json-ld";
+import { offerPages } from "@/lib/offer-pages";
 import { getSiteShot } from "@/lib/proof";
-import { followingItems } from "@/lib/related-content";
+import {
+  CASE_SECTORS,
+  caseServices,
+  followingItems,
+} from "@/lib/related-content";
+import { sectorPages } from "@/lib/sector-pages";
 import { brandedTitle, buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+
+const FACT_ROW = "border-line flex flex-col gap-1 border-t py-4";
+const FACT_LINK =
+  "text-text hover:text-accent-text inline-flex items-center gap-1 underline decoration-1 underline-offset-[3px] transition-colors duration-(--d-fast)";
 
 type CasePageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -66,7 +76,10 @@ export default async function CasePage({ params }: CasePageProps) {
   const { slug } = await params;
   const { meta, Content, following } = await loadCase(locale, slug);
   const t = await getTranslations({ locale, namespace: "cases" });
+  const nav = await getTranslations({ locale, namespace: "nav" });
   const shot = getSiteShot(meta.slug);
+  const services = caseServices(meta.slug);
+  const sector = CASE_SECTORS[meta.slug];
   const liveUrl = meta.live === false ? null : meta.url;
 
   const facts = [
@@ -142,7 +155,7 @@ export default async function CasePage({ params }: CasePageProps) {
               </div>
             ))}
             {liveUrl && (
-              <div className="border-line flex flex-col gap-1 border-t py-4">
+              <div className={FACT_ROW}>
                 <dt className="text-text-3 text-[0.8125rem]">
                   {t("labels.url")}
                 </dt>
@@ -151,11 +164,42 @@ export default async function CasePage({ params }: CasePageProps) {
                     href={liveUrl}
                     target="_blank"
                     rel="noopener"
-                    className="text-text hover:text-accent-text inline-flex items-center gap-1 underline decoration-1 underline-offset-[3px] transition-colors duration-(--d-fast)"
+                    className={FACT_LINK}
                   >
                     {hostOf(liveUrl)}
                     <ArrowUpRight aria-hidden="true" className="size-3.5" />
                   </a>
+                </dd>
+              </div>
+            )}
+            {services.length > 0 && (
+              <div className={FACT_ROW}>
+                <dt className="text-text-3 text-[0.8125rem]">
+                  {t("labels.service", { count: services.length })}
+                </dt>
+                {services.map((key) => (
+                  <dd key={key} className="text-[0.9375rem]">
+                    <Link href={offerPages[key].pathname} className={FACT_LINK}>
+                      {t(`services.${key}`)}
+                      <ArrowRight aria-hidden="true" className="size-3.5" />
+                    </Link>
+                  </dd>
+                ))}
+              </div>
+            )}
+            {sector && (
+              <div className={FACT_ROW}>
+                <dt className="text-text-3 text-[0.8125rem]">
+                  {t("labels.sector")}
+                </dt>
+                <dd className="text-[0.9375rem]">
+                  <Link
+                    href={sectorPages[sector].pathname}
+                    className={FACT_LINK}
+                  >
+                    {nav(sector)}
+                    <ArrowRight aria-hidden="true" className="size-3.5" />
+                  </Link>
                 </dd>
               </div>
             )}

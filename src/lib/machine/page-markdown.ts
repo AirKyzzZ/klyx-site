@@ -65,7 +65,11 @@ import { type AppPathname, absoluteUrl } from "@/lib/seo";
 import { CREDITS } from "@/lib/credits";
 import { getGithubContributions } from "@/lib/proof";
 import { faqThemes } from "@/lib/faq-page";
-import { followingItems } from "@/lib/related-content";
+import {
+  CASE_SECTORS,
+  caseServices,
+  followingItems,
+} from "@/lib/related-content";
 import {
   BORDEAUX_BLOG_PILLAR,
   BORDEAUX_EXAMPLES,
@@ -606,6 +610,11 @@ async function offerPageMarkdown(
   const cases = config.proofSlugs.flatMap((slug) =>
     studies.filter((study) => study.slug === slug),
   );
+  const localCases = LOCAL_CASES.flatMap((slug) =>
+    caseServices(slug).includes(config.key)
+      ? studies.filter((study) => study.slug === slug)
+      : [],
+  );
   const post = (await getPosts(locale)).find(
     (item) => item.slug === OFFER_POST_SLUGS[config.key],
   );
@@ -691,12 +700,40 @@ async function offerPageMarkdown(
         post.title,
         absoluteUrl(locale, "/blog/[slug]", { slug: post.slug }),
       )}`,
+    config.local === "link" &&
+      `${page("bordeaux")} ${link(
+        page("bordeauxLink"),
+        absoluteUrl(locale, "/agence-ia-bordeaux"),
+      )}`,
     config.sectors.length > 0 &&
       `${page("sectors")} ${config.sectors
         .map((key) =>
           link(nav(key), absoluteUrl(locale, sectorPages[key].pathname)),
         )
         .join(", ")}`,
+    ...(config.local === "faq"
+      ? [
+          `## ${t("local.title")}`,
+          t("local.intro"),
+          localCases.length > 0 &&
+            `${t("local.casesLead")} ${localCases
+              .map((study) =>
+                link(
+                  study.name,
+                  absoluteUrl(locale, "/realisations/[slug]", {
+                    slug: study.slug,
+                  }),
+                ),
+              )
+              .join(", ")}`,
+          ...messageList(
+            t,
+            "local.faq.items",
+            ["question", "answer"],
+            prices,
+          ).flatMap((item) => [`### ${item.question}`, item.answer]),
+        ]
+      : []),
     ...faqBlocks(
       t("faq.title"),
       messageList(t, "faq.items", ["question", "answer"], prices),
@@ -802,7 +839,10 @@ async function caseStudy(
   const meta = cases.find((c) => c.slug === params.slug);
   if (!meta) return null;
   const t = getStaticTranslator(locale, "cases");
+  const nav = getStaticTranslator(locale, "nav");
   const following = followingItems(cases, meta.slug, 3);
+  const services = caseServices(meta.slug);
+  const sector = CASE_SECTORS[meta.slug];
 
   return doc([
     ...intro(locale, "/realisations/[slug]", meta.title, params),
@@ -814,6 +854,34 @@ async function caseStudy(
       labelled(locale, t("labels.outcome"), t("labels.noOutcome")),
       ...(meta.status
         ? [labelled(locale, t("labels.status"), t(`status.${meta.status}`))]
+        : []),
+      ...(services.length > 0
+        ? [
+            labelled(
+              locale,
+              t("labels.service", { count: services.length }),
+              services
+                .map((key) =>
+                  link(
+                    t(`services.${key}`),
+                    absoluteUrl(locale, offerPages[key].pathname),
+                  ),
+                )
+                .join(", "),
+            ),
+          ]
+        : []),
+      ...(sector
+        ? [
+            labelled(
+              locale,
+              t("labels.sector"),
+              link(
+                nav(sector),
+                absoluteUrl(locale, sectorPages[sector].pathname),
+              ),
+            ),
+          ]
         : []),
     ]),
     meta.live !== false && link(t("labels.visit"), meta.url),

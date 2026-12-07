@@ -65,7 +65,12 @@ export function organizationJsonLd(locale: Locale): JsonLdObject {
       "@id": PERSON_ID,
       name: site.founder,
     },
-    sameAs: [site.socials.linkedinCompany, site.socials.instagram],
+    hasMap: site.mapsUrl,
+    sameAs: [
+      site.socials.linkedinCompany,
+      site.socials.instagram,
+      site.mapsUrl,
+    ],
   };
 }
 

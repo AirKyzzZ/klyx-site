@@ -68,8 +68,8 @@ describe("findLegacyRedirect", () => {
     findLegacyRedirect(pathname, new URLSearchParams(query));
 
   it.each([
-    ["/agence-web-bordeaux", "/"],
-    ["/agence-web-bordeaux/", "/"],
+    ["/agence-web-bordeaux", "/services/creation-site-web"],
+    ["/agence-web-bordeaux/", "/services/creation-site-web"],
     ["/category", "/"],
     ["/category/actualites/web", "/"],
     ["/author/maxime/", "/"],
@@ -107,7 +107,7 @@ describe("proxy redirects", () => {
   it.each([
     ["/feed", "https://klyx.fr/blog/rss.xml"],
     ["/feed/", "https://klyx.fr/blog/rss.xml"],
-    ["/agence-web-bordeaux/", "https://klyx.fr/"],
+    ["/agence-web-bordeaux/", "https://klyx.fr/services/creation-site-web"],
     ["/author/maxime/", "https://klyx.fr/"],
   ])("sends %s to %s in one hop", (url, location) => {
     expect(redirectOf(url)).toEqual({ status: 308, location });

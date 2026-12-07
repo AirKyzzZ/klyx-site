@@ -14,6 +14,7 @@ export const site = {
     postalCode: "33120",
     locality: "Arcachon",
   },
+  mapsUrl: "https://maps.google.com/?cid=10596394577775705154",
   calUrl: process.env.NEXT_PUBLIC_CAL_URL,
   legalUpdatedAt: "2026-11-24",
   pagesUpdatedAt: "2026-11-23",

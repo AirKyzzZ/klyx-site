@@ -9,7 +9,11 @@ type LegacyRedirect = {
 };
 
 export const legacyRedirects: LegacyRedirect[] = [
-  { source: "/agence-web-bordeaux", destination: "/", permanent: true },
+  {
+    source: "/agence-web-bordeaux",
+    destination: "/services/creation-site-web",
+    permanent: true,
+  },
   { source: "/category/:path*", destination: "/", permanent: true },
   { source: "/author/:path*", destination: "/", permanent: true },
   { source: "/feed", destination: "/blog/rss.xml", permanent: true },

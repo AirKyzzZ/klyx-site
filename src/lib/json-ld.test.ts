@@ -162,11 +162,18 @@ describe("organizationJsonLd", () => {
     });
   });
 
-  it("lists company profiles only in sameAs", () => {
+  it("lists company profiles and the Maps listing in sameAs", () => {
     expect(organizationJsonLd("fr").sameAs).toEqual([
       site.socials.linkedinCompany,
       site.socials.instagram,
+      "https://maps.google.com/?cid=10596394577775705154",
     ]);
+  });
+
+  it("points hasMap at the Google Maps listing", () => {
+    expect(organizationJsonLd("fr").hasMap).toBe(
+      "https://maps.google.com/?cid=10596394577775705154",
+    );
   });
 });
 

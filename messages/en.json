@@ -10,7 +10,7 @@
     "cases": "Work",
     "pricing": "Pricing",
     "about": "About",
-    "bordeaux": "AI agency Bordeaux",
+    "bordeaux": "AI agency in Bordeaux",
     "blog": "Blog",
     "contact": "Contact",
     "book": "Book a call",
@@ -92,7 +92,8 @@
         "automation": "Automations",
         "geo": "Getting cited by ChatGPT",
         "content": "LinkedIn and video content",
-        "useCases": "Examples by industry"
+        "useCases": "Examples by industry",
+        "bordeaux": "AI agency in Bordeaux"
       },
       "art": {
         "domain": "your-site.com",
@@ -562,6 +563,31 @@
       "title": "How much does a website cost?",
       "body": "A one-page site starts at {landingPrice}, a 5 to 8 page site at {siteIaPrice} and a custom site at {siteCustomPrice}. The quote is free, and the price no longer moves once the scope is signed.",
       "link": "See all prices"
+    },
+    "local": {
+      "title": "Your website in Bordeaux and Gironde.",
+      "intro": "Klyx is based in Bordeaux. We build websites for small businesses, freelancers and non-profits in the Bordeaux area and the rest of Gironde.",
+      "casesLead": "Websites delivered in Gironde:",
+      "faq": {
+        "items": {
+          "local": {
+            "question": "Do you work with businesses in Bordeaux and Gironde?",
+            "answer": "Yes, Klyx is based in Bordeaux. Websites we delivered in Gironde include PKBA, a parkour club, and VertiFlow, a clothing brand, both on the Arcachon Basin, and Lady Gallery, an event run by students at the University of Bordeaux. We also work remotely across France."
+          },
+          "meeting": {
+            "question": "Can we meet in person in Bordeaux?",
+            "answer": "Yes. Scoping happens by video or in person, as you prefer, and we travel around the Bordeaux area if needed. Most conversations after that happen by video."
+          },
+          "price": {
+            "question": "How much does a website cost in Bordeaux?",
+            "answer": "Prices are public: a one-page site from {landingPrice}, a 5 to 8 page site from {siteIaPrice} and a custom site from {siteCustomPrice}. The quote is free and the price is set in writing before work starts."
+          },
+          "project": {
+            "question": "How does a website project with Klyx in Bordeaux work?",
+            "answer": "A call to frame the project, structure and design for you to approve, the build on a test address, then launch on your domain. Allow 1 to 2 weeks for a one-page site and 3 to 4 weeks for a 5 to 8 page site."
+          }
+        }
+      }
     },
     "faq": {
       "title": "Common questions.",
@@ -1791,6 +1817,8 @@
       "client": "Client",
       "year": "Year",
       "stack": "Technologies",
+      "service": "{count, plural, one {Service} other {Services}}",
+      "sector": "Industry",
       "visit": "Visit the site",
       "read": "Read the case study",
       "all": "See all our work",
@@ -1802,6 +1830,15 @@
       "status": "Status",
       "shot": "Screenshot of {name}",
       "mobileShot": "Screenshot of {name} on a phone"
+    },
+    "services": {
+      "sites": "Website design",
+      "agents": "AI agents",
+      "fde": "Dedicated developer",
+      "audit": "AI audit",
+      "automation": "AI automation",
+      "geo": "AI search visibility",
+      "content": "AI content"
     },
     "status": {
       "inDevelopment": "In development"
@@ -3198,6 +3235,8 @@
     "sample": "Example",
     "sectors": "Examples by sector:",
     "relatedPost": "Read next:",
+    "bordeaux": "In Gironde:",
+    "bordeauxLink": "AI agency and consultant in Bordeaux",
     "stack": {
       "title": "The tools and models we deploy",
       "body": "We pick the model for the task, the cost and where your data has to stay.",
