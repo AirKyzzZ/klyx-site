@@ -80,6 +80,7 @@ import {
   type SectorWorkflow,
   sectorPages,
 } from "@/lib/sector-pages";
+import { getPrivacySections, privacyValues } from "@/lib/privacy-sections";
 import { site, socialLinks } from "@/lib/site";
 import { DEPLOYED_TECH, type ToolGroup } from "@/lib/tools";
 
@@ -1406,15 +1407,6 @@ async function legal(locale: Locale): Promise<string> {
   ]);
 }
 
-const PRIVACY_SECTIONS = [
-  { key: "contactForm", paragraphs: ["body"] },
-  { key: "booking", paragraphs: ["body"] },
-  {
-    key: "analytics",
-    paragraphs: ["body", "purpose", "retention", "optOut", "cookies"],
-  },
-  { key: "hosting", paragraphs: ["body"] },
-] as const;
 const PROSPECTION_PARAGRAPHS = [
   "intro",
   "legalBasis",
@@ -1425,12 +1417,12 @@ const PROSPECTION_PARAGRAPHS = [
 
 async function privacy(locale: Locale): Promise<string> {
   const t = getStaticTranslator(locale, "privacy");
-  const values = { email: site.email };
+  const values = privacyValues(site.email);
   return doc([
     ...intro(locale, "/confidentialite", t("title")),
     t("updated", { date: formatDate(locale, site.legalUpdatedAt) }),
     t("intro", values),
-    ...PRIVACY_SECTIONS.flatMap(({ key, paragraphs }) => [
+    ...getPrivacySections().flatMap(({ key, paragraphs }) => [
       `## ${t(`${key}.title`)}`,
       ...paragraphs.map((paragraph) => t(`${key}.${paragraph}`, values)),
     ]),

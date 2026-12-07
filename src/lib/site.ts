@@ -15,7 +15,7 @@ export const site = {
     locality: "Arcachon",
   },
   calUrl: process.env.NEXT_PUBLIC_CAL_URL,
-  legalUpdatedAt: "2026-11-24",
+  legalUpdatedAt: "2026-12-07",
   pagesUpdatedAt: "2026-11-23",
   socials: {
     linkedinCompany: "https://www.linkedin.com/company/klyx-studio",

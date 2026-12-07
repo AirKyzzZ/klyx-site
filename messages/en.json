@@ -48,7 +48,15 @@
     "legal": "Legal notice",
     "privacy": "Privacy",
     "copyright": "© {year} Klyx, by Maxime Mansiet. Prices exclude VAT.",
-    "siret": "SIRET {siret}"
+    "siret": "SIRET {siret}",
+    "cookieSettings": "Cookie settings"
+  },
+  "consent": {
+    "title": "Audience measurement",
+    "body": "With your consent, we use Google Analytics to see which pages get read. It sets cookies on your device. Without consent nothing loads, and you can change your mind at any time.",
+    "more": "Learn more",
+    "accept": "Accept",
+    "refuse": "Decline"
   },
   "home": {
     "hero": {
@@ -2335,10 +2343,20 @@
     "analytics": {
       "title": "Audience measurement and cookies",
       "body": "We measure traffic on this site with PostHog, on its European infrastructure (PostHog Cloud EU, data hosted in the European Union). It runs without cookies and writes nothing to your browser, neither cookies nor local storage: a visit is not linked to your earlier visits, nor tracked across other sites. We only measure page views, clicks on the booking and quote buttons, and whether a contact form submission succeeded or failed, never its content.",
-      "purpose": "Purpose: aggregate traffic statistics, to learn which pages are useful. This data is not combined with any other processing, not shared or sold, not used for advertising, and IP addresses are not kept. This setup meets the conditions the CNIL (French data protection authority) sets for exempting audience measurement from consent, which is why you see no consent banner.",
+      "purpose": "Purpose: aggregate traffic statistics, to learn which pages are useful. This data is not combined with any other processing, not shared or sold, not used for advertising, and IP addresses are not kept. This setup meets the conditions the CNIL (French data protection authority) sets for exempting audience measurement from consent, which is why it does not ask for yours.",
       "retention": "Retention: 13 months at most, set in Klyx's PostHog project.",
       "optOut": "To object, turn on your browser's \"Do Not Track\" or \"Global Privacy Control\" setting: the tool is then not loaded. A content blocker has the same effect. Since nothing is stored on your device, there is no choice for us to record. You can also write to {email}.",
-      "cookies": "Apart from that, the site sets a single technical cookie that remembers your display language, and no advertising cookies."
+      "cookies": "Apart from that, the site sets a single technical cookie that remembers your display language, and no advertising cookies.",
+      "cookiesWithGa": "Apart from that, the site sets a technical cookie that remembers your display language and, only if you accept them, the Google Analytics cookies described below. No advertising cookies."
+    },
+    "googleAnalytics": {
+      "title": "Google Analytics, with your consent",
+      "body": "If you accept it in the cookie banner, we also measure traffic with Google Analytics 4. Without your consent, it is not loaded and no data is sent to Google. Your choice and its date are saved in your browser's local storage, not in a cookie, and the banner asks again after 6 months.",
+      "cookies": "With your consent, Google Analytics sets two cookies: _ga, which tells one browser from another, and {gaCookie}, which keeps the state of the current visit. They last 13 months at most. We measure page views, clicks on the booking and quote buttons, and whether a contact form submission succeeded, never its content.",
+      "purpose": "Purpose: more detailed traffic statistics (where visits come from, paths from page to page, completed contact requests), to improve the site. Advertising signals and Google Signals are turned off: this data is not used for advertising and is not linked to a Google account.",
+      "processor": "Google Ireland Limited processes this data on our behalf, as a processor. Since Google may access it from the United States, a transfer outside the European Union is possible: it relies on the EU-US Data Privacy Framework, which Google LLC participates in.",
+      "retention": "Retention: 13 months at most for the cookies, 14 months at most for the data in Google Analytics.",
+      "withdraw": "You can withdraw your consent at any time with the \"Cookie settings\" link at the bottom of every page: measurement stops right away and the _ga cookies are deleted from your browser. Declining changes nothing about access to the site."
     },
     "hosting": {
       "title": "Hosting and transfers",
