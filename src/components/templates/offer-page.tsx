@@ -22,6 +22,7 @@ import {
 } from "@/components/sections/offer-page-hero";
 import { TermsCard, TierCards } from "@/components/sections/tier-cards";
 import { CaseRow } from "@/components/ui-kit/case-row";
+import { FaqList } from "@/components/ui-kit/faq-list";
 import { MethodSteps } from "@/components/ui-kit/method-steps";
 import { PageSection } from "@/components/ui-kit/page-section";
 import { SectionHeader } from "@/components/ui-kit/section-header";
@@ -34,6 +35,7 @@ import {
 } from "@/i18n/message-list";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { LOCAL_CASES } from "@/lib/bordeaux-page";
 import { type CaseStudyMeta, getCaseStudies, getPosts } from "@/lib/content";
 import { offerPageJsonLd } from "@/lib/json-ld";
 import { getOfferCopy } from "@/lib/offer-copy";
@@ -44,7 +46,7 @@ import {
   getPriceValues,
   type OfferId,
 } from "@/lib/offers";
-import { OFFER_POST_SLUGS } from "@/lib/related-content";
+import { caseServices, OFFER_POST_SLUGS } from "@/lib/related-content";
 import { sectorPages } from "@/lib/sector-pages";
 import { buildMetadata } from "@/lib/seo";
 import { DEPLOYED_TECH } from "@/lib/tools";
@@ -126,12 +128,21 @@ export async function OfferPage({
   })) as Translate;
   const prices = getPriceValues(locale);
   const faq = messageList(t, "faq.items", ["question", "answer"], prices);
+  const localFaq =
+    config.local === "faq"
+      ? messageList(t, "local.faq.items", ["question", "answer"], prices)
+      : [];
   const relatedPost = (await getPosts(locale)).find(
     (post) => post.slug === OFFER_POST_SLUGS[config.key],
   );
   const studies = await getCaseStudies(locale);
   const cases = config.proofSlugs.flatMap((slug) =>
     studies.filter((study) => study.slug === slug),
+  );
+  const localCases = LOCAL_CASES.flatMap((slug) =>
+    caseServices(slug).includes(config.key)
+      ? studies.filter((study) => study.slug === slug)
+      : [],
   );
   const anchor = offerPriceParts(config.anchor, locale, page, offersT);
   const Block = BLOCKS[config.block];
@@ -176,7 +187,7 @@ export async function OfferPage({
           pathname: config.pathname,
           navKey: config.key,
           offerIds: config.tiers,
-          faq,
+          faq: [...localFaq, ...faq],
         })}
       />
 
@@ -324,6 +335,14 @@ export async function OfferPage({
                 </Link>
               </li>
             )}
+            {config.local === "link" && (
+              <li>
+                {page("bordeaux")}{" "}
+                <Link href="/agence-ia-bordeaux" className={LINK_CLASS}>
+                  {page("bordeauxLink")}
+                </Link>
+              </li>
+            )}
             {config.sectors.length > 0 && (
               <li>
                 {page("sectors")}{" "}
@@ -343,6 +362,37 @@ export async function OfferPage({
           </ul>
         </SectionHeader>
       </PageSection>
+
+      {localFaq.length > 0 && (
+        <PageSection id="bordeaux">
+          <FaqList
+            title={t("local.title")}
+            intro={t("local.intro")}
+            items={localFaq}
+            aside={
+              localCases.length > 0 && (
+                <p className="text-text-2 text-[0.9375rem] leading-normal">
+                  {t("local.casesLead")}{" "}
+                  {localCases.map((study, i) => (
+                    <Fragment key={study.slug}>
+                      {i > 0 && ", "}
+                      <Link
+                        href={{
+                          pathname: "/realisations/[slug]",
+                          params: { slug: study.slug },
+                        }}
+                        className={LINK_CLASS}
+                      >
+                        {study.name}
+                      </Link>
+                    </Fragment>
+                  ))}
+                </p>
+              )
+            }
+          />
+        </PageSection>
+      )}
 
       <Faq
         id="faq"

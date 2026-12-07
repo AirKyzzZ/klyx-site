@@ -80,6 +80,7 @@ export const ALSO_OFFERS = [
   { key: "geo", href: "/services/geo-referencement-ia" },
   { key: "content", href: "/services/creation-contenu-ia" },
   { key: "useCases", href: "/cas-usage" },
+  { key: "bordeaux", href: "/agence-ia-bordeaux" },
 ] as const;
 
 export const HOME_USE_CASES = [

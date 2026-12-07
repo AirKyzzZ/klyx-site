@@ -10,7 +10,7 @@
     "cases": "Réalisations",
     "pricing": "Tarifs",
     "about": "À propos",
-    "bordeaux": "Agence IA Bordeaux",
+    "bordeaux": "Agence IA à Bordeaux",
     "blog": "Blog",
     "contact": "Contact",
     "book": "Réserver un appel",
@@ -92,7 +92,8 @@
         "automation": "Automatisations",
         "geo": "Référencement sur ChatGPT",
         "content": "Contenu LinkedIn et vidéo",
-        "useCases": "Exemples par secteur"
+        "useCases": "Exemples par secteur",
+        "bordeaux": "Agence IA à Bordeaux"
       },
       "art": {
         "domain": "votre-site.fr",
@@ -562,6 +563,31 @@
       "title": "Combien coûte un site ?",
       "body": "Un site une page démarre à {landingPrice}, un site de 5 à 8 pages à {siteIaPrice} et un site sur mesure à {siteCustomPrice}. Le devis est gratuit, et le prix ne bouge plus une fois le périmètre signé.",
       "link": "Voir tous les tarifs"
+    },
+    "local": {
+      "title": "Votre site web à Bordeaux et en Gironde.",
+      "intro": "Klyx est basé à Bordeaux. On crée les sites des PME, des indépendants et des associations de la métropole et du reste de la Gironde.",
+      "casesLead": "Sites livrés en Gironde :",
+      "faq": {
+        "items": {
+          "local": {
+            "question": "Travaillez-vous avec des entreprises de Bordeaux et de Gironde ?",
+            "answer": "Oui, Klyx est basé à Bordeaux. Parmi les sites livrés en Gironde : PKBA, un club de parkour, et VertiFlow, une marque de vêtements, tous deux sur le Bassin d'Arcachon, et Lady Gallery, un événement d'étudiantes de l'Université de Bordeaux. On travaille aussi à distance partout en France."
+          },
+          "meeting": {
+            "question": "Peut-on se voir en rendez-vous à Bordeaux ?",
+            "answer": "Oui. Le cadrage se fait en visio ou en rendez-vous, comme vous préférez, et on se déplace dans la région bordelaise si besoin. La plupart des échanges se font ensuite en visio."
+          },
+          "price": {
+            "question": "Combien coûte la création d'un site web à Bordeaux ?",
+            "answer": "Les prix sont publics : un site une page à partir de {landingPrice}, un site de 5 à 8 pages à partir de {siteIaPrice} et un site sur mesure à partir de {siteCustomPrice}. Le devis est gratuit et le prix est fixé par écrit avant de commencer."
+          },
+          "project": {
+            "question": "Comment se passe un projet de site avec Klyx à Bordeaux ?",
+            "answer": "Un appel pour cadrer, la structure et le design à valider, le développement sur une adresse de test, puis la mise en ligne sur votre domaine. Comptez 1 à 2 semaines pour un site une page, 3 à 4 semaines pour un site de 5 à 8 pages."
+          }
+        }
+      }
     },
     "faq": {
       "title": "Questions fréquentes.",
@@ -1791,6 +1817,8 @@
       "client": "Client",
       "year": "Année",
       "stack": "Technologies",
+      "service": "{count, plural, one {Service} other {Services}}",
+      "sector": "Secteur",
       "visit": "Voir le site",
       "read": "Lire l'étude de cas",
       "all": "Toutes les réalisations",
@@ -1802,6 +1830,15 @@
       "status": "Statut",
       "shot": "Capture de {name}",
       "mobileShot": "Capture de {name} sur téléphone"
+    },
+    "services": {
+      "sites": "Création de site web",
+      "agents": "Agents IA",
+      "fde": "Développeur dédié",
+      "audit": "Audit IA",
+      "automation": "Automatisation IA",
+      "geo": "Référencement IA",
+      "content": "Contenu IA"
     },
     "status": {
       "inDevelopment": "En cours de développement"
@@ -3088,7 +3125,7 @@
     },
     "pricing": {
       "title": "Tarifs : prix d'un site web et d'un agent IA | Klyx",
-      "description": "Tous les prix Klyx en € HT : site web dès {landingPrice}, audit IA dès {auditPrice}, agent IA dès {sprintPrice}, développeur dédié à {fdeDayPrice} par jour. Devis gratuit."
+      "description": "Prix Klyx : site web dès {landingPrice}, audit IA dès {auditPrice}, agent IA dès {sprintPrice}, développeur dédié à {fdeDayPrice} par jour. Devis gratuit."
     },
     "cases": {
       "title": "Réalisations : sites, logiciels et assistants IA | Klyx",
@@ -3198,6 +3235,8 @@
     "sample": "Exemple",
     "sectors": "Exemples par secteur :",
     "relatedPost": "À lire aussi :",
+    "bordeaux": "En Gironde :",
+    "bordeauxLink": "agence et consultant IA à Bordeaux",
     "stack": {
       "title": "Les outils et modèles qu'on déploie",
       "body": "On choisit le modèle selon la tâche, le coût et l'endroit où vos données doivent rester.",

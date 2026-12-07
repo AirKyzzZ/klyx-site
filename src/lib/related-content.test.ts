@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { getPosts } from "./content";
-import { followingItems, OFFER_POST_SLUGS } from "./related-content";
+import { LOCAL_CASES } from "./bordeaux-page";
+import { getCaseStudies, getPosts } from "./content";
+import {
+  caseServices,
+  followingItems,
+  OFFER_POST_SLUGS,
+} from "./related-content";
 
 const items = ["a", "b", "c", "d"].map((slug) => ({ slug }));
 const slugs = (list: { slug: string }[]) => list.map((item) => item.slug);
@@ -30,4 +35,30 @@ describe("OFFER_POST_SLUGS", () => {
       );
     },
   );
+});
+
+describe("caseServices", () => {
+  it.each(["fr", "en"] as const)(
+    "links every listed %s case to a service page",
+    async (locale) => {
+      for (const study of await getCaseStudies(locale)) {
+        expect(caseServices(study.slug).length, study.slug).toBeGreaterThan(0);
+      }
+    },
+  );
+
+  it("takes the services from the offer pages that feature the case", () => {
+    expect(caseServices("citeme")).toEqual(["agents", "geo"]);
+    expect(caseServices("pkba")).toEqual(["sites"]);
+  });
+
+  it("keeps only the Gironde websites for the website page", () => {
+    expect(
+      LOCAL_CASES.filter((slug) => caseServices(slug).includes("sites")),
+    ).toEqual(["pkba", "vertiflow", "lady-gallery"]);
+  });
+
+  it("returns nothing for an unknown case", () => {
+    expect(caseServices("nope")).toEqual([]);
+  });
 });

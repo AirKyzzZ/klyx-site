@@ -35,6 +35,7 @@ export type OfferPageConfig = {
   stack?: true;
   cta: [OfferAction, OfferAction];
   sectors: SectorKey[];
+  local: "faq" | "link";
 };
 
 export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
@@ -48,6 +49,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: ["pkba", "vertiflow"],
     cta: ["quote", "book"],
     sectors: ["agencies"],
+    local: "faq",
   },
   agents: {
     key: "agents",
@@ -60,6 +62,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: ["hop-hop-immo", "citeme"],
     cta: ["book", "quote"],
     sectors: ["realEstate", "agencies"],
+    local: "link",
   },
   fde: {
     key: "fde",
@@ -71,6 +74,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: [],
     cta: ["book", "quote"],
     sectors: ["agencies"],
+    local: "link",
   },
   audit: {
     key: "audit",
@@ -82,6 +86,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: [],
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
+    local: "link",
   },
   automation: {
     key: "automation",
@@ -94,6 +99,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: [],
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
+    local: "link",
   },
   geo: {
     key: "geo",
@@ -105,6 +111,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: ["citeme"],
     cta: ["book", "quote"],
     sectors: ["agencies"],
+    local: "link",
   },
   content: {
     key: "content",
@@ -116,6 +123,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: [],
     cta: ["book", "quote"],
     sectors: ["services", "agencies"],
+    local: "link",
   },
 };
 
