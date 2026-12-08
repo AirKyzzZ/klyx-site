@@ -25,7 +25,6 @@ export const site = {
     github: "https://github.com/AirKyzzZ",
   },
   sisterSites: [
-    { name: "Klyx Studio", url: "https://studio.klyx.fr" },
     { name: "Klyx Estate", url: "https://estate.klyx.fr" },
   ],
 } as const;
