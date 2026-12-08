@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import { CircleCheck, Mail, MapPin, Video, X } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa6";
+import { FaGithub, FaGoogle, FaInstagram, FaLinkedin } from "react-icons/fa6";
 
 import { CalBooking } from "@/components/cal-booking";
 import { ContactForm } from "@/components/contact-form";
@@ -21,6 +21,7 @@ const SOCIAL_ICONS = {
   LinkedIn: FaLinkedin,
   GitHub: FaGithub,
   Instagram: FaInstagram,
+  Google: FaGoogle,
 } as const;
 
 export async function generateMetadata({
