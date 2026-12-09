@@ -2003,8 +2003,8 @@
       }
     },
     "examples": {
-      "title": "Four local trades, four tasks we automate.",
-      "intro": "Typical examples for businesses in Gironde, not client projects. Each keeps a human check before anything goes out to the client.",
+      "title": "AI automation in Bordeaux: four local trades, four tasks we take over.",
+      "intro": "What an AI automation agency actually does, shown on typical examples for businesses in Gironde, not client projects. Each keeps a human check before anything goes out to the client.",
       "link": "See use cases by sector",
       "items": {
         "wine": {
@@ -2031,11 +2031,15 @@
           "agent": "Matches every request to the right property and creates the CRM record.",
           "team": "The negotiator checks before calling back."
         }
-      }
+      },
+      "services": "Our offers in detail:",
+      "automationLink": "AI automation",
+      "agentsLink": "AI agents",
+      "sectors": "By sector:"
     },
     "consultant": {
       "title": "AI consultant in Bordeaux: the audit before the code.",
-      "intro": "Looking for an AI consultant in Bordeaux rather than an agency? At Klyx, the same person runs the diagnosis and does the build. You leave with a plan, whether or not you go further with us.",
+      "intro": "Looking for an AI consultant or AI consulting firm in Bordeaux rather than an agency? At Klyx, the same person runs the diagnosis and does the build. You leave with a plan, whether or not you go further with us.",
       "items": {
         "audit": {
           "title": "A fixed-price audit",
@@ -2055,8 +2059,8 @@
       "auditLink": "See the AI audit in detail"
     },
     "pricing": {
-      "title": "What it costs.",
-      "intro": "Starting prices excl. VAT. The exact price is written in the quote, before we start.",
+      "title": "How much does an AI agency in Bordeaux cost?",
+      "intro": "The audit starts at {auditPrice}, an automation at {automationPrice} and an AI agent at {sprintPrice}, excl. VAT. The exact price is written in the quote, before we start.",
       "cards": {
         "audit-ia": {
           "audience": "To know where to start.",
@@ -2164,12 +2168,20 @@
       "title": "Frequently asked questions.",
       "items": {
         "price": {
-          "question": "How much does it cost?",
-          "answer": "The audit starts at {auditPrice}. Setting up an automation starts at {automationPrice}, and an agent that acts across several tools at {sprintPrice}. You know the exact price before you sign."
+          "question": "What budget should you plan for a first AI project?",
+          "answer": "The audit starts at {auditPrice} and takes 1 to 2 weeks. Setting up an automation starts at {automationPrice}, and an agent that acts across several tools at {sprintPrice}. Our prices are public, excl. VAT. The exact price is written in the quote, which you sign before we start, with no forced subscription."
+        },
+        "agentCost": {
+          "question": "How much does an AI agent cost for a business in Gironde?",
+          "answer": "An AI agent that reads, prepares and passes things on across several of your tools starts at {sprintPrice}, live in about two weeks. The price depends on how many tools need connecting and which documents it must use. If a simple chain of steps is enough, an automation at {automationPrice} will do, and we tell you so."
         },
         "consultant": {
           "question": "Are you an AI agency or an AI consultant in Bordeaux?",
           "answer": "Both, with a single point of contact. The AI audit, at {auditPrice}, is the consulting part: we review your tasks and hand you a 90-day plan. If you want to go further, the same person builds the automations. You can also stop at the audit and keep the plan."
+        },
+        "automation": {
+          "question": "Which tasks can an AI automation agency take over?",
+          "answer": "The ones that come back every week and follow rules: preparing a quote from a request, chasing late invoices, sorting a shared inbox, entering orders, compiling a report. The AI prepares, your team approves what goes out to the client. Decisions that need judgement stay with you."
         },
         "meeting": {
           "question": "Can we meet in Bordeaux?",
@@ -2177,7 +2189,7 @@
         },
         "it": {
           "question": "Do we need an IT department?",
-          "answer": "No. We handle the technical side, and your team learns to use the tool. You don't have to install anything yourself."
+          "answer": "No. We handle the technical side: connecting your tools, testing and going live. Your team learns to use the automation in a short training session, and a written guide stays available. You don't have to install anything yourself, and if you already work with an IT provider, we work with them."
         },
         "data": {
           "question": "Does our customer data stay confidential?",
@@ -2185,11 +2197,11 @@
         },
         "subsidy": {
           "question": "Is it subsidised?",
-          "answer": "Our prices are shown without any public funding. Klyx isn't accredited by Bpifrance, so our audit isn't a Diag Data IA."
+          "answer": "Our prices are shown without any public funding. Klyx isn't accredited by Bpifrance, so our audit isn't a Diag Data IA and doesn't qualify for its funding. If you're aiming for that scheme, go through an accredited expert. If you want to move fast at a fixed price, our audit remains an option."
         },
         "delay": {
           "question": "How long does it take?",
-          "answer": "1 to 2 weeks for the audit, then about 2 weeks to put a first automation in place."
+          "answer": "Allow 1 to 2 weeks for the audit, then 4 to 5 working days for a simple automation, or about 2 weeks for an AI agent that acts across several tools. The schedule is written in the quote. The longest part is often getting access to your tools, which we ask for on day one."
         }
       }
     },
@@ -3154,8 +3166,8 @@
       "description": "Who works on your project at Klyx: Maxime Mansiet, who scopes, codes and follows everything, AI coding agents always reviewed, specialists named upfront."
     },
     "bordeaux": {
-      "title": "AI agency and AI consultant in Bordeaux | Klyx",
-      "description": "AI agency and consultant in Bordeaux: audit from {auditPrice}, then quotes, invoices and emails automated. Bordeaux, Gironde and remote."
+      "title": "AI agency in Bordeaux: consulting and automation | Klyx",
+      "description": "AI agency and consultant in Bordeaux: audit from {auditPrice}, automated quotes, invoices and emails, AI agents. Bordeaux, Gironde and remote."
     },
     "contact": {
       "title": "Contact and free quote | Klyx",

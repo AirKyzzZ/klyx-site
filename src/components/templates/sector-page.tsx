@@ -96,6 +96,7 @@ export async function SectorPage({
       : "useCases.method",
   })) as Translate;
   const nav = await getTranslations({ locale, namespace: "nav" });
+  const offerPage = await getTranslations({ locale, namespace: "offerPage" });
   const offersT = (await getTranslations({
     locale,
     namespace: "offers",
@@ -314,7 +315,11 @@ export async function SectorPage({
               <Link href={config.pricingNoteHref} className={textLink}>
                 {t("pricing.noteLink")}
               </Link>
-            )}
+            )}{" "}
+            {offerPage("bordeaux")}{" "}
+            <Link href="/agence-ia-bordeaux" className={textLink}>
+              {offerPage("bordeauxLink")}
+            </Link>
           </p>
           <Link href="/tarifs" className={`${textLink} shrink-0`}>
             {labels("allPricing")}

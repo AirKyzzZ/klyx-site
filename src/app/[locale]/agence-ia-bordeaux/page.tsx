@@ -44,6 +44,7 @@ import { getCaseStudies } from "@/lib/content";
 import { trailPageJsonLd } from "@/lib/json-ld";
 import { getOfferCopy } from "@/lib/offer-copy";
 import { formatPrice, getOfferPrice, getPriceValues } from "@/lib/offers";
+import { SECTOR_KEYS, sectorPages } from "@/lib/sector-pages";
 import { buildMetadata } from "@/lib/seo";
 
 const CONSULTANT_ICONS = {
@@ -194,6 +195,29 @@ export default async function BordeauxPage({ params }: LocaleParams) {
             />
           ))}
         </div>
+        <div className="text-text-2 mt-8 flex flex-col gap-x-8 gap-y-3 text-[0.9375rem] leading-normal md:flex-row md:items-baseline md:justify-between">
+          <p>
+            {t("examples.services")}{" "}
+            <Link href="/services/automatisation-ia" className={textLink}>
+              {t("examples.automationLink")}
+            </Link>
+            ,{" "}
+            <Link href="/services/agents-ia" className={textLink}>
+              {t("examples.agentsLink")}
+            </Link>
+          </p>
+          <p>
+            {t("examples.sectors")}{" "}
+            {SECTOR_KEYS.map((key, index) => (
+              <span key={key}>
+                {index > 0 && ", "}
+                <Link href={sectorPages[key].pathname} className={textLink}>
+                  {nav(key)}
+                </Link>
+              </span>
+            ))}
+          </p>
+        </div>
       </PageSection>
 
       <PageSection id="consultant-ia">
@@ -230,7 +254,10 @@ export default async function BordeauxPage({ params }: LocaleParams) {
       </PageSection>
 
       <PageSection id="tarifs">
-        <SectionHeader title={t("pricing.title")} intro={t("pricing.intro")} />
+        <SectionHeader
+          title={t("pricing.title")}
+          intro={t("pricing.intro", prices)}
+        />
         <PriceCards
           className="mt-12"
           locale={locale}
