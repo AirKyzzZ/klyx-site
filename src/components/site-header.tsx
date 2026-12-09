@@ -45,6 +45,12 @@ export async function SiteHeader() {
                 price: from(getOfferPrice("automation")),
               },
               {
+                href: "/services/identite-numerique",
+                title: t("identity"),
+                description: t("hints.identity"),
+                price: from(getOfferPrice("identity-scoping")),
+              },
+              {
                 href: "/services/creation-contenu-ia",
                 title: t("content"),
                 description: t("hints.content"),

@@ -468,6 +468,20 @@ function blockMarkdown(
         t("limits.body"),
         list(messageStrings(t, "limits.items")),
       ];
+    case "identity-trust":
+      return [
+        `## ${t("block.title")}`,
+        t("block.intro"),
+        ...messageKeys(t.raw("block.roles")).flatMap((role) =>
+          card(t, `block.roles.${role}`),
+        ),
+        `### ${t("block.standards.title")}`,
+        t("block.standards.body"),
+        list(messageStrings(t, "block.standards.items")),
+        `### ${t("block.limits.title")}`,
+        t("block.limits.body"),
+        list(messageStrings(t, "block.limits.items")),
+      ];
     case "audit-document": {
       const rows = messageKeys(t.raw("block.document.rows"));
       return [
@@ -1514,6 +1528,8 @@ const BUILDERS = {
     offerPageMarkdown(locale, offerPages.geo),
   "/services/creation-contenu-ia": (locale) =>
     offerPageMarkdown(locale, offerPages.content),
+  "/services/identite-numerique": (locale) =>
+    offerPageMarkdown(locale, offerPages.identity),
   "/forward-deployed-engineer": (locale) =>
     offerPageMarkdown(locale, offerPages.fde),
   "/tarifs": pricing,

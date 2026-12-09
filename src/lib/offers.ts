@@ -16,7 +16,10 @@ export type OfferId =
   | "geo-care"
   | "content-setup"
   | "content"
-  | "content-video";
+  | "content-video"
+  | "identity-scoping"
+  | "identity-pilot"
+  | "identity-dev";
 
 export type Offer = {
   id: OfferId;
@@ -125,9 +128,30 @@ export const offers: Offer[] = [
     unit: "month",
     durationKey: "contentVideo",
   },
+  {
+    id: "identity-scoping",
+    page: "/services/identite-numerique",
+    priceFrom: 1500,
+    unit: "project",
+    durationKey: "identityScoping",
+  },
+  {
+    id: "identity-pilot",
+    page: "/services/identite-numerique",
+    priceFrom: 8000,
+    unit: "project",
+    durationKey: "identityPilot",
+  },
+  {
+    id: "identity-dev",
+    page: "/services/identite-numerique",
+    priceFrom: 550,
+    unit: "day",
+    durationKey: "identityDev",
+  },
 ];
 
-export type PriceGroupKey = "sites" | "ai" | "content" | "fde";
+export type PriceGroupKey = "sites" | "ai" | "content" | "identity" | "fde";
 
 export type CatalogueEntry = { id: OfferId; care?: OfferId };
 
@@ -158,6 +182,14 @@ export const PRICE_CATALOGUE: {
       { id: "content-setup" },
       { id: "content" },
       { id: "content-video" },
+    ],
+  },
+  {
+    key: "identity",
+    cards: [
+      { id: "identity-scoping" },
+      { id: "identity-pilot" },
+      { id: "identity-dev" },
     ],
   },
   { key: "fde", cards: [{ id: "fde" }] },
@@ -210,6 +242,9 @@ export function getPriceValues(locale: Locale) {
     contentSetupPrice: price("content-setup"),
     contentPrice: price("content"),
     contentVideoPrice: price("content-video"),
+    identityScopingPrice: price("identity-scoping"),
+    identityPilotPrice: price("identity-pilot"),
+    identityDayPrice: price("identity-dev"),
     fdeDayPrice: price("fde"),
     fdeMinimum: formatPrice(
       getOfferPrice("fde") * FDE_MIN_DAYS_PER_WEEK * FDE_MIN_WEEKS,

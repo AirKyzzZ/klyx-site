@@ -12,6 +12,7 @@ import { ContentHeroShowcase } from "@/components/offer-blocks/content/content-h
 import { ContentReview } from "@/components/offer-blocks/content-review";
 import { FdeDefinition } from "@/components/offer-blocks/fde-definition";
 import { GeoVisibility } from "@/components/offer-blocks/geo-visibility";
+import { IdentityTrust } from "@/components/offer-blocks/identity-trust";
 import { LighthouseBlock } from "@/components/offer-blocks/lighthouse-block";
 import { BeforeAfterCards } from "@/components/sections/before-after-cards";
 import { Cta } from "@/components/sections/cta";
@@ -62,6 +63,7 @@ const BLOCKS: Record<
   "automation-examples": AutomationUseCases,
   "geo-visibility": GeoVisibility,
   "content-review": ContentReview,
+  "identity-trust": IdentityTrust,
 };
 
 const LINK_CLASS =

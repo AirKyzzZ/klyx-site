@@ -37,6 +37,10 @@ const FOUNDER_KNOWS_ABOUT = [
   "Next.js",
   "TypeScript",
   "Référencement IA (GEO)",
+  "Identité numérique décentralisée",
+  "Attestations vérifiables (Verifiable Credentials)",
+  "DIDComm",
+  "OpenID4VC",
 ];
 
 export function organizationJsonLd(locale: Locale): JsonLdObject {
