@@ -30,6 +30,7 @@ export async function SiteFooter() {
     { href: "/services/audit-ia", label: nav("audit") },
     { href: "/services/geo-referencement-ia", label: nav("geo") },
     { href: "/services/creation-contenu-ia", label: nav("content") },
+    { href: "/services/identite-numerique", label: nav("identity") },
     { href: "/forward-deployed-engineer", label: nav("fde") },
   ] as const;
 

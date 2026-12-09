@@ -79,6 +79,7 @@ export const ALSO_OFFERS = [
   { key: "automation", href: "/services/automatisation-ia" },
   { key: "geo", href: "/services/geo-referencement-ia" },
   { key: "content", href: "/services/creation-contenu-ia" },
+  { key: "identity", href: "/services/identite-numerique" },
   { key: "useCases", href: "/cas-usage" },
   { key: "bordeaux", href: "/agence-ia-bordeaux" },
 ] as const;

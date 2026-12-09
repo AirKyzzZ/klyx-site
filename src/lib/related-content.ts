@@ -28,9 +28,7 @@ export function caseServices(slug: string): OfferPageKey[] {
   const featured = OFFER_PAGE_KEYS.filter((key) =>
     offerPages[key].proofSlugs.includes(slug),
   );
-  return featured.length > 0
-    ? featured
-    : (UNFEATURED_CASE_SERVICES[slug] ?? []);
+  return [...new Set([...featured, ...(UNFEATURED_CASE_SERVICES[slug] ?? [])])];
 }
 
 export function followingItems<T extends { slug: string }>(

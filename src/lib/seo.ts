@@ -28,6 +28,7 @@ const OG_IMAGE_PATHNAMES: AppPathname[] = [
   "/services/automatisation-ia",
   "/services/geo-referencement-ia",
   "/services/creation-contenu-ia",
+  "/services/identite-numerique",
   "/forward-deployed-engineer",
   "/tarifs",
 ];

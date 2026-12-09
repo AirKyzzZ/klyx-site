@@ -57,6 +57,7 @@ test("OpenGraph images render in both locales without redirect", async ({
     "/en/services/agents-ia/opengraph-image",
     "/fr/services/geo-referencement-ia/opengraph-image",
     "/fr/services/creation-contenu-ia/opengraph-image",
+    "/en/services/identite-numerique/opengraph-image",
     "/fr/blog/opengraph-image",
     "/en/blog/cout-agent-ia-pme/opengraph-image",
     "/fr/blog/etre-cite-par-chatgpt-perplexity/opengraph-image",
@@ -121,6 +122,11 @@ const NEW_SERVICES = [
     fr: "/services/creation-contenu-ia",
     en: "/en/services/ai-content-creation",
     price: 690,
+  },
+  {
+    fr: "/services/identite-numerique",
+    en: "/en/services/digital-identity",
+    price: 1500,
   },
 ];
 
@@ -298,7 +304,11 @@ for (const path of ["/", "/agence-ia-bordeaux", "/en/pricing", "/blog"]) {
     expect(organizations[0]).toMatchObject({
       "@id": "https://klyx.fr/#organization",
       description: SITE_DESCRIPTIONS[path.startsWith("/en") ? "en" : "fr"],
-      sameAs: [site.socials.linkedinCompany, site.socials.instagram],
+      sameAs: [
+        site.socials.linkedinCompany,
+        site.socials.instagram,
+        site.mapsUrl,
+      ],
     });
     expect(nodes.filter((node) => hasType(node, "WebSite"))).toHaveLength(1);
   });

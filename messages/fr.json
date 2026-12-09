@@ -21,11 +21,13 @@
     "automation": "Automatisation IA",
     "geo": "Référencement IA",
     "content": "Contenu IA",
+    "identity": "Identité numérique",
     "hints": {
       "audit": "Vos process passés en revue et un plan sur 90 jours.",
       "automation": "Une automatisation IA branchée sur vos outils en une semaine.",
       "geo": "Être cité par ChatGPT et Perplexity, mesuré avant et après.",
-      "content": "Posts LinkedIn et vidéos courtes dans votre voix, validés par vous."
+      "content": "Posts LinkedIn et vidéos courtes dans votre voix, validés par vous.",
+      "identity": "Attestations vérifiables, DIDComm et portefeuilles intégrés à votre produit."
     },
     "useCases": "Cas d'usage",
     "faq": "FAQ",
@@ -100,6 +102,7 @@
         "automation": "Automatisations",
         "geo": "Référencement sur ChatGPT",
         "content": "Contenu LinkedIn et vidéo",
+        "identity": "Identité numérique",
         "useCases": "Exemples par secteur",
         "bordeaux": "Agence IA à Bordeaux"
       },
@@ -464,6 +467,21 @@
         "name": "Contenu LinkedIn et vidéo",
         "summary": "Le contenu LinkedIn, plus 8 vidéos courtes par mois montées à partir de vos rushes.",
         "duration": "Mensuel, 3 mois minimum"
+      },
+      "identityScoping": {
+        "name": "Cadrage identité numérique",
+        "summary": "Formats, protocoles et architecture choisis pour votre cas, avec un pilote chiffré.",
+        "duration": "3 jours"
+      },
+      "identityPilot": {
+        "name": "Pilote identité numérique",
+        "summary": "Un émetteur, un vérificateur et un parcours testé sur deux portefeuilles.",
+        "duration": "3 à 4 semaines"
+      },
+      "identityDev": {
+        "name": "Développeur identité dédié",
+        "summary": "2 à 3 jours par semaine dans votre équipe, sur vos sujets d'identité.",
+        "duration": "4 semaines minimum"
       }
     }
   },
@@ -1705,6 +1723,182 @@
       "ctaSecondary": "Demander un devis gratuit"
     }
   },
+  "identity": {
+    "hero": {
+      "title": "Développeur identité numérique : attestations vérifiables, DIDComm et portefeuilles.",
+      "subtitle": "Vous devez émettre ou vérifier des attestations numériques, ou préparer votre produit au portefeuille d'identité européen. On intègre les standards ouverts dans votre produit, avec l'expérience acquise sur les réseaux de confiance de 2060.io et de Verana.",
+      "duration": "Cadrage en 3 jours",
+      "note": "Puis un pilote à partir de {identityPilotPrice}, ou un développeur dédié à {identityDayPrice} par jour."
+    },
+    "problem": {
+      "title": "Les standards existent. Les brancher sur votre produit, c'est autre chose.",
+      "intro": "Le règlement eIDAS 2 oblige chaque État membre à proposer un portefeuille européen d'identité numérique. Les spécifications sont publiques, mais elles sont longues, nombreuses, et les briques open source évoluent vite.",
+      "items": {
+        "specs": {
+          "title": "Trop de standards",
+          "before": "Votre équipe lit les spécifications W3C, SD-JWT, OpenID4VC, DIDComm et AnonCreds sans savoir lesquelles choisir.",
+          "after": "Un choix de formats et de protocoles argumenté, aligné sur les portefeuilles que vos utilisateurs auront."
+        },
+        "interop": {
+          "title": "Un seul portefeuille",
+          "before": "Votre attestation s'affiche dans un portefeuille de test, et nulle part ailleurs.",
+          "after": "Des échanges testés sur plusieurs portefeuilles, avant d'en promettre la compatibilité à vos clients."
+        },
+        "trust": {
+          "title": "Qui croire ?",
+          "before": "Votre service accepte n'importe quel émetteur, faute de savoir vérifier qui est autorisé.",
+          "after": "L'émetteur et le vérificateur contrôlés dans un registre de confiance, avant chaque échange."
+        }
+      }
+    },
+    "deliverables": {
+      "title": "Ce que vous recevez, au forfait ou au jour.",
+      "intro": "Un cadrage court pour décider, un pilote pour prouver que ça marche, puis un développeur dédié si vous voulez aller plus loin.",
+      "tiers": {
+        "identityScoping": {
+          "audience": "Pour décider avant d'écrire la première ligne de code.",
+          "items": {
+            "workshop": "Un atelier sur votre cas d'usage : qui émet, qui détient, qui vérifie",
+            "formats": "Le choix des formats d'attestation et des protocoles d'échange",
+            "architecture": "Une architecture cible et les briques open source à reprendre",
+            "risks": "Les risques : vie privée, révocation, compatibilité des portefeuilles",
+            "plan": "Un plan de pilote chiffré"
+          }
+        },
+        "identityPilot": {
+          "audience": "Pour prouver que ça marche, sur un vrai parcours.",
+          "items": {
+            "issuer": "Un émetteur et un vérificateur branchés sur vos systèmes",
+            "wallets": "Un parcours complet testé sur au moins deux portefeuilles",
+            "registry": "Le contrôle des émetteurs autorisés via un registre de confiance, si votre cas le demande",
+            "tests": "Des tests de bout en bout qui tournent à chaque livraison",
+            "handover": "Le code chez vous, sur vos comptes, documenté"
+          }
+        },
+        "identityDev": {
+          "audience": "Pour renforcer votre équipe sur la durée.",
+          "items": {
+            "skills": "Un développeur qui connaît Credo, DIDComm et OpenID4VC",
+            "team": "Du code relu et livré dans vos outils, avec votre équipe",
+            "rhythm": "2 à 3 jours par semaine, 4 semaines minimum"
+          }
+        }
+      }
+    },
+    "process": {
+      "title": "Comment ça se passe.",
+      "intro": "Un appel pour cadrer, puis des livraisons chaque semaine que vous pouvez tester vous-même.",
+      "steps": {
+        "call": {
+          "title": "Un appel de 30 minutes",
+          "body": "On écoute votre cas d'usage et on vous dit franchement si l'identité décentralisée est la bonne réponse."
+        },
+        "scoping": {
+          "title": "Le cadrage",
+          "body": "Trois jours pour choisir les standards, dessiner l'architecture et chiffrer le pilote."
+        },
+        "pilot": {
+          "title": "Le pilote",
+          "body": "Un parcours complet, de l'émission à la vérification, livré par étapes que vous testez chaque semaine."
+        },
+        "next": {
+          "title": "La suite",
+          "body": "Le code et la documentation sont à vous. On continue en développeur dédié, ou votre équipe reprend la main."
+        }
+      }
+    },
+    "block": {
+      "title": "Comment fonctionne une attestation vérifiable ?",
+      "intro": "Une attestation vérifiable est un document numérique signé : un diplôme, un justificatif, une habilitation. Son titulaire la garde dans un portefeuille sur son téléphone et choisit ce qu'il partage. Quatre acteurs entrent en jeu.",
+      "roles": {
+        "issuer": {
+          "title": "L'émetteur",
+          "body": "Signe l'attestation et la remet à la personne ou à l'entreprise concernée."
+        },
+        "wallet": {
+          "title": "Le portefeuille",
+          "body": "Garde l'attestation chez son titulaire, qui décide quoi montrer et à qui."
+        },
+        "verifier": {
+          "title": "Le vérificateur",
+          "body": "Contrôle la signature et ne reçoit que les informations demandées, rien de plus."
+        },
+        "registry": {
+          "title": "Le registre de confiance",
+          "body": "Indique quels émetteurs et vérificateurs sont autorisés, pour que personne ne se fasse passer pour un autre."
+        }
+      },
+      "standards": {
+        "title": "Les standards qu'on utilise",
+        "body": "On part des standards ouverts et des briques open source déjà éprouvées.",
+        "items": {
+          "formats": "Attestations W3C, SD-JWT VC et AnonCreds",
+          "protocols": "DIDComm v2 et OpenID4VC",
+          "dids": "Identifiants décentralisés (DID)",
+          "credo": "Credo, le framework open source de l'OpenWallet Foundation",
+          "registries": "Registres de confiance, dont Verana sur blockchain"
+        }
+      },
+      "limits": {
+        "title": "Ce qu'on ne fait pas",
+        "body": "Pour que ce soit clair dès le départ :",
+        "items": {
+          "tokens": "Pas de jeton, de crypto-monnaie ni de levée de fonds",
+          "qtsp": "Pas de certification de prestataire de confiance qualifié",
+          "wallet": "Pas de portefeuille refait de zéro quand un existant suffit"
+        }
+      }
+    },
+    "proof": {
+      "title": "Déjà construit, en open source.",
+      "intro": "Sur l'application Hologram de 2060.io : les connexions DIDComm v2, l'écran qui montre la preuve de confiance d'un service avant la première connexion, et le contrôle des émetteurs et vérificateurs autorisés dans le registre de Verana.",
+      "link": "Voir toutes les réalisations"
+    },
+    "pricing": {
+      "title": "Combien coûte une intégration d'identité numérique ?",
+      "body": "Un cadrage démarre à {identityScopingPrice}. Un pilote, avec un émetteur, un vérificateur et un parcours testé sur deux portefeuilles, démarre à {identityPilotPrice}. Au-delà, un développeur dédié à {identityDayPrice} par jour, ou un devis pour un projet complet.",
+      "link": "Voir tous les tarifs"
+    },
+    "faq": {
+      "title": "Questions fréquentes.",
+      "items": {
+        "vsPdf": {
+          "question": "Qu'est-ce qu'une attestation vérifiable change par rapport à un PDF signé ?",
+          "answer": "Un PDF se copie, se retouche et se vérifie à la main. Une attestation vérifiable se contrôle en une seconde, par une machine, sans appeler l'émetteur. Son titulaire peut aussi n'en montrer qu'une partie, par exemple prouver qu'il est majeur sans donner sa date de naissance. Et si l'émetteur la révoque, le vérificateur le voit aussitôt."
+        },
+        "eudi": {
+          "question": "Mon produit doit-il être compatible avec le portefeuille européen d'identité ?",
+          "answer": "Si vous vérifiez l'identité de vos clients, ou si vous délivrez des justificatifs, la question se pose dès maintenant. Le règlement eIDAS 2 impose aux États de proposer ce portefeuille, et certains secteurs devront l'accepter. Le cadrage vous dit ce qui vous concerne, quels formats viser, et ce que vous pouvez attendre sans risque."
+        },
+        "blockchain": {
+          "question": "Faut-il une blockchain pour faire de l'identité numérique ?",
+          "answer": "Pas forcément. Beaucoup de cas se passent très bien d'une blockchain, avec des identifiants publiés sur un simple site web. Elle devient utile pour un registre de confiance partagé entre plusieurs organisations, comme Verana. Aucune donnée personnelle n'y est écrite : seulement qui a le droit d'émettre ou de vérifier quoi."
+        },
+        "format": {
+          "question": "AnonCreds, SD-JWT ou W3C : quel format d'attestation choisir ?",
+          "answer": "Cela dépend des portefeuilles que vos utilisateurs auront et du niveau de confidentialité voulu. SD-JWT VC est le format retenu pour le portefeuille européen. AnonCreds offre une confidentialité plus forte et reste répandu dans les écosystèmes Hyperledger. Un même émetteur peut proposer plusieurs formats. On tranche pendant le cadrage, avec vos contraintes."
+        },
+        "privacy": {
+          "question": "Comment ces attestations respectent-elles le RGPD ?",
+          "answer": "Elles vont dans le sens du RGPD : le titulaire garde ses données et ne partage que ce qui est demandé. On conçoit les échanges pour minimiser les informations transmises, on évite toute donnée personnelle dans un registre public, et on documente ce qui est conservé, où et combien de temps. Votre délégué à la protection des données garde la main."
+        },
+        "stack": {
+          "question": "Avec quelles technologies travaillez-vous ?",
+          "answer": "Surtout TypeScript, avec Credo pour les agents d'identité, React Native pour les applications mobiles, et Docker pour les déploiements. On s'adapte à votre équipe : on livre dans vos outils, sur vos comptes, avec des tests. Si votre équipe travaille dans un autre langage, on le dit au cadrage plutôt que de vous imposer notre pile."
+        },
+        "experience": {
+          "question": "Où avez-vous déjà fait ce travail ?",
+          "answer": "Maxime Mansiet, le fondateur de Klyx, développe sur l'application Hologram de 2060.io et sur le réseau de confiance Verana. Ses contributions sont publiques et fusionnées dans leurs projets open source : connexions DIDComm v2, contrôle des émetteurs dans le registre de confiance, émission et présentation OpenID4VC, tests de bout en bout."
+        }
+      }
+    },
+    "cta": {
+      "title": "Parlons de votre projet d'identité numérique.",
+      "body": "30 minutes en visio. On vous dit si les attestations vérifiables sont la bonne réponse, et par où commencer.",
+      "ctaPrimary": "Réserver un appel de 30 min",
+      "ctaSecondary": "Demander un devis gratuit"
+    }
+  },
   "pricing": {
     "hero": {
       "title": "Tarifs : prix d'un site web, d'un agent IA et d'un développeur dédié",
@@ -1717,6 +1911,7 @@
         "sites": "Sites et référencement",
         "ai": "Agents et automatisations",
         "content": "Contenu LinkedIn et vidéo",
+        "identity": "Identité numérique",
         "fde": "Développeur dédié"
       },
       "notes": {
@@ -1739,7 +1934,10 @@
         "fde": "Pour avancer vite sur vos projets IA.",
         "contentSetup": "Pour poser votre voix avant le premier post.",
         "content": "Pour publier chaque semaine sans y passer vos soirées.",
-        "contentVideo": "Pour ajouter la vidéo courte à LinkedIn."
+        "contentVideo": "Pour ajouter la vidéo courte à LinkedIn.",
+        "identityScoping": "Pour choisir les bons standards avant de coder.",
+        "identityPilot": "Pour prouver un parcours d'identité de bout en bout.",
+        "identityDev": "Pour renforcer votre équipe sur la durée."
       }
     },
     "market": {
@@ -1846,7 +2044,8 @@
       "audit": "Audit IA",
       "automation": "Automatisation IA",
       "geo": "Référencement IA",
-      "content": "Contenu IA"
+      "content": "Contenu IA",
+      "identity": "Identité numérique"
     },
     "status": {
       "inDevelopment": "En cours de développement"
@@ -3200,6 +3399,10 @@
     "content": {
       "title": "Création de contenu IA pour LinkedIn et la vidéo | Klyx",
       "description": "Posts LinkedIn, carrousels et vidéos courtes écrits dans votre voix par des agents IA, relus par un humain, validés par vous. Dès {contentPrice} par mois."
+    },
+    "identity": {
+      "title": "Développeur identité numérique, SSI et DIDComm | Klyx",
+      "description": "Intégration d'attestations vérifiables, DIDComm, AnonCreds et OpenID4VC dans votre produit, prête pour le portefeuille européen. Cadrage dès {identityScopingPrice}."
     },
     "useCases": {
       "title": "Cas d'usage de l'IA en PME, par secteur | Klyx",

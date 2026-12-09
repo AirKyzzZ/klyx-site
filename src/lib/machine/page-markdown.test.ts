@@ -83,6 +83,11 @@ const EXPECTATIONS: Record<AppPathname, Expectation> = {
     prices: ["content-setup", "content", "content-video"],
     faqNamespace: "content",
   },
+  "/services/identite-numerique": {
+    h1: plainTitle("identity", "hero.title"),
+    prices: ["identity-scoping", "identity-pilot", "identity-dev"],
+    faqNamespace: "identity",
+  },
   "/forward-deployed-engineer": {
     h1: plainTitle("fde", "hero.title"),
     prices: ["fde"],
@@ -164,7 +169,7 @@ const EXPECTATIONS: Record<AppPathname, Expectation> = {
 };
 
 const RAW_KEY =
-  /\b(nav|footer|home|offers|offerPage|useCases|faqPage|sites|agents|fde|audit|automation|geo|pricing|cases|about|bordeaux|contact|blog|legal|privacy|meta|machine)\.[a-z][A-Za-z]*(\.[A-Za-z]+)*\b/;
+  /\b(nav|footer|home|offers|offerPage|useCases|faqPage|sites|agents|fde|audit|automation|geo|identity|pricing|cases|about|bordeaux|contact|blog|legal|privacy|meta|machine)\.[a-z][A-Za-z]*(\.[A-Za-z]+)*\b/;
 
 describe.each(routing.locales)("pageMarkdown (%s)", (locale) => {
   it("covers every route pathname", async () => {

@@ -9,6 +9,7 @@ const NEW_SERVICES = [
   ["/services/automatisation-ia", "/en/services/ai-automation"],
   ["/services/geo-referencement-ia", "/en/services/ai-search-visibility"],
   ["/services/creation-contenu-ia", "/en/services/ai-content-creation"],
+  ["/services/identite-numerique", "/en/services/digital-identity"],
 ] as const;
 
 const NEW_PAGES = [
