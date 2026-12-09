@@ -2,7 +2,14 @@ import type { OfferId } from "./offers";
 import type { SectorKey } from "./sector-pages";
 
 export type OfferPageKey =
-  "sites" | "agents" | "fde" | "audit" | "automation" | "geo" | "content";
+  | "sites"
+  | "agents"
+  | "fde"
+  | "audit"
+  | "automation"
+  | "geo"
+  | "content"
+  | "identity";
 
 export type OfferPathname =
   | "/services/creation-site-web"
@@ -11,7 +18,8 @@ export type OfferPathname =
   | "/services/audit-ia"
   | "/services/automatisation-ia"
   | "/services/geo-referencement-ia"
-  | "/services/creation-contenu-ia";
+  | "/services/creation-contenu-ia"
+  | "/services/identite-numerique";
 
 export type OfferBlock =
   | "trace"
@@ -20,7 +28,8 @@ export type OfferBlock =
   | "audit-document"
   | "automation-examples"
   | "geo-visibility"
-  | "content-review";
+  | "content-review"
+  | "identity-trust";
 
 export type OfferAction = "book" | "quote";
 
@@ -123,6 +132,18 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     proofSlugs: [],
     cta: ["book", "quote"],
     sectors: ["services", "agencies"],
+    local: "link",
+  },
+  identity: {
+    key: "identity",
+    pathname: "/services/identite-numerique",
+    namespace: "identity",
+    tiers: ["identity-scoping", "identity-pilot", "identity-dev"],
+    anchor: "identity-scoping",
+    block: "identity-trust",
+    proofSlugs: ["2060-io"],
+    cta: ["book", "quote"],
+    sectors: [],
     local: "link",
   },
 };

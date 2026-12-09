@@ -8,6 +8,7 @@ const OFFER_PAGES = [
   "/services/automatisation-ia",
   "/services/geo-referencement-ia",
   "/services/creation-contenu-ia",
+  "/services/identite-numerique",
   "/en/services/websites",
   "/en/services/ai-agents",
   "/en/forward-deployed-engineer",
@@ -15,6 +16,7 @@ const OFFER_PAGES = [
   "/en/services/ai-automation",
   "/en/services/ai-search-visibility",
   "/en/services/ai-content-creation",
+  "/en/services/digital-identity",
 ];
 
 const PRICE = /\d\s?€|€\s?\d/;

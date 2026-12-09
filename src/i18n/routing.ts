@@ -32,6 +32,10 @@ export const routing = defineRouting({
       fr: "/services/creation-contenu-ia",
       en: "/services/ai-content-creation",
     },
+    "/services/identite-numerique": {
+      fr: "/services/identite-numerique",
+      en: "/services/digital-identity",
+    },
     "/forward-deployed-engineer": "/forward-deployed-engineer",
     "/tarifs": { fr: "/tarifs", en: "/pricing" },
     "/realisations": { fr: "/realisations", en: "/work" },

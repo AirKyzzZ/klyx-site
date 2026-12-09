@@ -21,11 +21,13 @@
     "automation": "AI automation",
     "geo": "AI search visibility",
     "content": "AI content",
+    "identity": "Digital identity",
     "hints": {
       "audit": "Your processes reviewed and a 90-day plan.",
       "automation": "One AI automation wired into your tools in a week.",
       "geo": "Get cited by ChatGPT and Perplexity, measured before and after.",
-      "content": "LinkedIn posts and short videos in your voice, approved by you."
+      "content": "LinkedIn posts and short videos in your voice, approved by you.",
+      "identity": "Verifiable credentials, DIDComm and wallets built into your product."
     },
     "useCases": "Use cases",
     "faq": "FAQ",
@@ -100,6 +102,7 @@
         "automation": "Automations",
         "geo": "Getting cited by ChatGPT",
         "content": "LinkedIn and video content",
+        "identity": "Digital identity",
         "useCases": "Examples by industry",
         "bordeaux": "AI agency in Bordeaux"
       },
@@ -464,6 +467,21 @@
         "name": "LinkedIn and video content",
         "summary": "LinkedIn content, plus 8 short videos a month edited from your own footage.",
         "duration": "Monthly, 3-month minimum"
+      },
+      "identityScoping": {
+        "name": "Digital identity scoping",
+        "summary": "Formats, protocols and architecture chosen for your case, with a costed pilot.",
+        "duration": "3 days"
+      },
+      "identityPilot": {
+        "name": "Digital identity pilot",
+        "summary": "An issuer, a verifier and a journey tested on two wallets.",
+        "duration": "3 to 4 weeks"
+      },
+      "identityDev": {
+        "name": "Dedicated identity developer",
+        "summary": "2 to 3 days a week in your team, on your identity work.",
+        "duration": "4 weeks minimum"
       }
     }
   },
@@ -1705,6 +1723,182 @@
       "ctaSecondary": "Get a free quote"
     }
   },
+  "identity": {
+    "hero": {
+      "title": "Digital identity developer: verifiable credentials, DIDComm and wallets.",
+      "subtitle": "You need to issue or verify digital credentials, or get your product ready for the European digital identity wallet. We integrate the open standards into your product, drawing on the trust networks built at 2060.io and Verana.",
+      "duration": "Scoping in 3 days",
+      "note": "Then a pilot from {identityPilotPrice}, or a dedicated developer at {identityDayPrice} a day."
+    },
+    "problem": {
+      "title": "The standards exist. Wiring them into your product is another matter.",
+      "intro": "The eIDAS 2 regulation requires every member state to offer a European digital identity wallet. The specifications are public, but they are long and numerous, and the open source building blocks move fast.",
+      "items": {
+        "specs": {
+          "title": "Too many standards",
+          "before": "Your team reads the W3C, SD-JWT, OpenID4VC, DIDComm and AnonCreds specifications without knowing which to pick.",
+          "after": "A reasoned choice of formats and protocols, matched to the wallets your users will have."
+        },
+        "interop": {
+          "title": "One wallet only",
+          "before": "Your credential shows up in one test wallet, and nowhere else.",
+          "after": "Exchanges tested on several wallets before you promise compatibility to your customers."
+        },
+        "trust": {
+          "title": "Who to trust?",
+          "before": "Your service accepts any issuer because it cannot check who is authorised.",
+          "after": "Issuers and verifiers checked against a trust registry before every exchange."
+        }
+      }
+    },
+    "deliverables": {
+      "title": "What you get, fixed price or by the day.",
+      "intro": "A short scoping to decide, a pilot to prove it works, then a dedicated developer if you want to go further.",
+      "tiers": {
+        "identityScoping": {
+          "audience": "To decide before writing the first line of code.",
+          "items": {
+            "workshop": "A workshop on your use case: who issues, who holds, who verifies",
+            "formats": "The choice of credential formats and exchange protocols",
+            "architecture": "A target architecture and the open source building blocks to reuse",
+            "risks": "The risks: privacy, revocation, wallet compatibility",
+            "plan": "A costed pilot plan"
+          }
+        },
+        "identityPilot": {
+          "audience": "To prove it works on a real user journey.",
+          "items": {
+            "issuer": "An issuer and a verifier connected to your systems",
+            "wallets": "A complete journey tested on at least two wallets",
+            "registry": "Authorised issuers checked against a trust registry, if your case needs it",
+            "tests": "End-to-end tests that run on every delivery",
+            "handover": "The code on your side, in your accounts, documented"
+          }
+        },
+        "identityDev": {
+          "audience": "To strengthen your team over time.",
+          "items": {
+            "skills": "A developer who knows Credo, DIDComm and OpenID4VC",
+            "team": "Reviewed code delivered in your tools, with your team",
+            "rhythm": "2 to 3 days a week, 4 weeks minimum"
+          }
+        }
+      }
+    },
+    "process": {
+      "title": "How it works.",
+      "intro": "A call to scope, then weekly deliveries you can test yourself.",
+      "steps": {
+        "call": {
+          "title": "A 30-minute call",
+          "body": "We listen to your use case and tell you plainly whether decentralised identity is the right answer."
+        },
+        "scoping": {
+          "title": "Scoping",
+          "body": "Three days to choose the standards, draw the architecture and cost the pilot."
+        },
+        "pilot": {
+          "title": "The pilot",
+          "body": "A complete journey, from issuance to verification, delivered in steps you test every week."
+        },
+        "next": {
+          "title": "What comes next",
+          "body": "The code and documentation are yours. We carry on as a dedicated developer, or your team takes over."
+        }
+      }
+    },
+    "block": {
+      "title": "How does a verifiable credential work?",
+      "intro": "A verifiable credential is a signed digital document: a diploma, a proof of address, a licence. Its holder keeps it in a wallet on their phone and chooses what to share. Four parties are involved.",
+      "roles": {
+        "issuer": {
+          "title": "The issuer",
+          "body": "Signs the credential and hands it to the person or company it describes."
+        },
+        "wallet": {
+          "title": "The wallet",
+          "body": "Keeps the credential with its holder, who decides what to show and to whom."
+        },
+        "verifier": {
+          "title": "The verifier",
+          "body": "Checks the signature and receives only the information it asked for, nothing more."
+        },
+        "registry": {
+          "title": "The trust registry",
+          "body": "States which issuers and verifiers are authorised, so nobody can pose as someone else."
+        }
+      },
+      "standards": {
+        "title": "The standards we use",
+        "body": "We start from open standards and proven open source building blocks.",
+        "items": {
+          "formats": "W3C credentials, SD-JWT VC and AnonCreds",
+          "protocols": "DIDComm v2 and OpenID4VC",
+          "dids": "Decentralised identifiers (DIDs)",
+          "credo": "Credo, the OpenWallet Foundation's open source framework",
+          "registries": "Trust registries, including Verana on a blockchain"
+        }
+      },
+      "limits": {
+        "title": "What we don't do",
+        "body": "To be clear from the start:",
+        "items": {
+          "tokens": "No tokens, cryptocurrency or fundraising",
+          "qtsp": "No qualified trust service provider certification",
+          "wallet": "No wallet rebuilt from scratch when an existing one will do"
+        }
+      }
+    },
+    "proof": {
+      "title": "Already built, in open source.",
+      "intro": "On 2060.io's Hologram app: DIDComm v2 connections, the screen that shows a service's proof of trust before the first connection, and the check of authorised issuers and verifiers against Verana's registry.",
+      "link": "See all our work"
+    },
+    "pricing": {
+      "title": "How much does a digital identity integration cost?",
+      "body": "Scoping starts at {identityScopingPrice}. A pilot, with an issuer, a verifier and a journey tested on two wallets, starts at {identityPilotPrice}. Beyond that, a dedicated developer at {identityDayPrice} a day, or a quote for a full project.",
+      "link": "See all prices"
+    },
+    "faq": {
+      "title": "Frequently asked questions.",
+      "items": {
+        "vsPdf": {
+          "question": "What does a verifiable credential change compared with a signed PDF?",
+          "answer": "A PDF can be copied, edited and is checked by hand. A verifiable credential is checked in a second, by a machine, without calling the issuer. Its holder can also show only part of it, for example proving they are an adult without giving their date of birth. And if the issuer revokes it, the verifier sees it straight away."
+        },
+        "eudi": {
+          "question": "Does my product need to work with the European digital identity wallet?",
+          "answer": "If you verify your customers' identity, or issue proofs and certificates, the question is already on the table. The eIDAS 2 regulation requires states to offer this wallet, and some sectors will have to accept it. The scoping tells you what applies to you, which formats to target, and what can safely wait."
+        },
+        "blockchain": {
+          "question": "Do you need a blockchain for digital identity?",
+          "answer": "Not necessarily. Many use cases work perfectly well without one, with identifiers published on a plain website. A blockchain becomes useful for a trust registry shared between several organisations, like Verana. No personal data is written to it: only who is allowed to issue or verify what."
+        },
+        "format": {
+          "question": "AnonCreds, SD-JWT or W3C: which credential format should you choose?",
+          "answer": "It depends on the wallets your users will have and the level of privacy you need. SD-JWT VC is the format chosen for the European wallet. AnonCreds offers stronger privacy and remains common in Hyperledger ecosystems. One issuer can offer several formats. We decide during the scoping, with your constraints in hand."
+        },
+        "privacy": {
+          "question": "How do these credentials comply with GDPR?",
+          "answer": "They work in GDPR's favour: the holder keeps their data and shares only what is asked for. We design exchanges to minimise the information sent, keep personal data out of any public registry, and document what is stored, where and for how long. Your data protection officer stays in control."
+        },
+        "stack": {
+          "question": "Which technologies do you work with?",
+          "answer": "Mostly TypeScript, with Credo for identity agents, React Native for mobile apps and Docker for deployments. We adapt to your team: we deliver in your tools, in your accounts, with tests. If your team works in another language, we say so during the scoping rather than forcing our stack on you."
+        },
+        "experience": {
+          "question": "Where have you already done this work?",
+          "answer": "Maxime Mansiet, Klyx's founder, develops on 2060.io's Hologram app and on the Verana trust network. His contributions are public and merged into their open source projects: DIDComm v2 connections, issuer checks against the trust registry, OpenID4VC issuance and presentation, and end-to-end tests."
+        }
+      }
+    },
+    "cta": {
+      "title": "Let's talk about your digital identity project.",
+      "body": "30 minutes on video. We tell you whether verifiable credentials are the right answer, and where to start.",
+      "ctaPrimary": "Book a 30-min call",
+      "ctaSecondary": "Request a free quote"
+    }
+  },
   "pricing": {
     "hero": {
       "title": "Pricing: website, AI agent and dedicated developer prices",
@@ -1717,6 +1911,7 @@
         "sites": "Websites and AI search",
         "ai": "Agents and automations",
         "content": "LinkedIn and video content",
+        "identity": "Digital identity",
         "fde": "Dedicated developer"
       },
       "notes": {
@@ -1739,7 +1934,10 @@
         "fde": "To move fast on your AI projects.",
         "contentSetup": "To set your voice before the first post.",
         "content": "To post every week without giving up your evenings.",
-        "contentVideo": "To add short video on top of LinkedIn."
+        "contentVideo": "To add short video on top of LinkedIn.",
+        "identityScoping": "To pick the right standards before coding.",
+        "identityPilot": "To prove an identity journey end to end.",
+        "identityDev": "To strengthen your team over time."
       }
     },
     "market": {
@@ -1846,7 +2044,8 @@
       "audit": "AI audit",
       "automation": "AI automation",
       "geo": "AI search visibility",
-      "content": "AI content"
+      "content": "AI content",
+      "identity": "Digital identity"
     },
     "status": {
       "inDevelopment": "In development"
@@ -3188,6 +3387,10 @@
     "content": {
       "title": "AI content creation for LinkedIn and video | Klyx",
       "description": "LinkedIn posts, carousels and short videos written in your voice by AI agents, reviewed by a person and approved by you. From {contentPrice} a month."
+    },
+    "identity": {
+      "title": "Digital identity developer: SSI and DIDComm | Klyx",
+      "description": "Verifiable credentials, DIDComm, AnonCreds and OpenID4VC integrated into your product, ready for the European wallet. Scoping from {identityScopingPrice}."
     },
     "useCases": {
       "title": "AI use cases for SMEs, by sector | Klyx",

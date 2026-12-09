@@ -21,6 +21,9 @@ describe("offers", () => {
       "content-setup": 900,
       content: 690,
       "content-video": 1290,
+      "identity-scoping": 1500,
+      "identity-pilot": 8000,
+      "identity-dev": 550,
     });
   });
 
@@ -70,6 +73,9 @@ describe("getPriceValues", () => {
       "fdeMinimum",
       "geoCarePrice",
       "geoPrice",
+      "identityDayPrice",
+      "identityPilotPrice",
+      "identityScopingPrice",
       "landingPrice",
       "siteCustomPrice",
       "siteIaPrice",

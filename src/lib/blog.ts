@@ -12,6 +12,7 @@ const SERVICE_OFFERS: Record<OfferPageKey, OfferId> = {
   automation: "automation",
   geo: "geo",
   content: "content",
+  identity: "identity-scoping",
 };
 
 export const POST_SERVICES: Record<string, readonly OfferPageKey[]> = {
