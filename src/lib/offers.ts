@@ -75,7 +75,7 @@ export const offers: Offer[] = [
   {
     id: "fde",
     page: "/forward-deployed-engineer",
-    priceFrom: 700,
+    priceFrom: 350,
     unit: "day",
     durationKey: "fde",
   },

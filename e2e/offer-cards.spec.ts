@@ -8,12 +8,12 @@ const CASES = [
   {
     path: "/",
     messages: fr,
-    prices: [900, 4500, 700].map((amount) => formatPrice(amount, "fr")),
+    prices: [900, 4500, 350].map((amount) => formatPrice(amount, "fr")),
   },
   {
     path: "/en",
     messages: en,
-    prices: [900, 4500, 700].map((amount) => formatPrice(amount, "en")),
+    prices: [900, 4500, 350].map((amount) => formatPrice(amount, "en")),
   },
 ];
 

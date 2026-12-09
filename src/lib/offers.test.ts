@@ -13,7 +13,7 @@ describe("offers", () => {
       "audit-ia": 1500,
       "sprint-ia": 4500,
       retainer: null,
-      fde: 700,
+      fde: 350,
       automation: 2400,
       "automation-care": 190,
       geo: 1200,
@@ -57,8 +57,8 @@ describe("formatPrice", () => {
 });
 
 describe("getPriceValues", () => {
-  it("derives the FDE minimum from 700 x 2 days x 4 weeks", () => {
-    expect(normalize(getPriceValues("fr").fdeMinimum)).toBe("5 600 € HT");
+  it("derives the FDE minimum from 350 x 2 days x 4 weeks", () => {
+    expect(normalize(getPriceValues("fr").fdeMinimum)).toBe("2 800 € HT");
   });
 
   it("exposes every price placeholder used in the copy", () => {
