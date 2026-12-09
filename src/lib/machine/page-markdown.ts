@@ -1115,6 +1115,7 @@ function caseRowList(
 
 async function bordeaux(locale: Locale): Promise<string> {
   const t = getStaticTranslator(locale, "bordeaux");
+  const nav = getStaticTranslator(locale, "nav");
   const prices = getPriceValues(locale);
   const studies = await getCaseStudies(locale);
   const cases = LOCAL_CASES.flatMap((slug) => {
@@ -1145,6 +1146,13 @@ async function bordeaux(locale: Locale): Promise<string> {
       team: t("labels.team"),
     }),
     link(t("examples.link"), absoluteUrl(locale, "/cas-usage")),
+    `${t("examples.services")} ${link(
+      t("examples.automationLink"),
+      absoluteUrl(locale, "/services/automatisation-ia"),
+    )}, ${link(t("examples.agentsLink"), absoluteUrl(locale, "/services/agents-ia"))}`,
+    `${t("examples.sectors")} ${SECTOR_KEYS.map((key) =>
+      link(nav(key), absoluteUrl(locale, sectorPages[key].pathname)),
+    ).join(", ")}`,
     `## ${t("consultant.title")}`,
     t("consultant.intro"),
     list(
@@ -1162,7 +1170,7 @@ async function bordeaux(locale: Locale): Promise<string> {
     )}`,
     link(t("consultant.auditLink"), absoluteUrl(locale, "/services/audit-ia")),
     `## ${t("pricing.title")}`,
-    t("pricing.intro"),
+    t("pricing.intro", prices),
     priceCardBlocks(locale, t, BORDEAUX_OFFERS),
     offersT("vatNote"),
     link(t("labels.allPricing"), absoluteUrl(locale, "/tarifs")),
@@ -1263,6 +1271,10 @@ async function sectorPageMarkdown(
     t("pricing.intro", prices),
     priceCardBlocks(locale, t, config.offers),
     t("pricing.note", prices),
+    `${getStaticTranslator(locale, "offerPage")("bordeaux")} ${link(
+      getStaticTranslator(locale, "offerPage")("bordeauxLink"),
+      absoluteUrl(locale, "/agence-ia-bordeaux"),
+    )}`,
     offersT("vatNote"),
     link(labels("allPricing"), absoluteUrl(locale, "/tarifs")),
     ...(methodPath

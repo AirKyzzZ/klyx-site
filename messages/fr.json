@@ -2202,8 +2202,8 @@
       }
     },
     "examples": {
-      "title": "Quatre métiers de la région, quatre tâches qu'on automatise.",
-      "intro": "Des exemples types pour des entreprises de Gironde, pas des projets clients. Chacun garde une validation humaine avant ce qui part chez le client.",
+      "title": "Automatisation IA à Bordeaux : quatre métiers, quatre tâches qu'on reprend.",
+      "intro": "Ce que fait concrètement une agence d'automatisation IA, sur des exemples types pour des entreprises de Gironde, pas des projets clients. Chacun garde une validation humaine avant ce qui part chez le client.",
       "link": "Voir les cas d'usage par secteur",
       "items": {
         "wine": {
@@ -2230,11 +2230,15 @@
           "agent": "Rattache chaque demande au bon bien et crée la fiche dans le CRM.",
           "team": "Le négociateur vérifie avant de rappeler."
         }
-      }
+      },
+      "services": "Nos offres en détail :",
+      "automationLink": "automatisation IA",
+      "agentsLink": "agents IA",
+      "sectors": "Par secteur :"
     },
     "consultant": {
       "title": "Consultant IA à Bordeaux : l'audit avant le code.",
-      "intro": "Vous cherchez un consultant IA à Bordeaux plutôt qu'une agence ? Chez Klyx, c'est la même personne qui fait le diagnostic et qui construit. Vous repartez avec un plan, que vous alliez plus loin avec nous ou non.",
+      "intro": "Vous cherchez un consultant ou un cabinet de conseil IA à Bordeaux plutôt qu'une agence ? Chez Klyx, c'est la même personne qui fait le diagnostic et qui construit. Vous repartez avec un plan, que vous alliez plus loin avec nous ou non.",
       "items": {
         "audit": {
           "title": "Un audit à prix fixe",
@@ -2254,8 +2258,8 @@
       "auditLink": "Voir l'audit IA en détail"
     },
     "pricing": {
-      "title": "Ce que ça coûte.",
-      "intro": "Des prix de départ en € HT. Le prix exact est écrit dans le devis, avant de commencer.",
+      "title": "Combien coûte une agence IA à Bordeaux ?",
+      "intro": "L'audit démarre à {auditPrice}, une automatisation à {automationPrice} et un agent IA à {sprintPrice}, en € HT. Le prix exact est écrit dans le devis, avant de commencer.",
       "cards": {
         "audit-ia": {
           "audience": "Pour savoir par où commencer.",
@@ -2363,12 +2367,20 @@
       "title": "Questions fréquentes.",
       "items": {
         "price": {
-          "question": "Combien ça coûte ?",
-          "answer": "L'audit démarre à {auditPrice}. La mise en place d'une automatisation démarre à {automationPrice}, et un agent qui agit dans plusieurs outils à {sprintPrice}. Vous connaissez le prix exact avant de signer."
+          "question": "Quel budget prévoir pour un premier projet IA ?",
+          "answer": "L'audit démarre à {auditPrice} et se fait en 1 à 2 semaines. La mise en place d'une automatisation démarre à {automationPrice}, et un agent qui agit dans plusieurs outils à {sprintPrice}. Nos prix sont publics, en € HT. Le prix exact est écrit dans le devis, que vous signez avant qu'on commence, sans abonnement imposé."
+        },
+        "agentCost": {
+          "question": "Combien coûte un agent IA pour une PME de Gironde ?",
+          "answer": "Un agent IA qui lit, prépare et transmet dans plusieurs de vos outils démarre à {sprintPrice}, mis en service en environ deux semaines. Le prix dépend du nombre d'outils à brancher et des documents à exploiter. S'il vous faut seulement une suite d'étapes simple, une automatisation à {automationPrice} suffit, et on vous le dit."
         },
         "consultant": {
           "question": "Êtes-vous une agence ou un consultant IA à Bordeaux ?",
           "answer": "Les deux, avec un seul interlocuteur. L'audit IA, à {auditPrice}, est la partie conseil : on passe en revue vos tâches et on vous remet un plan sur 90 jours. Si vous voulez aller plus loin, la même personne construit les automatisations. Vous pouvez aussi vous arrêter à l'audit et garder le plan."
+        },
+        "automation": {
+          "question": "Quelles tâches une agence d'automatisation IA peut-elle reprendre ?",
+          "answer": "Celles qui reviennent chaque semaine et suivent des règles : préparer un devis à partir d'une demande, relancer les factures en retard, trier une boîte e-mail commune, saisir des commandes, compiler un reporting. L'IA prépare, votre équipe valide ce qui part chez le client. Les décisions qui demandent du jugement restent chez vous."
         },
         "meeting": {
           "question": "Peut-on se rencontrer à Bordeaux ?",
@@ -2376,7 +2388,7 @@
         },
         "it": {
           "question": "Faut-il un service informatique ?",
-          "answer": "Non. On s'occupe de la technique, et votre équipe apprend à utiliser l'outil. Vous n'avez rien à installer vous-même."
+          "answer": "Non. On s'occupe de la technique : les connexions à vos outils, les tests et la mise en ligne. Votre équipe apprend à utiliser l'automatisation pendant une courte formation, et un guide écrit reste à votre disposition. Vous n'avez rien à installer vous-même, et si vous avez déjà un prestataire informatique, on travaille avec lui."
         },
         "data": {
           "question": "Nos données clients restent-elles confidentielles ?",
@@ -2384,11 +2396,11 @@
         },
         "subsidy": {
           "question": "Est-ce subventionné ?",
-          "answer": "Nos prix sont affichés sans aide publique. Klyx n'est pas référencé par Bpifrance, donc notre audit n'est pas un Diag Data IA."
+          "answer": "Nos prix sont affichés sans aide publique. Klyx n'est pas référencé par Bpifrance, donc notre audit n'est pas un Diag Data IA et n'ouvre pas droit à sa prise en charge. Si vous visez ce dispositif, passez par un expert référencé. Si vous voulez avancer vite avec un prix fixe, notre audit reste une option."
         },
         "delay": {
           "question": "Combien de temps faut-il ?",
-          "answer": "1 à 2 semaines pour l'audit, puis environ 2 semaines pour mettre une première automatisation en place."
+          "answer": "Comptez 1 à 2 semaines pour l'audit, puis 4 à 5 jours ouvrés pour une automatisation simple, ou environ 2 semaines pour un agent IA qui agit dans plusieurs outils. Le calendrier est écrit dans le devis. Le plus long est souvent d'obtenir les accès à vos outils, qu'on demande dès le premier jour."
         }
       }
     },
@@ -3353,8 +3365,8 @@
       "description": "Qui travaille sur votre projet chez Klyx : Maxime Mansiet, qui cadre, code et suit tout, des agents de code IA toujours relus, des spécialistes annoncés."
     },
     "bordeaux": {
-      "title": "Agence IA à Bordeaux, consultant IA pour PME | Klyx",
-      "description": "Agence et consultant IA à Bordeaux : audit dès {auditPrice}, puis devis, factures et e-mails automatisés. Bordeaux, Gironde et à distance."
+      "title": "Agence IA à Bordeaux : conseil et automatisation | Klyx",
+      "description": "Agence et consultant IA à Bordeaux : audit dès {auditPrice}, automatisation des devis, factures et e-mails, agents IA. Bordeaux, Gironde et à distance."
     },
     "contact": {
       "title": "Contact et devis gratuit | Klyx",
