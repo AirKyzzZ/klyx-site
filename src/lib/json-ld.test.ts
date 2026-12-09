@@ -51,7 +51,7 @@ describe("serviceJsonLd", () => {
       offers: {
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          minPrice: 700,
+          minPrice: 350,
           unitCode: "DAY",
         },
       },

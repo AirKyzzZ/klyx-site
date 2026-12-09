@@ -17,7 +17,7 @@ export const site = {
   mapsUrl: "https://maps.google.com/?cid=10596394577775705154",
   calUrl: process.env.NEXT_PUBLIC_CAL_URL,
   legalUpdatedAt: "2026-12-07",
-  pagesUpdatedAt: "2026-11-23",
+  pagesUpdatedAt: "2026-12-09",
   socials: {
     linkedinCompany: "https://www.linkedin.com/company/klyx-studio",
     linkedinFounder: "https://www.linkedin.com/in/maxime-mansiet",

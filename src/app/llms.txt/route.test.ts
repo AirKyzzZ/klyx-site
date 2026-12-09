@@ -13,7 +13,7 @@ describe("llms.txt", () => {
     const body = await response.text();
     expect(body.startsWith("# Klyx\n")).toBe(true);
     expect(body).toContain(formatPrice(4500, "fr"));
-    expect(body).toContain(formatPrice(700, "fr"));
+    expect(body).toContain(formatPrice(350, "fr"));
     expect(body).toContain("https://klyx.fr/tarifs");
     expect(body).toContain("https://klyx.fr/en/pricing");
     expect(body).toContain("contact@klyx.fr");
