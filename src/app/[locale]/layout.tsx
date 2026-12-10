@@ -14,6 +14,7 @@ import { AnalyticsIsland } from "@/components/analytics/analytics-island";
 import { JsonLd } from "@/components/json-ld";
 import { MachineView } from "@/components/machine-view/machine-view";
 import { Rails } from "@/components/rails";
+import { CtaBar } from "@/components/cta-bar/cta-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeScript } from "@/components/theme/theme-script";
@@ -75,6 +76,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             <SiteHeader />
             <main className="relative">{children}</main>
             <SiteFooter />
+            <CtaBar />
             <MachineView />
             <Suspense fallback={null}>
               <AnalyticsIsland />

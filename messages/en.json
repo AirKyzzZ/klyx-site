@@ -3481,5 +3481,11 @@
       },
       "note": "Brand names belong to their owners. Klyx is not affiliated with or a partner of these vendors."
     }
+  },
+  "ctaBar": {
+    "label": "Got a project? Free 30-minute call",
+    "short": "Free 30-minute call",
+    "action": "Book",
+    "close": "Hide"
   }
 }
