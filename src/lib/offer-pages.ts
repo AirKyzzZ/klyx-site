@@ -45,7 +45,7 @@ export type OfferPageConfig = {
   cta: [OfferAction, OfferAction];
   sectors: SectorKey[];
   local: "faq" | "link";
-  art?: { hero: string; detail: string };
+  art: { hero: string; detail: string };
 };
 
 export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
@@ -60,6 +60,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["quote", "book"],
     sectors: ["agencies"],
     local: "faq",
+    art: {
+      hero: "/images/offers/sites-hero.jpg",
+      detail: "/images/offers/sites-detail.jpg",
+    },
   },
   agents: {
     key: "agents",
@@ -73,6 +77,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["realEstate", "agencies"],
     local: "link",
+    art: {
+      hero: "/images/offers/agents-hero.jpg",
+      detail: "/images/offers/agents-detail.jpg",
+    },
   },
   fde: {
     key: "fde",
@@ -85,6 +93,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["agencies"],
     local: "link",
+    art: {
+      hero: "/images/offers/fde-hero.jpg",
+      detail: "/images/offers/fde-detail.jpg",
+    },
   },
   audit: {
     key: "audit",
@@ -114,6 +126,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
     local: "link",
+    art: {
+      hero: "/images/offers/automation-hero.jpg",
+      detail: "/images/offers/automation-detail.jpg",
+    },
   },
   geo: {
     key: "geo",
@@ -126,6 +142,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["agencies"],
     local: "link",
+    art: {
+      hero: "/images/offers/geo-hero.jpg",
+      detail: "/images/offers/geo-detail.jpg",
+    },
   },
   content: {
     key: "content",
@@ -138,6 +158,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "agencies"],
     local: "link",
+    art: {
+      hero: "/images/offers/content-hero.jpg",
+      detail: "/images/offers/content-detail.jpg",
+    },
   },
   identity: {
     key: "identity",
@@ -150,6 +174,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: [],
     local: "link",
+    art: {
+      hero: "/images/offers/identity-hero.jpg",
+      detail: "/images/offers/identity-detail.jpg",
+    },
   },
 };
 

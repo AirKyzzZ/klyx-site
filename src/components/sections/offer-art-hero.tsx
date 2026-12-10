@@ -11,6 +11,7 @@ export function OfferArtHero({
   price,
   unit,
   duration,
+  note,
 }: {
   title: string;
   subtitle: string;
@@ -20,6 +21,7 @@ export function OfferArtHero({
   price: string;
   unit?: string;
   duration: string;
+  note?: string;
 }) {
   return (
     <section
@@ -59,6 +61,11 @@ export function OfferArtHero({
                 )}
               </p>
               <p className="pt-1.5 text-[0.9375rem]">{duration}</p>
+              {note && (
+                <p className="mt-3 max-w-[420px] text-[0.9375rem] leading-[1.5] opacity-85">
+                  {note}
+                </p>
+              )}
             </div>
           </div>
         </div>
