@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from "react";
 
-import { ChevronDown, Globe } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useLocale } from "next-intl";
 import NextLink from "next/link";
 import { useParams } from "next/navigation";
 
+import { LocaleFlag } from "@/components/locale-flag";
 import { getLocaleHref } from "@/i18n/locale-href";
 import { usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -44,12 +45,16 @@ export function LanguageSwitcher() {
           hrefLang={link.locale}
           aria-current={link.current ? "true" : undefined}
           className={cn(
-            "inline-flex min-h-6 items-center px-1.5",
+            "inline-flex min-h-6 items-center gap-1.5 px-1.5",
             link.current
               ? "text-text"
               : "text-text-3 hover:text-text transition-colors",
           )}
         >
+          <LocaleFlag
+            locale={link.locale}
+            className={cn(!link.current && "opacity-60")}
+          />
           {link.locale.toUpperCase()}
         </NextLink>
       ))}
@@ -93,7 +98,7 @@ export function LanguageMenu({
   return (
     <details ref={ref} className={cn("group relative", className)}>
       <summary className="text-text-2 hover:bg-surface-2 hover:text-text flex h-[34px] cursor-pointer list-none items-center gap-[5px] rounded-full pr-2 pl-2.5 text-[0.8125rem] font-medium transition-colors duration-(--d-fast) [&::-webkit-details-marker]:hidden">
-        <Globe aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
+        <LocaleFlag locale={current.locale} className="mr-0.5" />
         <span className="sr-only">{label} </span>
         {current.locale.toUpperCase()}
         <ChevronDown
@@ -117,7 +122,10 @@ export function LanguageMenu({
             }}
             className="text-text-2 hover:bg-surface-2 hover:text-text aria-[current=true]:text-text flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-(--d-fast)"
           >
-            {LOCALE_NAMES[link.locale]}
+            <span className="flex items-center gap-2.5">
+              <LocaleFlag locale={link.locale} />
+              {LOCALE_NAMES[link.locale]}
+            </span>
             <span className="text-text-3 font-mono text-xs">
               {link.locale.toUpperCase()}
             </span>
