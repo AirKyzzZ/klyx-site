@@ -148,7 +148,7 @@ export function OfferArtCta({
             alt=""
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-top"
+            className="object-cover object-[82%_30%]"
           />
         </div>
       </div>

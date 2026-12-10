@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { FDE_DEFINITION_SLUG } from "@/lib/offer-block-data";
 
-import { InfoCard } from "./info-card";
+import { NoteList } from "./art-stage";
 
 export async function FdeDefinition({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "fde" });
@@ -33,25 +33,33 @@ export async function FdeDefinition({ locale }: { locale: Locale }) {
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-        <div className="flex flex-col gap-5">
-          <InfoCard title={t("audience.title")} body={t("audience.body")} />
-          <InfoCard title={t("limits.title")} body={t("limits.body")}>
-            <ul className="border-line mt-3 flex flex-col gap-2 border-t pt-4">
-              {messageStrings(t, "limits.items").map((item) => (
-                <li
-                  key={item}
-                  className="text-text-2 flex items-center gap-2.5 text-[0.9375rem]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="bg-line-strong h-px w-3 shrink-0"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </InfoCard>
-        </div>
+        <NoteList
+          notes={[
+            { title: t("audience.title"), body: t("audience.body") },
+            {
+              title: t("limits.title"),
+              body: (
+                <>
+                  {t("limits.body")}
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {messageStrings(t, "limits.items").map((item) => (
+                      <li
+                        key={item}
+                        className="text-text-2 flex items-center gap-2.5 text-[0.9375rem]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="bg-line-strong h-px w-3 shrink-0"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ),
+            },
+          ]}
+        />
       </div>
     </PageSection>
   );

@@ -395,7 +395,7 @@ export async function OfferPage({
       />
 
       <OfferArtCta
-        image={config.art.detail}
+        image={config.art.hero}
         title={t("cta.title")}
         body={t("cta.body")}
         actions={config.cta.map((action, i) => (
