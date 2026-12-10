@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import Image from "next/image";
 
+import { HalftoneCanvas } from "@/components/ui-kit/halftone-canvas";
 import { PageSection } from "@/components/ui-kit/page-section";
 import { TwoTone } from "@/components/ui-kit/two-tone";
 
@@ -28,6 +29,7 @@ export function ArtStage({
   intro,
   notes,
   image,
+  tone,
   children,
 }: {
   id: string;
@@ -35,6 +37,7 @@ export function ArtStage({
   intro: string;
   notes?: StageNote[];
   image: string;
+  tone: string;
   children: ReactNode;
 }) {
   return (
@@ -58,6 +61,13 @@ export function ArtStage({
             fill
             sizes="(min-width: 1024px) 720px, 100vw"
             className="-z-10 object-cover object-top"
+          />
+          <HalftoneCanvas
+            tone={tone}
+            focus={[0.86, 0.08]}
+            zoom={1.6}
+            reveal
+            className="-z-10"
           />
           <div className="bg-surface-1 shadow-panel overflow-hidden rounded-[18px]">
             {children}

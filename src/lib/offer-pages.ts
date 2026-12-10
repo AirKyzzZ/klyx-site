@@ -45,7 +45,7 @@ export type OfferPageConfig = {
   cta: [OfferAction, OfferAction];
   sectors: SectorKey[];
   local: "faq" | "link";
-  art: { hero: string; detail: string };
+  art: { hero: string; detail: string; tone: string };
 };
 
 export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
@@ -63,6 +63,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/sites-hero.jpg",
       detail: "/images/offers/sites-detail.jpg",
+      tone: "/images/offers/sites-tone.jpg",
     },
   },
   agents: {
@@ -80,6 +81,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/agents-hero.jpg",
       detail: "/images/offers/agents-detail.jpg",
+      tone: "/images/offers/agents-tone.jpg",
     },
   },
   fde: {
@@ -96,6 +98,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/fde-hero.jpg",
       detail: "/images/offers/fde-detail.jpg",
+      tone: "/images/offers/fde-tone.jpg",
     },
   },
   audit: {
@@ -112,6 +115,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/audit-hero.jpg",
       detail: "/images/offers/audit-detail.jpg",
+      tone: "/images/offers/audit-tone.jpg",
     },
   },
   automation: {
@@ -129,6 +133,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/automation-hero.jpg",
       detail: "/images/offers/automation-detail.jpg",
+      tone: "/images/offers/automation-tone.jpg",
     },
   },
   geo: {
@@ -145,6 +150,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/geo-hero.jpg",
       detail: "/images/offers/geo-detail.jpg",
+      tone: "/images/offers/geo-tone.jpg",
     },
   },
   content: {
@@ -161,6 +167,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/content-hero.jpg",
       detail: "/images/offers/content-detail.jpg",
+      tone: "/images/offers/content-tone.jpg",
     },
   },
   identity: {
@@ -177,6 +184,7 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     art: {
       hero: "/images/offers/identity-hero.jpg",
       detail: "/images/offers/identity-detail.jpg",
+      tone: "/images/offers/identity-tone.jpg",
     },
   },
 };

@@ -24,6 +24,7 @@ export async function LighthouseBlock({ locale }: { locale: Locale }) {
       title={t("title")}
       intro={t("intro")}
       image={offerPages.sites.art.detail}
+      tone={offerPages.sites.art.tone}
       notes={[
         {
           title: t("measured", { host: new URL(source.url).host, date }),

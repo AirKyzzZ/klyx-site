@@ -26,6 +26,7 @@ export async function AgentLog({ locale }: { locale: Locale }) {
       intro={t("block.intro")}
       notes={[{ title: t("credit.title"), body: t("credit.body") }]}
       image={offerPages.agents.art.detail}
+      tone={offerPages.agents.art.tone}
     >
       <div className="border-line flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6">
         <p className="text-text text-base font-semibold">

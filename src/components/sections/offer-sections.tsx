@@ -1,9 +1,11 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { Check, X } from "lucide-react";
 import Image from "next/image";
 
 import { CropMarks } from "@/components/ui-kit/crop-marks";
+import { HalftoneCanvas } from "@/components/ui-kit/halftone-canvas";
+import { PlayOnView } from "@/components/ui-kit/play-on-view";
 
 import { SectionHeader } from "@/components/ui-kit/section-header";
 import { TwoTone } from "@/components/ui-kit/two-tone";
@@ -24,51 +26,57 @@ export function ProblemComparison({
   return (
     <>
       <SectionHeader title={<TwoTone text={title} />} intro={intro} />
-      <div
-        className="relative isolate mt-12 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]"
-        style={{ gridTemplateRows: `repeat(${items.length + 1}, auto)` }}
-      >
+      <PlayOnView>
         <div
-          aria-hidden="true"
-          className="bg-accent-tint pointer-events-none -z-10 rounded-[22px] max-lg:hidden lg:col-start-3"
-          style={{ gridRow: `1 / ${items.length + 2}` }}
-        />
-        <p className="text-text-3 row-start-1 px-6 pb-4 text-[0.875rem] font-medium max-lg:hidden lg:col-start-2 lg:pt-6">
-          {labels.before}
-        </p>
-        <p className="text-accent-text row-start-1 px-6 pb-4 text-[0.875rem] font-semibold max-lg:hidden lg:col-start-3 lg:pt-6">
-          {labels.after}
-        </p>
-        {items.map((item, i) => (
+          className="relative isolate mt-12 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]"
+          style={{ gridTemplateRows: `repeat(${items.length + 1}, auto)` }}
+        >
           <div
-            key={item.title}
-            className="border-line grid gap-3 border-t py-6 max-lg:first-of-type:border-t lg:col-span-3 lg:col-start-1 lg:grid-cols-subgrid lg:gap-0 lg:py-0"
-            style={{ gridRow: `${i + 2}` }}
-          >
-            <h3 className="text-text text-lg leading-snug font-semibold tracking-[-0.3px] lg:py-6 lg:pr-6">
-              {item.title}
-            </h3>
-            <p className="text-text-3 flex gap-3 text-[0.9375rem] leading-[1.55] lg:px-6 lg:py-6">
-              <X aria-hidden="true" className="mt-1 size-4 shrink-0" />
-              <span>
-                <span className="sr-only lg:hidden">{labels.before} : </span>
-                {item.before}
-              </span>
-            </p>
-            <p className="text-text flex gap-3 text-[0.9375rem] leading-[1.55] font-medium lg:px-6 lg:py-6">
-              <Check
-                aria-hidden="true"
-                className="text-accent mt-1 size-4 shrink-0"
-                strokeWidth={2.5}
-              />
-              <span>
-                <span className="sr-only lg:hidden">{labels.after} : </span>
-                {item.after}
-              </span>
-            </p>
-          </div>
-        ))}
-      </div>
+            aria-hidden="true"
+            className="bg-accent-tint pointer-events-none -z-10 rounded-[22px] max-lg:hidden lg:col-start-3"
+            style={{ gridRow: `1 / ${items.length + 2}` }}
+          />
+          <p className="text-text-3 row-start-1 px-6 pb-4 text-[0.875rem] font-medium max-lg:hidden lg:col-start-2 lg:pt-6">
+            {labels.before}
+          </p>
+          <p className="text-accent-text row-start-1 px-6 pb-4 text-[0.875rem] font-semibold max-lg:hidden lg:col-start-3 lg:pt-6">
+            {labels.after}
+          </p>
+          {items.map((item, i) => (
+            <div
+              key={item.title}
+              className="border-line grid gap-3 border-t py-6 max-lg:first-of-type:border-t lg:col-span-3 lg:col-start-1 lg:grid-cols-subgrid lg:gap-0 lg:py-0"
+              style={{ gridRow: `${i + 2}` }}
+            >
+              <h3 className="text-text text-lg leading-snug font-semibold tracking-[-0.3px] lg:py-6 lg:pr-6">
+                {item.title}
+              </h3>
+              <p className="text-text-3 flex gap-3 text-[0.9375rem] leading-[1.55] lg:px-6 lg:py-6">
+                <X aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                <span>
+                  <span className="sr-only lg:hidden">{labels.before} : </span>
+                  {item.before}
+                </span>
+              </p>
+              <p
+                data-step
+                style={{ "--step": i } as CSSProperties}
+                className="text-text flex gap-3 text-[0.9375rem] leading-[1.55] font-medium lg:px-6 lg:py-6"
+              >
+                <Check
+                  aria-hidden="true"
+                  className="text-accent mt-1 size-4 shrink-0"
+                  strokeWidth={2.5}
+                />
+                <span>
+                  <span className="sr-only lg:hidden">{labels.after} : </span>
+                  {item.after}
+                </span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </PlayOnView>
     </>
   );
 }
@@ -86,7 +94,12 @@ export function ProcessPanel({
 }) {
   return (
     <section id={id} className="relative z-1 px-2 py-16 sm:px-3 lg:py-24">
-      <div className="bg-inverse text-inverse-ink rounded-[20px] py-14 sm:rounded-[28px] lg:py-20">
+      <div className="bg-inverse text-inverse-ink relative isolate overflow-hidden rounded-[20px] py-14 sm:rounded-[28px] lg:py-20">
+        <HalftoneCanvas
+          palette="ink"
+          cell={7}
+          className="-z-10 [mask-image:radial-gradient(ellipse_at_100%_100%,#000_0%,transparent_70%)]"
+        />
         <div className="container">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
             <h2 className="type-section max-w-[680px]">
@@ -96,27 +109,41 @@ export function ProcessPanel({
               {intro}
             </p>
           </div>
-          <ol
-            data-method-steps
-            className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {steps.map((step, i) => (
-              <li
-                key={step.title}
-                className="flex flex-col border-t border-current/15 pt-6"
-              >
-                <span className="text-accent text-[3.5rem] leading-none font-semibold tracking-[-0.04em] tabular-nums">
-                  {i + 1}
-                </span>
-                <h3 className="mt-8 text-xl leading-[1.2] font-semibold tracking-[-0.5px]">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 text-[0.9375rem] leading-[1.55] opacity-70">
-                  {step.body}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <PlayOnView>
+            <ol
+              data-method-steps
+              className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {steps.map((step, i) => (
+                <li
+                  key={step.title}
+                  style={{ "--step": i } as CSSProperties}
+                  className="relative flex flex-col pt-6"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-px bg-current/15"
+                  />
+                  <span
+                    aria-hidden="true"
+                    data-step-line
+                    className="bg-accent absolute inset-x-0 top-0 h-px origin-left"
+                  />
+                  <div data-step className="flex flex-col">
+                    <span className="text-accent text-[3.5rem] leading-none font-semibold tracking-[-0.04em] tabular-nums">
+                      {i + 1}
+                    </span>
+                    <h3 className="mt-8 text-xl leading-[1.2] font-semibold tracking-[-0.5px]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-[0.9375rem] leading-[1.55] opacity-70">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </PlayOnView>
         </div>
       </div>
     </section>
@@ -125,11 +152,13 @@ export function ProcessPanel({
 
 export function OfferArtCta({
   image,
+  tone,
   title,
   body,
   actions,
 }: {
   image: string;
+  tone: string;
   title: string;
   body: string;
   actions: ReactNode;
@@ -150,7 +179,7 @@ export function OfferArtCta({
             {actions}
           </div>
         </div>
-        <div className="relative min-h-[320px]">
+        <div className="relative min-h-[320px] lg:absolute lg:inset-0 lg:-z-10">
           <Image
             src={image}
             alt=""
@@ -158,6 +187,7 @@ export function OfferArtCta({
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[82%_30%]"
           />
+          <HalftoneCanvas tone={tone} focus={[0.82, 0.3]} reveal />
         </div>
       </div>
     </section>

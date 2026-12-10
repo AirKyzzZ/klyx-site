@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 
 import { CropMarks } from "@/components/ui-kit/crop-marks";
+import { HalftoneCanvas } from "@/components/ui-kit/halftone-canvas";
 
 import { TwoTone } from "@/components/ui-kit/two-tone";
 
@@ -11,6 +12,7 @@ export function OfferArtHero({
   subtitle,
   actions,
   image,
+  tone,
   priceLabel,
   price,
   unit,
@@ -21,6 +23,7 @@ export function OfferArtHero({
   subtitle: string;
   actions: ReactNode;
   image: string;
+  tone: string;
   priceLabel?: string;
   price: string;
   unit?: string;
@@ -42,6 +45,11 @@ export function OfferArtHero({
             priority
             sizes="100vw"
             className="object-cover object-[78%_50%] max-lg:object-[88%_35%]"
+          />
+          <HalftoneCanvas
+            tone={tone}
+            focus={[0.78, 0.5]}
+            mobileFocus={[0.88, 0.35]}
           />
         </div>
         <div className="container flex w-full flex-col pt-12 md:pt-16 lg:flex-1 lg:justify-center lg:py-16">
