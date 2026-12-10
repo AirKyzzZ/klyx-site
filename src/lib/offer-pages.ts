@@ -45,6 +45,7 @@ export type OfferPageConfig = {
   cta: [OfferAction, OfferAction];
   sectors: SectorKey[];
   local: "faq" | "link";
+  art?: { hero: string; detail: string };
 };
 
 export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
@@ -96,6 +97,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
     local: "link",
+    art: {
+      hero: "/images/offers/audit-hero.jpg",
+      detail: "/images/offers/audit-detail.jpg",
+    },
   },
   automation: {
     key: "automation",
