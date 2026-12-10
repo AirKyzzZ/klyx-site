@@ -3481,5 +3481,11 @@
       },
       "note": "Les marques citées appartiennent à leurs propriétaires. Klyx n'est ni affilié ni partenaire de ces éditeurs."
     }
+  },
+  "ctaBar": {
+    "label": "Un projet ? Appel gratuit de 30 min",
+    "short": "Appel gratuit, 30 min",
+    "action": "Réserver",
+    "close": "Masquer"
   }
 }
