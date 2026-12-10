@@ -17,3 +17,29 @@
     radial-gradient(70% 70% at 12% 100%, #f54e00, transparent 70%),
     linear-gradient(160deg, #230b03 0%, #571703 38%, #c73a00 72%, #f54e00 100%);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .process-progress {
+    animation: process-fill var(--step-ms) linear both;
+  }
+
+  .process-card {
+    animation: process-card-in 420ms var(--ease-out) both;
+  }
+}
+
+@keyframes process-fill {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes process-card-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}

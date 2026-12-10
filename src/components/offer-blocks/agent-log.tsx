@@ -22,6 +22,7 @@ export async function AgentLog({ locale }: { locale: Locale }) {
   return (
     <ArtStage
       id="journal"
+      eyebrow={page("eyebrows.detail")}
       title={t("block.title")}
       intro={t("block.intro")}
       notes={[{ title: t("credit.title"), body: t("credit.body") }]}

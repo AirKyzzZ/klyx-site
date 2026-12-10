@@ -28,6 +28,7 @@ export async function GeoVisibility({ locale }: { locale: Locale }) {
   return (
     <ArtStage
       id="mesure"
+      eyebrow={page("eyebrows.detail")}
       title={t("title")}
       intro={t("intro")}
       notes={[{ title: t("disclosure.title"), body: t("disclosure.body") }]}

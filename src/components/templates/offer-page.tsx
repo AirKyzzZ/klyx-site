@@ -15,10 +15,10 @@ import { IdentityTrust } from "@/components/offer-blocks/identity-trust";
 import { LighthouseBlock } from "@/components/offer-blocks/lighthouse-block";
 import { Faq } from "@/components/sections/faq";
 import { OfferArtHero } from "@/components/sections/offer-art-hero";
+import { ProcessShowcase } from "@/components/sections/process-showcase";
 import {
   OfferArtCta,
   ProblemComparison,
-  ProcessPanel,
 } from "@/components/sections/offer-sections";
 import { TermsCard, TierCards } from "@/components/sections/tier-cards";
 import { CaseRow } from "@/components/ui-kit/case-row";
@@ -169,6 +169,8 @@ export async function OfferPage({
         };
       });
 
+  const steps = messageList(t, "process.steps", ["title", "body"]);
+
   return (
     <>
       <JsonLd
@@ -215,6 +217,7 @@ export async function OfferPage({
 
       <PageSection id="probleme">
         <ProblemComparison
+          eyebrow={page("eyebrows.problem")}
           title={t("problem.title")}
           intro={t("problem.intro")}
           items={problems}
@@ -227,6 +230,7 @@ export async function OfferPage({
 
       <PageSection id="offre">
         <SectionHeader
+          eyebrow={page("eyebrows.offers")}
           title={t("deliverables.title")}
           intro={t("deliverables.intro")}
         />
@@ -260,11 +264,16 @@ export async function OfferPage({
         <p className="text-text-3 mt-5 text-sm">{offersT("vatNote")}</p>
       </PageSection>
 
-      <ProcessPanel
+      <ProcessShowcase
         id="methode"
+        eyebrow={page("eyebrows.process")}
         title={t("process.title")}
         intro={t("process.intro")}
-        steps={messageList(t, "process.steps", ["title", "body"])}
+        steps={steps}
+        image={config.art.detail}
+        stepOf={steps.map((_, i) =>
+          page("stepOf", { n: i + 1, total: steps.length }),
+        )}
       />
 
       <Block locale={locale} />
@@ -283,7 +292,11 @@ export async function OfferPage({
 
       {cases.length > 0 && (
         <PageSection id="realisations">
-          <SectionHeader title={t("proof.title")} intro={t("proof.intro")}>
+          <SectionHeader
+            eyebrow={page("eyebrows.cases")}
+            title={t("proof.title")}
+            intro={t("proof.intro")}
+          >
             <Link href="/realisations" className={`${LINK_CLASS} w-fit`}>
               {t("proof.link")}
             </Link>
@@ -305,6 +318,7 @@ export async function OfferPage({
 
       <PageSection id="prix">
         <SectionHeader
+          eyebrow={page("eyebrows.pricing")}
           title={t("pricing.title")}
           intro={t("pricing.body", prices)}
         >
@@ -396,6 +410,7 @@ export async function OfferPage({
       />
 
       <OfferArtCta
+        eyebrow={page("eyebrows.cta")}
         image={config.art.statue}
         title={t("cta.title")}
         body={t("cta.body")}

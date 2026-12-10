@@ -488,7 +488,7 @@
   "sites": {
     "hero": {
       "title": "Création de site web à Bordeaux, au prix affiché.",
-      "subtitle": "Un site rapide et clair, que vous modifiez vous-même, bien référencé sur Google et lisible par ChatGPT. Pour les PME, les indépendants et les associations.",
+      "subtitle": "Rapide, clair, et vous le modifiez vous-même. Bien placé sur Google, lisible par ChatGPT.",
       "duration": "En ligne en 1 à 4 semaines",
       "note": "Site de 5 à 8 pages à partir de {siteIaPrice}. Devis gratuit, prix fixé par écrit avant de commencer."
     },
@@ -657,8 +657,8 @@
   },
   "agents": {
     "hero": {
-      "title": "Un agent IA pour votre entreprise, en place en deux semaines.",
-      "subtitle": "Pour les PME dont l'équipe passe des heures à trier, recopier et relancer. On branche un agent IA sur vos outils, il fait ces tâches à votre place, et le code reste chez vous.",
+      "title": "Un agent IA pour votre entreprise, en deux semaines.",
+      "subtitle": "Il trie, recopie et relance à la place de votre équipe. Le code reste chez vous.",
       "duration": "En place en 2 semaines",
       "note": "Vous ne savez pas quoi automatiser en premier ? L'audit IA démarre à {auditPrice}."
     },
@@ -812,8 +812,8 @@
   },
   "fde": {
     "hero": {
-      "title": "Un développeur IA dédié dans votre équipe.",
-      "subtitle": "Pour les startups et les agences qui doivent livrer une fonctionnalité IA sans recruter. Maxime, le fondateur de Klyx, rejoint votre équipe 2 à 3 jours par semaine et livre dans votre code.",
+      "title": "Un développeur IA dédié, dans votre équipe.",
+      "subtitle": "Maxime, le fondateur de Klyx, rejoint votre équipe 2 à 3 jours par semaine et livre dans votre code.",
       "duration": "4 semaines minimum",
       "note": "2 à 3 jours par semaine. Pour démarrer : {fdeMinimum} (2 jours × 4 semaines)."
     },
@@ -940,8 +940,8 @@
   },
   "audit": {
     "hero": {
-      "title": "Un audit IA de votre PME, avec un plan sur 90 jours.",
-      "subtitle": "Pour les PME de 10 à 50 personnes qui veulent savoir quoi automatiser en premier. On interroge votre équipe, on cartographie vos process et on classe les automatisations possibles par heures gagnées et par risque.",
+      "title": "Un audit IA, et un plan sur 90 jours.",
+      "subtitle": "On interroge votre équipe et on classe ce qu'il faut automatiser en premier, par heures gagnées et par risque.",
       "duration": "1 à 2 semaines",
       "note": "Vous gardez le plan, même si vous n'allez pas plus loin."
     },
@@ -1112,8 +1112,8 @@
   },
   "automation": {
     "hero": {
-      "title": "Automatisation IA pour PME, en ligne en une semaine.",
-      "subtitle": "Pour les équipes qui recopient des factures, des devis ou des relances à la main. On branche une automatisation sur vos outils, avec une validation humaine là où une erreur coûte cher.",
+      "title": "Automatisation IA, en ligne en une semaine.",
+      "subtitle": "Factures, devis, relances : on automatise ce que votre équipe recopie, avec une validation humaine là où une erreur coûte cher.",
       "duration": "En ligne en 4 à 5 jours ouvrés",
       "note": "Suivi en option à {automationCarePrice} par mois. Devis gratuit, prix fixe."
     },
@@ -1265,8 +1265,8 @@
   },
   "geo": {
     "hero": {
-      "title": "Référencement sur ChatGPT, pour que les IA citent votre site.",
-      "subtitle": "Pour les entreprises qui ont déjà un site. On pose 30 questions de vos clients à 4 moteurs IA, on corrige 5 pages clés, puis on refait le test 30 jours plus tard.",
+      "title": "Référencement sur ChatGPT : que les IA citent votre site.",
+      "subtitle": "30 questions de vos clients posées à 4 moteurs IA, 5 pages corrigées, puis un nouveau test à 30 jours.",
       "duration": "2 semaines, puis un nouveau test à 30 jours",
       "note": "Suivi mensuel en option à {geoCarePrice} par mois."
     },
@@ -1417,8 +1417,8 @@
   },
   "content": {
     "hero": {
-      "title": "Création de contenu IA pour dirigeants : LinkedIn et vidéo, dans votre voix.",
-      "subtitle": "Vous savez que LinkedIn vous amène des clients, mais vous n'avez pas le temps d'écrire. Des agents IA rédigent à partir de ce que vous vivez, on relit, et rien ne part sans votre accord.",
+      "title": "Création de contenu IA, dans votre voix.",
+      "subtitle": "Des posts LinkedIn et des vidéos écrits à partir de ce que vous vivez. Rien ne part sans votre accord.",
       "duration": "Premiers posts en 1 semaine",
       "note": "Mise en place à {contentSetupPrice}, une fois. 3 mois minimum, puis 30 jours de préavis."
     },
@@ -1725,8 +1725,8 @@
   },
   "identity": {
     "hero": {
-      "title": "Développeur identité numérique : attestations vérifiables, DIDComm et portefeuilles.",
-      "subtitle": "Vous devez émettre ou vérifier des attestations numériques, ou préparer votre produit au portefeuille d'identité européen. On intègre les standards ouverts dans votre produit, avec l'expérience acquise sur les réseaux de confiance de 2060.io et de Verana.",
+      "title": "Développeur identité numérique : attestations et portefeuilles.",
+      "subtitle": "Attestations vérifiables, DIDComm, portefeuille européen : on les intègre dans votre produit, avec l'expérience de 2060.io et Verana.",
       "duration": "Cadrage en 3 jours",
       "note": "Puis un pilote à partir de {identityPilotPrice}, ou un développeur dédié à {identityDayPrice} par jour."
     },
@@ -3450,6 +3450,16 @@
     "tokensApprox": "≈{count} tokens"
   },
   "offerPage": {
+    "eyebrows": {
+      "problem": "Le constat",
+      "offers": "Les offres",
+      "process": "Méthode",
+      "detail": "En détail",
+      "cases": "Réalisations",
+      "pricing": "Tarifs",
+      "cta": "Premier pas"
+    },
+    "stepOf": "Étape {n} sur {total}",
     "from": "À partir de",
     "perDay": "/ jour",
     "perMonth": "/ mois",

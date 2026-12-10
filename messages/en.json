@@ -488,7 +488,7 @@
   "sites": {
     "hero": {
       "title": "Website design in Bordeaux, at a published price.",
-      "subtitle": "A fast, clear site you can edit yourself, that ranks on Google and that ChatGPT can read. For small businesses, freelancers and non-profits.",
+      "subtitle": "Fast, clear, and yours to edit. Ranks on Google, reads well in ChatGPT.",
       "duration": "Live in 1 to 4 weeks",
       "note": "5 to 8 page site from {siteIaPrice}. Free quote, price fixed in writing before work starts."
     },
@@ -657,8 +657,8 @@
   },
   "agents": {
     "hero": {
-      "title": "An AI agent for your business, up and running in two weeks.",
-      "subtitle": "For small businesses whose team spends hours sorting, copying and chasing. We plug an AI agent into your tools, it does those tasks for you, and the code stays with you.",
+      "title": "An AI agent for your business, live in two weeks.",
+      "subtitle": "It sorts, copies and chases so your team doesn't have to. The code stays with you.",
       "duration": "Up and running in 2 weeks",
       "note": "Not sure what to automate first? The AI audit starts at {auditPrice}."
     },
@@ -812,8 +812,8 @@
   },
   "fde": {
     "hero": {
-      "title": "A dedicated AI developer inside your team.",
-      "subtitle": "For startups and agencies that need to ship an AI feature without hiring. Maxime, the founder of Klyx, joins your team 2 to 3 days a week and ships in your codebase.",
+      "title": "A dedicated AI developer, inside your team.",
+      "subtitle": "Maxime, the founder of Klyx, joins your team 2 to 3 days a week and ships in your codebase.",
       "duration": "4 weeks minimum",
       "note": "2 to 3 days a week. To start: {fdeMinimum} (2 days × 4 weeks)."
     },
@@ -940,8 +940,8 @@
   },
   "audit": {
     "hero": {
-      "title": "An AI audit of your business, with a 90-day plan.",
-      "subtitle": "For companies of 10 to 50 people that want to know what to automate first. We interview your team, map your processes and rank the possible automations by hours saved and by risk.",
+      "title": "An AI audit, and a 90-day plan.",
+      "subtitle": "We interview your team and rank what to automate first, by hours saved and by risk.",
       "duration": "1 to 2 weeks",
       "note": "You keep the plan, even if you stop there."
     },
@@ -1112,8 +1112,8 @@
   },
   "automation": {
     "hero": {
-      "title": "AI automation for small businesses, live in one week.",
-      "subtitle": "For teams that copy invoices, quotes or follow-ups by hand. We plug an automation into your tools, with a human approval step wherever a mistake is costly.",
+      "title": "AI automation, live in one week.",
+      "subtitle": "Invoices, quotes, follow-ups: we automate what your team copies by hand, with a human check wherever a mistake is costly.",
       "duration": "Live in 4 to 5 working days",
       "note": "Optional follow-up at {automationCarePrice} per month. Free quote, fixed price."
     },
@@ -1265,8 +1265,8 @@
   },
   "geo": {
     "hero": {
-      "title": "ChatGPT search visibility, so AI engines cite your site.",
-      "subtitle": "For businesses that already have a site. We ask 4 AI engines 30 of your customers' questions, fix 5 key pages, then run the test again 30 days later.",
+      "title": "ChatGPT search visibility: get your site cited by AI.",
+      "subtitle": "30 of your customers' questions asked to 4 AI engines, 5 pages fixed, then a new test 30 days later.",
       "duration": "2 weeks, then a new test at day 30",
       "note": "Optional monthly follow-up at {geoCarePrice} per month."
     },
@@ -1417,8 +1417,8 @@
   },
   "content": {
     "hero": {
-      "title": "AI content creation for business owners: LinkedIn and video, in your voice.",
-      "subtitle": "You know LinkedIn brings you clients, but you have no time to write. AI agents draft from what you actually live, we review, and nothing goes out without your approval.",
+      "title": "AI content creation, in your voice.",
+      "subtitle": "LinkedIn posts and videos drafted from what you actually live. Nothing goes out without your approval.",
       "duration": "First posts within 1 week",
       "note": "One-off setup at {contentSetupPrice}. 3-month minimum, then 30 days' notice."
     },
@@ -1725,8 +1725,8 @@
   },
   "identity": {
     "hero": {
-      "title": "Digital identity developer: verifiable credentials, DIDComm and wallets.",
-      "subtitle": "You need to issue or verify digital credentials, or get your product ready for the European digital identity wallet. We integrate the open standards into your product, drawing on the trust networks built at 2060.io and Verana.",
+      "title": "Digital identity developer: credentials and wallets.",
+      "subtitle": "Verifiable credentials, DIDComm, the European wallet: we build them into your product, drawing on 2060.io and Verana.",
       "duration": "Scoping in 3 days",
       "note": "Then a pilot from {identityPilotPrice}, or a dedicated developer at {identityDayPrice} a day."
     },
@@ -3450,6 +3450,16 @@
     "tokensApprox": "≈{count} tokens"
   },
   "offerPage": {
+    "eyebrows": {
+      "problem": "The problem",
+      "offers": "The offers",
+      "process": "Method",
+      "detail": "In detail",
+      "cases": "Work",
+      "pricing": "Pricing",
+      "cta": "First step"
+    },
+    "stepOf": "Step {n} of {total}",
     "from": "From",
     "perDay": "/ day",
     "perMonth": "/ month",

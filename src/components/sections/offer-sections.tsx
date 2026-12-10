@@ -5,6 +5,7 @@ import Image from "next/image";
 
 import { AsciiField } from "@/components/ui-kit/ascii-field";
 import { DashedFrame } from "@/components/ui-kit/dashed-frame";
+import { Eyebrow } from "@/components/ui-kit/eyebrow";
 import { PlayOnView } from "@/components/ui-kit/play-on-view";
 
 import { SectionHeader } from "@/components/ui-kit/section-header";
@@ -15,11 +16,13 @@ import "./offer-art.css";
 type Problem = { title: string; before: string; after: string };
 
 export function ProblemComparison({
+  eyebrow,
   title,
   intro,
   items,
   labels,
 }: {
+  eyebrow: string;
   title: string;
   intro: string;
   items: Problem[];
@@ -27,7 +30,11 @@ export function ProblemComparison({
 }) {
   return (
     <>
-      <SectionHeader title={<TwoTone text={title} />} intro={intro} />
+      <SectionHeader
+        eyebrow={eyebrow}
+        title={<TwoTone text={title} />}
+        intro={intro}
+      />
       <PlayOnView>
         <div
           className="relative isolate mt-12 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]"
@@ -83,77 +90,14 @@ export function ProblemComparison({
   );
 }
 
-export function ProcessPanel({
-  id,
-  title,
-  intro,
-  steps,
-}: {
-  id: string;
-  title: string;
-  intro: string;
-  steps: { title: string; body: string }[];
-}) {
-  return (
-    <section id={id} className="relative z-1 px-2 py-16 sm:px-3 lg:py-24">
-      <div className="bg-inverse text-inverse-ink relative isolate overflow-hidden rounded-[20px] py-14 sm:rounded-[28px] lg:py-20">
-        <AsciiField className="-z-10" density={0.6} />
-        <div className="container">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-            <h2 className="type-section max-w-[680px]">
-              <TwoTone text={title} restClassName="opacity-55" />
-            </h2>
-            <p className="type-intro opacity-70 lg:w-[400px] lg:shrink-0 lg:pt-1.5">
-              {intro}
-            </p>
-          </div>
-          <PlayOnView>
-            <ol
-              data-method-steps
-              className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {steps.map((step, i) => (
-                <li
-                  key={step.title}
-                  style={{ "--step": i } as CSSProperties}
-                  className="relative flex flex-col pt-6"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-px bg-current/15"
-                  />
-                  <span
-                    aria-hidden="true"
-                    data-step-line
-                    className="bg-accent absolute inset-x-0 top-0 h-px origin-left"
-                  />
-                  <div data-step className="flex flex-col">
-                    <span className="text-accent text-[3.5rem] leading-none font-semibold tracking-[-0.04em] tabular-nums">
-                      {i + 1}
-                    </span>
-                    <h3 className="mt-8 text-xl leading-[1.2] font-semibold tracking-[-0.5px]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-[0.9375rem] leading-[1.55] opacity-70">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </PlayOnView>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function OfferArtCta({
+  eyebrow,
   image,
   title,
   body,
   actions,
 }: {
+  eyebrow: string;
   image: string;
   title: string;
   body: string;
@@ -168,6 +112,7 @@ export function OfferArtCta({
         <AsciiField className="-z-10" />
         <DashedFrame />
         <div className="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-14 lg:py-20 lg:pr-4 lg:pl-16">
+          <Eyebrow label={eyebrow} tone="dark" className="mb-5" />
           <h2 className="type-cta max-w-[520px]">
             <TwoTone text={title} allowComma restClassName="opacity-50" />
           </h2>

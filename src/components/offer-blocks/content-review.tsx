@@ -25,6 +25,7 @@ export async function ContentReview({ locale }: { locale: Locale }) {
       <ContentChannels locale={locale} />
       <ArtStage
         id="validation"
+        eyebrow={page("eyebrows.detail")}
         title={t("title")}
         intro={t("intro")}
         notes={[{ title: t("disclosure.title"), body: t("disclosure.body") }]}

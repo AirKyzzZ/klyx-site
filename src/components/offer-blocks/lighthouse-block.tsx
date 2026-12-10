@@ -16,11 +16,13 @@ export async function LighthouseBlock({ locale }: { locale: Locale }) {
   const source = getLighthouseProof();
   if (!source) return null;
   const t = await getTranslations({ locale, namespace: "sites.block" });
+  const page = await getTranslations({ locale, namespace: "offerPage" });
   const date = formatDay(locale, source.date);
 
   return (
     <ArtStage
       id="mesure"
+      eyebrow={page("eyebrows.detail")}
       title={t("title")}
       intro={t("intro")}
       image={offerPages.sites.art.detail}

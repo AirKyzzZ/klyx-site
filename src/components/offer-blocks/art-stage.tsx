@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import "@/components/sections/offer-art.css";
 import { AsciiField } from "@/components/ui-kit/ascii-field";
+import { Eyebrow } from "@/components/ui-kit/eyebrow";
 import { PageSection } from "@/components/ui-kit/page-section";
 import { TwoTone } from "@/components/ui-kit/two-tone";
 
@@ -26,6 +27,7 @@ export function NoteList({ notes }: { notes: StageNote[] }) {
 
 export function ArtStage({
   id,
+  eyebrow,
   title,
   intro,
   notes,
@@ -33,6 +35,7 @@ export function ArtStage({
   children,
 }: {
   id: string;
+  eyebrow: string;
   title: string;
   intro: string;
   notes?: StageNote[];
@@ -43,6 +46,7 @@ export function ArtStage({
     <PageSection id={id}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
         <div className="flex flex-col">
+          <Eyebrow label={eyebrow} className="mb-5" />
           <h2 className="type-section text-text">
             <TwoTone text={title} />
           </h2>

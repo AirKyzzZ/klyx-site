@@ -17,6 +17,7 @@ export async function AuditDocument({ locale }: { locale: Locale }) {
   return (
     <ArtStage
       id="livrable"
+      eyebrow={page("eyebrows.detail")}
       title={t("title")}
       intro={t("intro")}
       image={offerPages.audit.art.detail}
