@@ -201,6 +201,22 @@ export const PRICE_GROUPS: { key: PriceGroupKey; offers: OfferId[] }[] =
     offers: cards.flatMap(({ id, care }) => (care ? [id, care] : [id])),
   }));
 
+const UNIT_ORDER: Offer["unit"][] = ["project", "month", "day"];
+
+export function getGroupPriceFloors(
+  key: PriceGroupKey,
+): { unit: Offer["unit"]; price: number }[] {
+  const group = PRICE_GROUPS.find((g) => g.key === key);
+  if (!group) throw new Error(`Unknown price group: ${key}`);
+  const groupOffers = group.offers.map(getOffer);
+  return UNIT_ORDER.flatMap((unit) => {
+    const prices = groupOffers.flatMap((offer) =>
+      offer.unit === unit && offer.priceFrom !== null ? [offer.priceFrom] : [],
+    );
+    return prices.length ? [{ unit, price: Math.min(...prices) }] : [];
+  });
+}
+
 export function formatPrice(amount: number, locale: Locale): string {
   const formatted = new Intl.NumberFormat(locale === "fr" ? "fr-FR" : "en-GB", {
     style: "currency",

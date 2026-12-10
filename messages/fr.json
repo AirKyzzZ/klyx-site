@@ -1902,20 +1902,47 @@
   "pricing": {
     "hero": {
       "title": "Tarifs : prix d'un site web, d'un agent IA et d'un développeur dédié",
-      "subtitle": "Le prix de départ de chaque offre, en € HT. Le prix final dépend du périmètre, écrit dans un devis gratuit avant de commencer."
+      "subtitle": "Chaque offre a un prix de départ public, en € HT. Le prix final est écrit dans un devis gratuit, avant de commencer."
+    },
+    "needs": {
+      "label": "Choisissez votre besoin",
+      "from": "dès {price}",
+      "items": {
+        "sites": {
+          "title": "Être trouvé en ligne",
+          "body": "Un site que vous modifiez vous-même, trouvé sur Google et cité par ChatGPT."
+        },
+        "ai": {
+          "title": "Automatiser une tâche",
+          "body": "De l'audit qui montre par où commencer à l'agent IA en service."
+        },
+        "content": {
+          "title": "Publier sur LinkedIn",
+          "body": "Des posts et des vidéos courtes dans votre voix, validés par vous."
+        },
+        "identity": {
+          "title": "Lancer un projet d'identité numérique",
+          "body": "Attestations vérifiables et portefeuilles, du cadrage au pilote."
+        },
+        "fde": {
+          "title": "Renforcer votre équipe",
+          "body": "Un développeur de Klyx 2 à 3 jours par semaine, payé à la journée."
+        }
+      },
+      "art": {
+        "content": "Écrit dans votre voix, validé par vous.",
+        "identity": "L'attestation est émise, puis vérifiée."
+      }
     },
     "catalogue": {
       "title": "Toutes les offres, avec leur prix.",
-      "intro": "Pour chaque offre : le prix de départ, ce qui est compris et le délai. Les suivis mensuels sont en option.",
+      "intro": "Pour chaque offre : le prix de départ, le type de prix et le délai. Les suivis mensuels sont en option.",
       "groups": {
         "sites": "Sites et référencement",
         "ai": "Agents et automatisations",
         "content": "Contenu LinkedIn et vidéo",
         "identity": "Identité numérique",
         "fde": "Développeur dédié"
-      },
-      "notes": {
-        "sites": "Un site que vous modifiez vous-même, trouvé sur Google et cité par ChatGPT."
       },
       "option": "En option",
       "compare": "Pour comparer",
@@ -1938,6 +1965,12 @@
         "identityScoping": "Pour choisir les bons standards avant de coder.",
         "identityPilot": "Pour prouver un parcours d'identité de bout en bout.",
         "identityDev": "Pour renforcer votre équipe sur la durée."
+      },
+      "nav": "Aller à un groupe d'offres",
+      "kinds": {
+        "project": "Forfait",
+        "day": "Par jour",
+        "month": "Par mois"
       }
     },
     "market": {
@@ -2004,6 +2037,10 @@
         "final": {
           "question": "Le prix peut-il augmenter en cours de projet ?",
           "answer": "Pas sans votre accord. Le prix couvre le périmètre écrit dans le devis. Si vous ajoutez quelque chose, on vous envoie un devis complémentaire avant de le faire."
+        },
+        "units": {
+          "question": "Forfait, par jour, par mois : quelle différence ?",
+          "answer": "Un forfait couvre un projet au périmètre fixé dans le devis, payé une fois. Le prix par jour concerne les développeurs dédiés, présents 2 à 3 jours par semaine dans votre équipe, 4 semaines minimum. Le prix par mois concerne le contenu LinkedIn et les suivis en option après un projet, avec la durée minimum indiquée sur chaque offre."
         }
       }
     },

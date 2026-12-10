@@ -13,8 +13,17 @@ import {
   PRICE_CATALOGUE,
   PRICE_GROUPS,
 } from "@/lib/offers";
+import { PRICE_GROUP_ANCHORS } from "@/lib/price-anchors";
 
 import { PriceCatalogue } from "./price-catalogue";
+
+vi.stubGlobal(
+  "IntersectionObserver",
+  class {
+    observe() {}
+    disconnect() {}
+  },
+);
 
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, children }: { href: string; children: ReactNode }) => (
@@ -64,6 +73,21 @@ describe("PriceCatalogue", () => {
         if (carePrice !== null) {
           expect(option?.textContent).toContain(formatPrice(carePrice, locale));
         }
+      }
+    });
+
+    it(`links the sticky nav to every group in ${locale}`, () => {
+      const { container } = render(<PriceCatalogue locale={locale} />);
+      const targets = [...container.querySelectorAll("[data-price-nav] a")].map(
+        (a) => a.getAttribute("href"),
+      );
+      expect(targets).toEqual(
+        PRICE_CATALOGUE.map(({ key }) => `#${PRICE_GROUP_ANCHORS[key]}`),
+      );
+      for (const { key } of PRICE_CATALOGUE) {
+        expect(
+          container.querySelector(`#${PRICE_GROUP_ANCHORS[key]}`),
+        ).toHaveAttribute("data-price-group", key);
       }
     });
   }
