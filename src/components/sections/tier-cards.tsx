@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Check, Clock } from "lucide-react";
+import { Check, Clock, type LucideIcon } from "lucide-react";
 
 import { ActionButton } from "@/components/action-button";
 import { OfferRow } from "@/components/ui-kit/offer-card";
@@ -12,7 +12,8 @@ export type Tier = {
   id: string;
   name: string;
   audience: string;
-  summary: string;
+  summary?: string;
+  icon?: LucideIcon;
   priceLabel?: string;
   price: string;
   unit?: string;
@@ -95,15 +96,25 @@ function TierCard({
       className="flex flex-col gap-6 p-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:p-8"
     >
       <div className="flex flex-col gap-2">
+        {tier.icon && (
+          <span
+            aria-hidden="true"
+            className="bg-accent-tint text-accent-text mb-2 grid size-11 place-items-center rounded-[12px]"
+          >
+            <tier.icon className="size-5" strokeWidth={1.75} />
+          </span>
+        )}
         <h3 className="text-text text-[1.375rem] leading-tight font-semibold tracking-[-0.5px]">
           {tier.name}
         </h3>
         <p className="text-text text-base leading-[1.4] font-medium">
           {tier.audience}
         </p>
-        <p className="text-text-2 text-[0.9375rem] leading-normal">
-          {tier.summary}
-        </p>
+        {tier.summary && (
+          <p className="text-text-2 text-[0.9375rem] leading-normal">
+            {tier.summary}
+          </p>
+        )}
       </div>
       <PriceBlock
         label={tier.priceLabel}

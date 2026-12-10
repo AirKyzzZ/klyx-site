@@ -114,6 +114,21 @@ describe("offerPages", () => {
       }
     });
 
+    it("gives every problem and process step an icon, and every step an output", () => {
+      for (const key of OFFER_PAGE_KEYS) {
+        const messages = namespace(locale, key) as unknown as {
+          problem: { items: Record<string, unknown> };
+          process: { steps: Record<string, { output?: string }> };
+        };
+        const steps = Object.values(messages.process.steps);
+        expect(offerPages[key].problemIcons, key).toHaveLength(
+          Object.keys(messages.problem.items).length,
+        );
+        expect(offerPages[key].processIcons, key).toHaveLength(steps.length);
+        for (const step of steps) expect(step.output, key).toBeTruthy();
+      }
+    });
+
     it("has every template section for every page", () => {
       for (const key of OFFER_PAGE_KEYS) {
         const messages = namespace(locale, key);

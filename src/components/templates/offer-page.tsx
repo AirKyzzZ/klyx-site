@@ -14,7 +14,13 @@ import { FdeDefinition } from "@/components/offer-blocks/fde-definition";
 import { GeoVisibility } from "@/components/offer-blocks/geo-visibility";
 import { IdentityTrust } from "@/components/offer-blocks/identity-trust";
 import { LighthouseBlock } from "@/components/offer-blocks/lighthouse-block";
-import { BeforeAfterCards } from "@/components/sections/before-after-cards";
+import { HeroStage } from "@/components/offer-visuals/hero-stage";
+import { OfferHeroVisual } from "@/components/offer-visuals/offer-hero-visual";
+import {
+  OFFER_ICONS,
+  TIER_ICONS,
+} from "@/components/offer-visuals/offer-icons";
+import { ProblemContrast } from "@/components/offer-visuals/problem-contrast";
 import { Cta } from "@/components/sections/cta";
 import { Faq } from "@/components/sections/faq";
 import {
@@ -148,11 +154,17 @@ export async function OfferPage({
   );
   const anchor = offerPriceParts(config.anchor, locale, page, offersT);
   const Block = BLOCKS[config.block];
-  const problems = messageKeys(t.raw("problem.items")).map((key) => ({
+  const problems = messageKeys(t.raw("problem.items")).map((key, i) => ({
     title: t(`problem.items.${key}.title`),
     before: t(`problem.items.${key}.before`),
     after: t(`problem.items.${key}.after`),
+    icon: OFFER_ICONS[config.problemIcons[i]],
   }));
+  const steps = messageList(t, "process.steps", [
+    "title",
+    "body",
+    "output",
+  ]).map((step, i) => ({ ...step, icon: OFFER_ICONS[config.processIcons[i]] }));
   const fde =
     config.key === "fde" ? getOfferCopy(offersT, locale, "fde") : null;
   const tiers = fde
@@ -163,7 +175,7 @@ export async function OfferPage({
           id,
           name: copy.name,
           audience: t(`deliverables.tiers.${copy.key}.audience`),
-          summary: copy.summary,
+          icon: TIER_ICONS[id],
           duration: copy.duration,
           ...offerPriceParts(id, locale, page, offersT),
           features: messageStrings(t, `deliverables.tiers.${copy.key}.items`),
@@ -211,19 +223,28 @@ export async function OfferPage({
             </ActionButton>
           </>
         }
-        wideAside={config.key === "content"}
+        wideAside
         aside={
           config.key === "content" ? (
             <ContentHeroShowcase locale={locale} priceCard={priceCard} />
           ) : (
-            priceCard
+            <HeroStage
+              visual={
+                <OfferHeroVisual
+                  pageKey={config.key}
+                  namespace={config.namespace}
+                  locale={locale}
+                />
+              }
+              priceCard={priceCard}
+            />
           )
         }
       />
 
       <PageSection id="probleme">
         <SectionHeader title={t("problem.title")} intro={t("problem.intro")} />
-        <BeforeAfterCards
+        <ProblemContrast
           className="mt-12"
           items={problems}
           labels={{
@@ -272,7 +293,8 @@ export async function OfferPage({
         <SectionHeader title={t("process.title")} intro={t("process.intro")} />
         <MethodSteps
           className="mt-12"
-          steps={messageList(t, "process.steps", ["title", "body"])}
+          steps={steps}
+          outputLabel={page("visual.stepOutput")}
         />
       </PageSection>
 

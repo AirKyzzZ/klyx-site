@@ -490,7 +490,12 @@
       "title": "Création de site web à Bordeaux, au prix affiché.",
       "subtitle": "Un site rapide et clair, que vous modifiez vous-même, bien référencé sur Google et lisible par ChatGPT. Pour les PME, les indépendants et les associations.",
       "duration": "En ligne en 1 à 4 semaines",
-      "note": "Site de 5 à 8 pages à partir de {siteIaPrice}. Devis gratuit, prix fixé par écrit avant de commencer."
+      "note": "Site de 5 à 8 pages à partir de {siteIaPrice}. Devis gratuit, prix fixé par écrit avant de commencer.",
+      "visual": {
+        "domain": "votre-entreprise.fr",
+        "edit": "Modifiable par vous",
+        "score": "Lighthouse mobile"
+      }
     },
     "problem": {
       "title": "Pourquoi refaire votre site.",
@@ -498,18 +503,18 @@
       "items": {
         "slow": {
           "title": "Le site met du temps à s'afficher",
-          "before": "Plus de 3 secondes sur mobile : le visiteur repart avant d'avoir vu votre offre.",
-          "after": "Des pages qui s'affichent tout de suite, avec une vitesse mesurée avant la mise en ligne."
+          "before": "Plus de 3 secondes sur mobile : le visiteur repart.",
+          "after": "Des pages instantanées, vitesse mesurée avant la mise en ligne."
         },
         "noPrice": {
           "title": "Le visiteur ne sait pas quoi faire",
-          "before": "Des pages qui ne disent ni le prix, ni le délai, ni comment vous contacter.",
-          "after": "Chaque page dit pour qui, quoi et combien, avec un contact clair."
+          "before": "Ni prix, ni délai, ni contact clair.",
+          "after": "Chaque page dit pour qui, quoi et combien."
         },
         "invisible": {
           "title": "ChatGPT ne parle pas de vous",
-          "before": "Absent des réponses de ChatGPT et Perplexity, qui citent surtout les sites qu'ils arrivent à lire.",
-          "after": "Des pages structurées pour être comprises et citées par les moteurs IA."
+          "before": "Absent des réponses de ChatGPT et Perplexity.",
+          "after": "Des pages que les moteurs IA comprennent et citent."
         }
       }
     },
@@ -552,19 +557,23 @@
       "steps": {
         "brief": {
           "title": "Un appel pour cadrer",
-          "body": "Vos objectifs, vos pages, vos contenus. On vous dit ce qui est utile, et ce qui ne l'est pas."
+          "body": "Vos objectifs, vos pages, vos contenus. On vous dit ce qui est utile, et ce qui ne l'est pas.",
+          "output": "Un devis écrit"
         },
         "design": {
           "title": "Structure et design",
-          "body": "On vous montre la structure et le design avant d'écrire le code. Vous validez."
+          "body": "On vous montre la structure et le design avant d'écrire le code. Vous validez.",
+          "output": "Structure et design validés"
         },
         "build": {
           "title": "Développement",
-          "body": "On construit le site. Vous suivez l'avancement sur une adresse de test."
+          "body": "On construit le site. Vous suivez l'avancement sur une adresse de test.",
+          "output": "Une adresse de test"
         },
         "launch": {
           "title": "Mise en ligne",
-          "body": "On branche votre domaine, on vérifie la vitesse et on vous montre comment modifier vos contenus."
+          "body": "On branche votre domaine, on vérifie la vitesse et on vous montre comment modifier vos contenus.",
+          "output": "Votre site en ligne"
         }
       }
     },
@@ -664,22 +673,22 @@
     },
     "problem": {
       "title": "Pourquoi les projets IA restent au stade de la démo.",
-      "intro": "Votre équipe utilise déjà ChatGPT, mais rien n'est branché sur vos outils. On prend en charge ce qui manque : brancher, tester, surveiller.",
+      "intro": "Votre équipe utilise déjà ChatGPT, mais rien n'est branché sur vos outils. On s'occupe de ce qui manque : brancher, tester, surveiller.",
       "items": {
         "demo": {
           "title": "Le prototype ne sert plus",
-          "before": "Un essai qui a marché en réunion, puis personne n'a eu le temps de le fiabiliser.",
-          "after": "Un agent branché sur vos vraies données, testé, que votre équipe utilise tous les jours."
+          "before": "Un essai réussi en réunion, jamais fiabilisé.",
+          "after": "Un agent branché sur vos vraies données, utilisé chaque jour."
         },
         "copy": {
           "title": "ChatGPT dans un onglet",
-          "before": "On colle les e-mails dans ChatGPT, puis on recopie la réponse dans le CRM.",
+          "before": "On colle l'e-mail dans ChatGPT, puis on recopie dans le CRM.",
           "after": "L'agent lit la demande, remplit le CRM et prévient la bonne personne."
         },
         "owner": {
           "title": "Personne pour surveiller",
-          "before": "Quand ça casse, personne ne s'en rend compte, ni ne sait le réparer.",
-          "after": "Un journal de chaque action, une alerte en cas d'erreur et un guide écrit pour votre équipe."
+          "before": "Quand ça casse, personne ne le voit.",
+          "after": "Un journal, une alerte en cas d'erreur et un guide écrit."
         }
       }
     },
@@ -725,19 +734,23 @@
       "steps": {
         "call": {
           "title": "Un appel de 30 minutes",
-          "body": "On repère ensemble le processus qui vous coûte le plus de temps."
+          "body": "On repère ensemble le processus qui vous coûte le plus de temps.",
+          "output": "Le processus à traiter"
         },
         "audit": {
           "title": "Un audit, si besoin",
-          "body": "On analyse vos process et on classe ce qu'on peut automatiser, par gain et par risque."
+          "body": "On analyse vos process et on classe ce qu'on peut automatiser, par gain et par risque.",
+          "output": "Un plan classé par gain"
         },
         "sprint": {
           "title": "Deux semaines de construction",
-          "body": "L'agent est branché sur vos outils et testé sur vos vraies données, avec un point à la fin de chaque semaine."
+          "body": "L'agent est branché sur vos outils et testé sur vos vraies données, avec un point à la fin de chaque semaine.",
+          "output": "Un agent testé sur vos données"
         },
         "run": {
           "title": "Suivi ou passation",
-          "body": "On surveille et on améliore l'agent, ou votre équipe reprend la main avec le guide écrit."
+          "body": "On surveille et on améliore l'agent, ou votre équipe reprend la main avec le guide écrit.",
+          "output": "Un guide écrit"
         }
       }
     },
@@ -815,7 +828,29 @@
       "title": "Un développeur IA dédié dans votre équipe.",
       "subtitle": "Pour les startups et les agences qui doivent livrer une fonctionnalité IA sans recruter. Maxime, le fondateur de Klyx, rejoint votre équipe 2 à 3 jours par semaine et livre dans votre code.",
       "duration": "4 semaines minimum",
-      "note": "2 à 3 jours par semaine. Pour démarrer : {fdeMinimum} (2 jours × 4 semaines)."
+      "note": "2 à 3 jours par semaine. Pour démarrer : {fdeMinimum} (2 jours × 4 semaines).",
+      "visual": {
+        "team": "Votre équipe, plus Maxime",
+        "days": {
+          "mon": "Lun",
+          "tue": "Mar",
+          "wed": "Mer",
+          "thu": "Jeu",
+          "fri": "Ven"
+        },
+        "update": {
+          "from": "Maxime",
+          "time": "vendredi 17:00",
+          "title": "Point de la semaine 2 :",
+          "items": {
+            "a": "Recherche IA en ligne pour vos clients",
+            "b": "Tests ajoutés sur les cas limites",
+            "c": "Suivi des coûts de l'IA"
+          },
+          "next": "Semaine prochaine : le suivi des coûts en ligne.",
+          "channel": "#produit dans votre Slack"
+        }
+      }
     },
     "problem": {
       "title": "La fonctionnalité doit sortir, le recrutement prendra des mois.",
@@ -823,18 +858,18 @@
       "items": {
         "hiring": {
           "title": "Un poste ouvert depuis des mois",
-          "before": "Vous cherchez un développeur IA, et la fonctionnalité attend.",
-          "after": "Un développeur dans l'équipe dès la première semaine, sans recrutement."
+          "before": "Le poste est ouvert, la fonctionnalité attend.",
+          "after": "Un développeur dans l'équipe dès la première semaine."
         },
         "backlog": {
           "title": "Des tâches IA qui glissent",
-          "before": "Les tâches IA passent d'une semaine à l'autre sans avancer.",
-          "after": "Une partie de vos tâches prise en charge, de la conception à la mise en ligne."
+          "before": "Les tâches IA glissent d'une semaine à l'autre.",
+          "after": "Vos tâches IA prises en charge jusqu'à la mise en ligne."
         },
         "deadline": {
           "title": "Une démo promise",
-          "before": "Une démo promise aux investisseurs, et personne pour la construire.",
-          "after": "Un point écrit chaque semaine, avec ce qui est livré et ce qui suit."
+          "before": "Une démo promise, personne pour la construire.",
+          "after": "Un point écrit chaque semaine : livré, et à suivre."
         }
       }
     },
@@ -863,19 +898,23 @@
       "steps": {
         "call": {
           "title": "Un appel",
-          "body": "On parle de votre produit, de votre équipe et de ce qui doit sortir."
+          "body": "On parle de votre produit, de votre équipe et de ce qui doit sortir.",
+          "output": "Vos priorités, clarifiées"
         },
         "scope": {
           "title": "Le périmètre, par écrit",
-          "body": "Les objectifs des 4 premières semaines et le nombre de jours par semaine, envoyés avant de commencer."
+          "body": "Les objectifs des 4 premières semaines et le nombre de jours par semaine, envoyés avant de commencer.",
+          "output": "Les objectifs des 4 semaines"
         },
         "onboarding": {
           "title": "L'arrivée",
-          "body": "Accès à votre code, à Slack et à vos outils. On vise une première livraison dès la première semaine."
+          "body": "Accès à votre code, à Slack et à vos outils. On vise une première livraison dès la première semaine.",
+          "output": "Une première livraison"
         },
         "weekly": {
           "title": "Chaque semaine",
-          "body": "Un point écrit avec ce qui est livré et la suite. On ajuste le rythme si besoin."
+          "body": "Un point écrit avec ce qui est livré et la suite. On ajuste le rythme si besoin.",
+          "output": "Un point écrit"
         }
       }
     },
@@ -941,7 +980,7 @@
   "audit": {
     "hero": {
       "title": "Un audit IA de votre PME, avec un plan sur 90 jours.",
-      "subtitle": "Pour les PME de 10 à 50 personnes qui veulent savoir quoi automatiser en premier. On interroge votre équipe, on cartographie vos process et on classe les automatisations possibles par heures gagnées et par risque.",
+      "subtitle": "Pour les PME de 10 à 50 personnes qui veulent savoir quoi automatiser en premier. On interroge votre équipe, on cartographie vos process et on classe chaque automatisation par heures gagnées et par risque.",
       "duration": "1 à 2 semaines",
       "note": "Vous gardez le plan, même si vous n'allez pas plus loin."
     },
@@ -952,17 +991,17 @@
         "quotes": {
           "title": "Des saisies en double",
           "before": "Des devis ressaisis à la main dans deux logiciels.",
-          "after": "Le processus repéré, son temps chiffré en heures par semaine, et une solution notée."
+          "after": "Le processus repéré, son coût en heures, une solution notée."
         },
         "trial": {
           "title": "Un essai resté sans suite",
-          "before": "Un essai ChatGPT resté dans un onglet, sans lien avec vos outils.",
-          "after": "La liste de ce que l'IA peut faire chez vous, et de ce qu'elle ne fera pas."
+          "before": "Un essai ChatGPT resté dans un onglet.",
+          "after": "Ce que l'IA peut faire chez vous, et ce qu'elle ne fera pas."
         },
         "quotesCompared": {
           "title": "Des devis impossibles à comparer",
-          "before": "Trois propositions d'agences, trois périmètres différents.",
-          "after": "Un plan écrit, que vous pouvez confier à nous ou à un autre prestataire."
+          "before": "Trois agences, trois périmètres différents.",
+          "after": "Un plan écrit, à confier à nous ou à un autre prestataire."
         }
       }
     },
@@ -1004,19 +1043,23 @@
       "steps": {
         "call": {
           "title": "Un appel de 30 minutes",
-          "body": "On vérifie qu'un audit vous sera utile. Si ce n'est pas le cas, on vous le dit."
+          "body": "On vérifie qu'un audit vous sera utile. Si ce n'est pas le cas, on vous le dit.",
+          "output": "Un oui ou un non franc"
         },
         "interviews": {
           "title": "Les entretiens",
-          "body": "On rencontre les personnes qui font le travail, à Bordeaux ou en visio, et on regarde leurs outils."
+          "body": "On rencontre les personnes qui font le travail, à Bordeaux ou en visio, et on regarde leurs outils.",
+          "output": "Vos process observés"
         },
         "analysis": {
           "title": "L'analyse",
-          "body": "On cartographie vos process et on note chaque automatisation possible."
+          "body": "On cartographie vos process et on note chaque automatisation possible.",
+          "output": "Chaque automatisation notée"
         },
         "restitution": {
           "title": "La restitution",
-          "body": "On vous présente le plan. Vous décidez de la suite, avec nous ou avec quelqu'un d'autre."
+          "body": "On vous présente le plan. Vous décidez de la suite, avec nous ou avec quelqu'un d'autre.",
+          "output": "Le plan sur 90 jours"
         }
       }
     },
@@ -1115,7 +1158,30 @@
       "title": "Automatisation IA pour PME, en ligne en une semaine.",
       "subtitle": "Pour les équipes qui recopient des factures, des devis ou des relances à la main. On branche une automatisation sur vos outils, avec une validation humaine là où une erreur coûte cher.",
       "duration": "En ligne en 4 à 5 jours ouvrés",
-      "note": "Suivi en option à {automationCarePrice} par mois. Devis gratuit, prix fixe."
+      "note": "Suivi en option à {automationCarePrice} par mois. Devis gratuit, prix fixe.",
+      "visual": {
+        "file": "facture-fournisseur.pdf",
+        "fields": {
+          "supplier": {
+            "label": "Fournisseur",
+            "value": "Société Exemple"
+          },
+          "amount": {
+            "label": "Montant HT",
+            "value": "1 240,00 €"
+          },
+          "vat": {
+            "label": "TVA",
+            "value": "248,00 €"
+          },
+          "due": {
+            "label": "Échéance",
+            "value": "30 jours"
+          }
+        },
+        "pending": "À valider avant l'import",
+        "approve": "Valider"
+      }
     },
     "problem": {
       "title": "Votre équipe recopie ce qu'une machine sait lire.",
@@ -1123,8 +1189,8 @@
       "items": {
         "pdf": {
           "title": "Des PDF recopiés",
-          "before": "Quelqu'un ouvre chaque facture, recopie le montant et la TVA, puis l'archive.",
-          "after": "Les champs sont lus automatiquement et proposés dans votre logiciel comptable."
+          "before": "Chaque facture ouverte, recopiée, puis archivée à la main.",
+          "after": "Les champs lus automatiquement et proposés dans votre compta."
         },
         "reminders": {
           "title": "Des relances oubliées",
@@ -1133,8 +1199,8 @@
         },
         "zapier": {
           "title": "Une automatisation fragile",
-          "before": "Une automatisation montée il y a deux ans, que personne n'ose modifier.",
-          "after": "Une automatisation documentée, qui vous prévient quand elle échoue."
+          "before": "Une automatisation de 2 ans que personne n'ose toucher.",
+          "after": "Une automatisation documentée, qui prévient quand elle échoue."
         }
       }
     },
@@ -1178,19 +1244,23 @@
       "steps": {
         "call": {
           "title": "Un appel de 30 minutes",
-          "body": "On choisit le processus et on vérifie qu'il tient dans le forfait."
+          "body": "On choisit le processus et on vérifie qu'il tient dans le forfait.",
+          "output": "Un processus qui tient au forfait"
         },
         "scope": {
           "title": "Le cadrage",
-          "body": "45 minutes pour lister les outils, les accès et 10 documents réels qui serviront aux tests."
+          "body": "45 minutes pour lister les outils, les accès et 10 documents réels qui serviront aux tests.",
+          "output": "10 documents réels pour tester"
         },
         "build": {
           "title": "La construction",
-          "body": "4 à 5 jours ouvrés. On teste l'étape IA sur vos documents avant de brancher l'action."
+          "body": "4 à 5 jours ouvrés. On teste l'étape IA sur vos documents avant de brancher l'action.",
+          "output": "L'étape IA testée"
         },
         "launch": {
           "title": "La mise en ligne",
-          "body": "L'automatisation tourne. Vous recevez la documentation et 30 minutes de prise en main."
+          "body": "L'automatisation tourne. Vous recevez la documentation et 30 minutes de prise en main.",
+          "output": "Documentation et prise en main"
         }
       }
     },
@@ -1268,7 +1338,14 @@
       "title": "Référencement sur ChatGPT, pour que les IA citent votre site.",
       "subtitle": "Pour les entreprises qui ont déjà un site. On pose 30 questions de vos clients à 4 moteurs IA, on corrige 5 pages clés, puis on refait le test 30 jours plus tard.",
       "duration": "2 semaines, puis un nouveau test à 30 jours",
-      "note": "Suivi mensuel en option à {geoCarePrice} par mois."
+      "note": "Suivi mensuel en option à {geoCarePrice} par mois.",
+      "visual": {
+        "engine": "ChatGPT",
+        "answer": "Pour une startup à Bordeaux, plusieurs cabinets reviennent souvent, dont",
+        "other": "concurrent-exemple.fr",
+        "sources": "Sources",
+        "engines": "Mesuré sur 4 moteurs IA"
+      }
     },
     "problem": {
       "title": "Vos clients posent la question à ChatGPT. Vous ne savez pas ce qu'il répond.",
@@ -1276,18 +1353,18 @@
       "items": {
         "competitor": {
           "title": "Un concurrent cité à votre place",
-          "before": "Un concurrent plus petit apparaît dans la réponse, pas vous.",
-          "after": "Vous savez sur quelles questions vous êtes cité, et qui l'est à votre place."
+          "before": "Un concurrent plus petit est cité, pas vous.",
+          "after": "Les questions où vous êtes cité, et qui l'est à votre place."
         },
         "pages": {
           "title": "Des pages muettes",
           "before": "Des pages de services sans prix ni réponse claire.",
-          "after": "5 pages clés réécrites, avec des réponses directes et des données structurées."
+          "after": "5 pages clés réécrites, avec des réponses directes."
         },
         "blind": {
           "title": "Aucune mesure",
           "before": "Aucune idée de ce que ChatGPT dit de vous.",
-          "after": "La même mesure avant et après, sur les mêmes questions et les mêmes moteurs."
+          "after": "La même mesure avant et après, sur les mêmes questions."
         }
       }
     },
@@ -1330,19 +1407,23 @@
       "steps": {
         "call": {
           "title": "Un appel de 30 minutes",
-          "body": "On choisit les questions que vos clients posent vraiment."
+          "body": "On choisit les questions que vos clients posent vraiment.",
+          "output": "Les questions de vos clients"
         },
         "baseline": {
           "title": "La mesure",
-          "body": "On pose 30 questions à 4 moteurs IA et on note qui est cité : vous, ou les autres."
+          "body": "On pose 30 questions à 4 moteurs IA et on note qui est cité : vous, ou les autres.",
+          "output": "Qui est cité aujourd'hui"
         },
         "fix": {
           "title": "Les corrections",
-          "body": "On corrige 5 pages clés et on écrit un article, directement dans votre site si l'accès le permet."
+          "body": "On corrige 5 pages clés et on écrit un article, directement dans votre site si l'accès le permet.",
+          "output": "5 pages corrigées"
         },
         "retest": {
           "title": "Le nouveau test",
-          "body": "30 jours plus tard, on repose les mêmes questions et on vous montre ce qui a bougé."
+          "body": "30 jours plus tard, on repose les mêmes questions et on vous montre ce qui a bougé.",
+          "output": "Ce qui a bougé"
         }
       }
     },
@@ -1428,18 +1509,18 @@
       "items": {
         "silence": {
           "title": "Un compte à l'arrêt",
-          "before": "Le dernier post date de plusieurs mois, faute de temps.",
-          "after": "Trois posts par semaine, prêts à relire, tirés de ce que vous vivez."
+          "before": "Le dernier post date de plusieurs mois.",
+          "after": "Trois posts par semaine, tirés de ce que vous vivez."
         },
         "generic": {
           "title": "Des textes qui sonnent faux",
-          "before": "Les textes générés par ChatGPT ressemblent à ceux de tout le monde.",
-          "after": "Des posts calés sur vos anciens écrits : vos tournures, vos exemples, vos chiffres."
+          "before": "Des textes ChatGPT qui ressemblent à tous les autres.",
+          "after": "Vos tournures, vos exemples, vos chiffres."
         },
         "views": {
           "title": "Des vues, pas de clients",
-          "before": "Un post fait des vues, mais personne ne vous contacte ensuite.",
-          "after": "On suit les abonnés et les demandes gagnés, et on écrit ce qui les déclenche."
+          "before": "Des vues, mais personne ne vous contacte.",
+          "after": "On suit les demandes gagnées et on écrit ce qui les déclenche."
         }
       }
     },
@@ -1486,19 +1567,23 @@
       "steps": {
         "call": {
           "title": "Un appel de 30 minutes",
-          "body": "On regarde vos derniers posts et on vérifie que l'offre vous convient."
+          "body": "On regarde vos derniers posts et on vérifie que l'offre vous convient.",
+          "output": "Un avis sur vos posts"
         },
         "voice": {
           "title": "La mise en place",
-          "body": "Un entretien et l'analyse de vos écrits. On en tire votre guide de voix et les 4 premiers posts."
+          "body": "Un entretien et l'analyse de vos écrits. On en tire votre guide de voix et les 4 premiers posts.",
+          "output": "Votre guide de voix"
         },
         "weekly": {
           "title": "Chaque semaine",
-          "body": "Vous envoyez une idée ou une note vocale. Les agents rédigent, on relit, vous validez ou corrigez."
+          "body": "Vous envoyez une idée ou une note vocale. Les agents rédigent, on relit, vous validez ou corrigez.",
+          "output": "Des posts prêts à valider"
         },
         "report": {
           "title": "Chaque mois",
-          "body": "Un rapport sur ce qui vous a amené des abonnés et des demandes, et le plan du mois suivant."
+          "body": "Un rapport sur ce qui vous a amené des abonnés et des demandes, et le plan du mois suivant.",
+          "output": "Un rapport mensuel"
         }
       }
     },
@@ -1726,28 +1811,42 @@
   "identity": {
     "hero": {
       "title": "Développeur identité numérique : attestations vérifiables, DIDComm et portefeuilles.",
-      "subtitle": "Vous devez émettre ou vérifier des attestations numériques, ou préparer votre produit au portefeuille d'identité européen. On intègre les standards ouverts dans votre produit, avec l'expérience acquise sur les réseaux de confiance de 2060.io et de Verana.",
+      "subtitle": "Vous devez émettre ou vérifier des attestations numériques, ou préparer votre produit au portefeuille d'identité européen. On intègre les standards ouverts dans votre produit, avec l'expérience des réseaux de confiance de 2060.io et de Verana.",
       "duration": "Cadrage en 3 jours",
-      "note": "Puis un pilote à partir de {identityPilotPrice}, ou un développeur dédié à {identityDayPrice} par jour."
+      "note": "Puis un pilote à partir de {identityPilotPrice}, ou un développeur dédié à {identityDayPrice} par jour.",
+      "visual": {
+        "kind": "Attestation vérifiable",
+        "title": "Habilitation professionnelle",
+        "issuer": "Émise par un organisme exemple",
+        "did": "did:web:organisme.example",
+        "request": "Le vérificateur demande",
+        "shared": {
+          "role": "Habilitation en cours de validité",
+          "name": "Nom et prénom"
+        },
+        "hidden": "Date de naissance",
+        "hiddenLabel": "Non partagée",
+        "trusted": "Émetteur reconnu dans le registre de confiance"
+      }
     },
     "problem": {
       "title": "Les standards existent. Les brancher sur votre produit, c'est autre chose.",
-      "intro": "Le règlement eIDAS 2 oblige chaque État membre à proposer un portefeuille européen d'identité numérique. Les spécifications sont publiques, mais elles sont longues, nombreuses, et les briques open source évoluent vite.",
+      "intro": "Le règlement eIDAS 2 oblige chaque État membre à proposer un portefeuille européen d'identité numérique. Les spécifications sont publiques, mais longues, nombreuses, et les briques open source évoluent vite.",
       "items": {
         "specs": {
           "title": "Trop de standards",
-          "before": "Votre équipe lit les spécifications W3C, SD-JWT, OpenID4VC, DIDComm et AnonCreds sans savoir lesquelles choisir.",
-          "after": "Un choix de formats et de protocoles argumenté, aligné sur les portefeuilles que vos utilisateurs auront."
+          "before": "W3C, SD-JWT, OpenID4VC, DIDComm, AnonCreds : lequel choisir ?",
+          "after": "Des formats choisis pour les portefeuilles de vos utilisateurs."
         },
         "interop": {
           "title": "Un seul portefeuille",
-          "before": "Votre attestation s'affiche dans un portefeuille de test, et nulle part ailleurs.",
-          "after": "Des échanges testés sur plusieurs portefeuilles, avant d'en promettre la compatibilité à vos clients."
+          "before": "L'attestation marche dans un portefeuille de test, pas ailleurs.",
+          "after": "Des échanges testés sur plusieurs portefeuilles."
         },
         "trust": {
           "title": "Qui croire ?",
-          "before": "Votre service accepte n'importe quel émetteur, faute de savoir vérifier qui est autorisé.",
-          "after": "L'émetteur et le vérificateur contrôlés dans un registre de confiance, avant chaque échange."
+          "before": "N'importe quel émetteur est accepté.",
+          "after": "Émetteurs et vérificateurs contrôlés dans un registre de confiance."
         }
       }
     },
@@ -1791,19 +1890,23 @@
       "steps": {
         "call": {
           "title": "Un appel de 30 minutes",
-          "body": "On écoute votre cas d'usage et on vous dit franchement si l'identité décentralisée est la bonne réponse."
+          "body": "On écoute votre cas d'usage et on vous dit franchement si l'identité décentralisée est la bonne réponse.",
+          "output": "Un avis franc"
         },
         "scoping": {
           "title": "Le cadrage",
-          "body": "Trois jours pour choisir les standards, dessiner l'architecture et chiffrer le pilote."
+          "body": "Trois jours pour choisir les standards, dessiner l'architecture et chiffrer le pilote.",
+          "output": "Architecture et chiffrage"
         },
         "pilot": {
           "title": "Le pilote",
-          "body": "Un parcours complet, de l'émission à la vérification, livré par étapes que vous testez chaque semaine."
+          "body": "Un parcours complet, de l'émission à la vérification, livré par étapes que vous testez chaque semaine.",
+          "output": "Un parcours à tester"
         },
         "next": {
           "title": "La suite",
-          "body": "Le code et la documentation sont à vous. On continue en développeur dédié, ou votre équipe reprend la main."
+          "body": "Le code et la documentation sont à vous. On continue en développeur dédié, ou votre équipe reprend la main.",
+          "output": "Code et documentation"
         }
       }
     },
@@ -3480,6 +3583,11 @@
         "plumbing": "Connexions"
       },
       "note": "Les marques citées appartiennent à leurs propriétaires. Klyx n'est ni affilié ni partenaire de ces éditeurs."
+    },
+    "visual": {
+      "agent": "Agent IA",
+      "aiStep": "Étape IA",
+      "stepOutput": "Vous recevez"
     }
   }
 }
