@@ -33,6 +33,45 @@ export type OfferBlock =
 
 export type OfferAction = "book" | "quote";
 
+export type OfferIcon =
+  | "activity"
+  | "badge-check"
+  | "bell-off"
+  | "calendar-check"
+  | "calendar-x"
+  | "chart-line"
+  | "clipboard-list"
+  | "code"
+  | "compass"
+  | "copy"
+  | "eye-off"
+  | "file-signature"
+  | "file-text"
+  | "flask"
+  | "gauge"
+  | "hammer"
+  | "hourglass"
+  | "key"
+  | "layers"
+  | "message-off"
+  | "messages"
+  | "mic"
+  | "network"
+  | "palette"
+  | "pen"
+  | "phone"
+  | "pointer"
+  | "presentation"
+  | "refresh"
+  | "rocket"
+  | "search"
+  | "shield-question"
+  | "smartphone"
+  | "trending-down"
+  | "unplug"
+  | "user-search"
+  | "users";
+
 export type OfferPageConfig = {
   key: OfferPageKey;
   pathname: OfferPathname;
@@ -45,6 +84,8 @@ export type OfferPageConfig = {
   cta: [OfferAction, OfferAction];
   sectors: SectorKey[];
   local: "faq" | "link";
+  problemIcons: readonly OfferIcon[];
+  processIcons: readonly OfferIcon[];
 };
 
 export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
@@ -59,6 +100,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["quote", "book"],
     sectors: ["agencies"],
     local: "faq",
+    problemIcons: ["gauge", "pointer", "eye-off"],
+    processIcons: ["phone", "palette", "code", "rocket"],
   },
   agents: {
     key: "agents",
@@ -72,6 +115,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["realEstate", "agencies"],
     local: "link",
+    problemIcons: ["flask", "copy", "bell-off"],
+    processIcons: ["phone", "clipboard-list", "hammer", "activity"],
   },
   fde: {
     key: "fde",
@@ -84,6 +129,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["agencies"],
     local: "link",
+    problemIcons: ["user-search", "hourglass", "presentation"],
+    processIcons: ["phone", "file-signature", "key", "calendar-check"],
   },
   audit: {
     key: "audit",
@@ -96,6 +143,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
     local: "link",
+    problemIcons: ["copy", "flask", "layers"],
+    processIcons: ["phone", "messages", "network", "presentation"],
   },
   automation: {
     key: "automation",
@@ -109,6 +158,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
     local: "link",
+    problemIcons: ["file-text", "calendar-x", "unplug"],
+    processIcons: ["phone", "clipboard-list", "hammer", "rocket"],
   },
   geo: {
     key: "geo",
@@ -121,6 +172,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["agencies"],
     local: "link",
+    problemIcons: ["users", "message-off", "eye-off"],
+    processIcons: ["phone", "search", "pen", "refresh"],
   },
   content: {
     key: "content",
@@ -133,6 +186,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "agencies"],
     local: "link",
+    problemIcons: ["message-off", "copy", "trending-down"],
+    processIcons: ["phone", "mic", "pen", "chart-line"],
   },
   identity: {
     key: "identity",
@@ -145,6 +200,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: [],
     local: "link",
+    problemIcons: ["layers", "smartphone", "shield-question"],
+    processIcons: ["phone", "compass", "badge-check", "code"],
   },
 };
 

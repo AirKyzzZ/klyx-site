@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { ChevronRight, CircleCheck, type LucideIcon } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 export type MethodStep = {
@@ -7,6 +9,8 @@ export type MethodStep = {
   title: string;
   body: string;
   mock?: ReactNode;
+  icon?: LucideIcon;
+  output?: string;
 };
 
 function StepNumber({ index }: { index: number }) {
@@ -70,13 +74,97 @@ function StepColumns({
   );
 }
 
+function StepCards({
+  steps,
+  outputLabel,
+  className,
+}: {
+  steps: (MethodStep & { icon: LucideIcon })[];
+  outputLabel?: string;
+  className?: string;
+}) {
+  return (
+    <ol
+      data-method-steps
+      className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-4", className)}
+    >
+      {steps.map(({ icon: Icon, ...step }, i) => (
+        <li
+          key={step.title}
+          className="border-line bg-surface-1 shadow-panel relative flex flex-col gap-3 rounded-[16px] border p-5 sm:p-6"
+        >
+          <div className="mb-1 flex items-center justify-between">
+            <span
+              aria-hidden="true"
+              className={cn(
+                "grid size-11 place-items-center rounded-[12px]",
+                i === 0
+                  ? "bg-accent text-accent-ink"
+                  : "bg-surface-2 text-text",
+              )}
+            >
+              <Icon className="size-5" strokeWidth={1.75} />
+            </span>
+            <span className="text-text-3 font-mono text-[0.8125rem] tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <h3 className="text-text text-lg leading-[1.2] font-semibold tracking-[-0.4px]">
+            {step.title}
+          </h3>
+          <p className="text-text-2 text-[0.9375rem] leading-[1.5]">
+            {step.body}
+          </p>
+          {step.output && (
+            <p className="border-line text-text mt-auto flex items-start gap-2 border-t pt-3.5 text-sm leading-snug font-medium">
+              <CircleCheck
+                aria-hidden="true"
+                className="text-ui-ok mt-px size-4 shrink-0"
+              />
+              <span>
+                {outputLabel && (
+                  <span className="sr-only">{outputLabel} : </span>
+                )}
+                {step.output}
+              </span>
+            </p>
+          )}
+          {i < steps.length - 1 && (
+            <span
+              aria-hidden="true"
+              className="border-line bg-surface-1 text-text-3 absolute top-[38px] -right-[14px] z-1 hidden size-6 place-items-center rounded-full border lg:grid"
+            >
+              <ChevronRight className="size-3.5" />
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function hasIcon(step: MethodStep): step is MethodStep & { icon: LucideIcon } {
+  return step.icon !== undefined;
+}
+
 export function MethodSteps({
   steps,
+  outputLabel,
   className,
 }: {
   steps: MethodStep[];
+  outputLabel?: string;
   className?: string;
 }) {
+  if (steps.every(hasIcon)) {
+    return (
+      <StepCards
+        steps={steps}
+        outputLabel={outputLabel}
+        className={className}
+      />
+    );
+  }
   if (steps.every((step) => !step.mock)) {
     return <StepColumns steps={steps} className={className} />;
   }

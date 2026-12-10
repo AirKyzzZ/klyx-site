@@ -644,7 +644,7 @@ async function offerPageMarkdown(
       labelled(locale, page("problem.after"), t(`problem.items.${key}.after`)),
     ].join(". "),
   );
-  const steps = messageList(t, "process.steps", ["title", "body"]);
+  const steps = messageList(t, "process.steps", ["title", "body", "output"]);
   const deliverables: Block[] =
     config.key === "fde"
       ? [
@@ -683,7 +683,7 @@ async function offerPageMarkdown(
     steps
       .map(
         (step, i) =>
-          `${i + 1}. ${labelled(locale, `**${step.title}**`, step.body)}`,
+          `${i + 1}. ${labelled(locale, `**${step.title}**`, step.body)} ${labelled(locale, page("visual.stepOutput"), step.output)}.`,
       )
       .join("\n"),
     ...blockMarkdown(locale, config, t, page),
