@@ -1,3 +1,12 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  Building2,
+  type LucideIcon,
+  ScanSearch,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { PageSection } from "@/components/ui-kit/page-section";
@@ -5,6 +14,44 @@ import { messageKeys, messageStrings } from "@/i18n/message-list";
 import type { Locale } from "@/i18n/routing";
 
 import { InfoCard } from "./info-card";
+
+const ROLE_ICONS: Record<string, LucideIcon> = {
+  issuer: Building2,
+  wallet: Smartphone,
+  verifier: ScanSearch,
+  registry: ShieldCheck,
+};
+
+const REGISTRY = "registry";
+
+function RoleNode({
+  icon: Icon,
+  title,
+  body,
+  accent = false,
+}: {
+  icon: LucideIcon;
+  title: string;
+  body: string;
+  accent?: boolean;
+}) {
+  return (
+    <div className="flex flex-1 flex-col gap-2">
+      <span
+        aria-hidden="true"
+        className={
+          accent
+            ? "bg-accent text-accent-ink grid size-11 place-items-center rounded-[12px]"
+            : "bg-surface-2 text-text grid size-11 place-items-center rounded-[12px]"
+        }
+      >
+        <Icon className="size-5" strokeWidth={1.75} />
+      </span>
+      <h3 className="text-text mt-1 font-semibold">{title}</h3>
+      <p className="text-text-2 text-[0.9375rem] leading-normal">{body}</p>
+    </div>
+  );
+}
 
 function DashList({ items }: { items: string[] }) {
   return (
@@ -28,6 +75,12 @@ function DashList({ items }: { items: string[] }) {
 export async function IdentityTrust({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "identity" });
   const roles = messageKeys(t.raw("block.roles"));
+  const flow = roles.filter((role) => role !== REGISTRY);
+  const role = (key: string) => ({
+    icon: ROLE_ICONS[key] ?? ShieldCheck,
+    title: t(`block.roles.${key}.title`),
+    body: t(`block.roles.${key}.body`),
+  });
 
   return (
     <PageSection id="fonctionnement">
@@ -37,24 +90,34 @@ export async function IdentityTrust({ locale }: { locale: Locale }) {
           <p className="type-intro text-text-2 max-w-[620px]">
             {t("block.intro")}
           </p>
-          <ol className="grid gap-4 sm:grid-cols-2">
-            {roles.map((role, index) => (
-              <li
-                key={role}
-                className="border-line flex flex-col gap-1.5 border-t pt-4"
-              >
-                <span className="text-text-3 font-mono text-[0.8125rem]">
-                  0{index + 1}
-                </span>
-                <h3 className="text-text font-semibold">
-                  {t(`block.roles.${role}.title`)}
-                </h3>
-                <p className="text-text-2 text-[0.9375rem] leading-[1.55]">
-                  {t(`block.roles.${role}.body`)}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <div className="border-line bg-surface-1 shadow-panel mt-2 flex flex-col rounded-[20px] border p-5 sm:p-6">
+            <ol className="flex flex-col gap-3 md:flex-row md:gap-4">
+              {flow.map((key, i) => (
+                <li
+                  key={key}
+                  className="flex flex-1 flex-col gap-3 md:flex-row md:gap-4"
+                >
+                  <RoleNode {...role(key)} accent={key === "wallet"} />
+                  {i < flow.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="text-text-3 flex items-center justify-center md:items-start md:pt-3"
+                    >
+                      <ArrowRight className="hidden size-4 md:block" />
+                      <ArrowDown className="size-4 md:hidden" />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {roles.includes(REGISTRY) && (
+              <div className="border-line mt-5 border-t border-dashed pt-5">
+                <div className="bg-accent-tint flex flex-col gap-3 rounded-[14px] p-4 sm:flex-row sm:items-start sm:gap-4">
+                  <RoleNode {...role(REGISTRY)} />
+                </div>
+              </div>
+            )}
+          </div>
         </div>
         <div className="flex flex-col gap-5">
           <InfoCard
