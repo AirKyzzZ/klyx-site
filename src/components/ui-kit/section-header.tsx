@@ -9,7 +9,7 @@ export function SectionHeader({
   children,
   className,
 }: {
-  title: string;
+  title: ReactNode;
   intro?: string;
   as?: "h1" | "h2";
   children?: ReactNode;

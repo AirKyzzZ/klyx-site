@@ -14,7 +14,10 @@ export function AgentPill({
         className,
       )}
     >
-      <span aria-hidden="true" className="bg-accent-ink size-1.5 rounded-full" />
+      <span
+        aria-hidden="true"
+        className="bg-accent-ink size-1.5 rounded-full"
+      />
       {label}
     </span>
   );

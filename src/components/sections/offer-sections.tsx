@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import { Check, X } from "lucide-react";
 import Image from "next/image";
 
+import { CropMarks } from "@/components/ui-kit/crop-marks";
+
 import { SectionHeader } from "@/components/ui-kit/section-header";
+import { TwoTone } from "@/components/ui-kit/two-tone";
 
 type Problem = { title: string; before: string; after: string };
 
@@ -20,7 +23,7 @@ export function ProblemComparison({
 }) {
   return (
     <>
-      <SectionHeader title={title} intro={intro} />
+      <SectionHeader title={<TwoTone text={title} />} intro={intro} />
       <div
         className="relative isolate mt-12 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]"
         style={{ gridTemplateRows: `repeat(${items.length + 1}, auto)` }}
@@ -86,7 +89,9 @@ export function ProcessPanel({
       <div className="bg-inverse text-inverse-ink rounded-[20px] py-14 sm:rounded-[28px] lg:py-20">
         <div className="container">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-            <h2 className="type-section max-w-[680px]">{title}</h2>
+            <h2 className="type-section max-w-[680px]">
+              <TwoTone text={title} restClassName="opacity-55" />
+            </h2>
             <p className="type-intro opacity-70 lg:w-[400px] lg:shrink-0 lg:pt-1.5">
               {intro}
             </p>
@@ -135,8 +140,11 @@ export function OfferArtCta({
       className="relative z-1 px-2 pt-8 pb-16 sm:px-3 lg:pb-24"
     >
       <div className="bg-accent relative isolate grid overflow-hidden rounded-[20px] text-[#fbfaf8] sm:rounded-[28px] lg:min-h-[520px] lg:grid-cols-2">
+        <CropMarks />
         <div className="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-14 lg:py-20 lg:pr-4 lg:pl-16">
-          <h2 className="type-cta max-w-[520px]">{title}</h2>
+          <h2 className="type-cta max-w-[520px]">
+            <TwoTone text={title} allowComma restClassName="text-[#1a1917]" />
+          </h2>
           <p className="type-subtitle mt-5 max-w-[460px]">{body}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             {actions}

@@ -189,6 +189,7 @@ export async function OfferPage({
         price={anchor.price}
         unit={anchor.unit}
         duration={t("hero.duration")}
+        note={t("hero.note", prices)}
         actions={
           <>
             <ActionButton

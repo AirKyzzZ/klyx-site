@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 
 import { PageSection } from "@/components/ui-kit/page-section";
+import { TwoTone } from "@/components/ui-kit/two-tone";
 
 export type StageNote = { title: string; body: ReactNode };
 
@@ -40,7 +41,9 @@ export function ArtStage({
     <PageSection id={id}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
         <div className="flex flex-col">
-          <h2 className="type-section text-text">{title}</h2>
+          <h2 className="type-section text-text">
+            <TwoTone text={title} />
+          </h2>
           <p className="type-intro text-text-2 mt-5 max-w-[460px]">{intro}</p>
           {notes && notes.length > 0 && (
             <div className="mt-10">
