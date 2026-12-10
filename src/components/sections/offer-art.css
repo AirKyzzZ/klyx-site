@@ -1,0 +1,19 @@
+.offer-dusk {
+  background:
+    radial-gradient(55% 38% at 10% 74%, rgb(245 78 0 / 0.9), transparent 70%),
+    linear-gradient(
+      180deg,
+      #230b03 0%,
+      #4a1404 18%,
+      #a52f02 44%,
+      #f54e00 64%,
+      #f7a477 84%,
+      var(--bg) 100%
+    );
+}
+
+.offer-dusk-panel {
+  background:
+    radial-gradient(70% 70% at 12% 100%, #f54e00, transparent 70%),
+    linear-gradient(160deg, #230b03 0%, #571703 38%, #c73a00 72%, #f54e00 100%);
+}

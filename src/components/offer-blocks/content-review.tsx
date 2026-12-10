@@ -29,7 +29,6 @@ export async function ContentReview({ locale }: { locale: Locale }) {
         intro={t("intro")}
         notes={[{ title: t("disclosure.title"), body: t("disclosure.body") }]}
         image={offerPages.content.art.detail}
-        tone={offerPages.content.art.tone}
       >
         <div className="border-line flex items-start justify-between gap-4 border-b px-5 py-4 sm:px-6">
           <div className="flex flex-col gap-0.5">

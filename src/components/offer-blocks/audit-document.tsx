@@ -20,7 +20,6 @@ export async function AuditDocument({ locale }: { locale: Locale }) {
       title={t("title")}
       intro={t("intro")}
       image={offerPages.audit.art.detail}
-      tone={offerPages.audit.art.tone}
       notes={[
         { title: t("credit.title"), body: t("credit.body") },
         {

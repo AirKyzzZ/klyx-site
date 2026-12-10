@@ -3,12 +3,14 @@ import type { CSSProperties, ReactNode } from "react";
 import { Check, X } from "lucide-react";
 import Image from "next/image";
 
-import { CropMarks } from "@/components/ui-kit/crop-marks";
-import { HalftoneCanvas } from "@/components/ui-kit/halftone-canvas";
+import { AsciiField } from "@/components/ui-kit/ascii-field";
+import { DashedFrame } from "@/components/ui-kit/dashed-frame";
 import { PlayOnView } from "@/components/ui-kit/play-on-view";
 
 import { SectionHeader } from "@/components/ui-kit/section-header";
 import { TwoTone } from "@/components/ui-kit/two-tone";
+
+import "./offer-art.css";
 
 type Problem = { title: string; before: string; after: string };
 
@@ -95,11 +97,7 @@ export function ProcessPanel({
   return (
     <section id={id} className="relative z-1 px-2 py-16 sm:px-3 lg:py-24">
       <div className="bg-inverse text-inverse-ink relative isolate overflow-hidden rounded-[20px] py-14 sm:rounded-[28px] lg:py-20">
-        <HalftoneCanvas
-          palette="ink"
-          cell={7}
-          className="-z-10 [mask-image:radial-gradient(ellipse_at_100%_100%,#000_0%,transparent_70%)]"
-        />
+        <AsciiField className="-z-10" density={0.6} />
         <div className="container">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
             <h2 className="type-section max-w-[680px]">
@@ -152,13 +150,11 @@ export function ProcessPanel({
 
 export function OfferArtCta({
   image,
-  tone,
   title,
   body,
   actions,
 }: {
   image: string;
-  tone: string;
   title: string;
   body: string;
   actions: ReactNode;
@@ -168,26 +164,26 @@ export function OfferArtCta({
       id="contact"
       className="relative z-1 px-2 pt-8 pb-16 sm:px-3 lg:pb-24"
     >
-      <div className="bg-accent relative isolate grid overflow-hidden rounded-[20px] text-[#fbfaf8] sm:rounded-[28px] lg:min-h-[520px] lg:grid-cols-2">
-        <CropMarks />
+      <div className="offer-dusk-panel relative isolate grid overflow-hidden rounded-[20px] text-[#fbfaf8] sm:rounded-[28px] lg:min-h-[520px] lg:grid-cols-2">
+        <AsciiField className="-z-10" />
+        <DashedFrame />
         <div className="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-14 lg:py-20 lg:pr-4 lg:pl-16">
           <h2 className="type-cta max-w-[520px]">
-            <TwoTone text={title} allowComma restClassName="text-[#1a1917]" />
+            <TwoTone text={title} allowComma restClassName="opacity-50" />
           </h2>
           <p className="type-subtitle mt-5 max-w-[460px]">{body}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             {actions}
           </div>
         </div>
-        <div className="relative min-h-[320px] lg:absolute lg:inset-0 lg:-z-10">
+        <div className="relative min-h-[340px] lg:absolute lg:inset-y-0 lg:-right-[8%] lg:left-[38%] lg:-z-10">
           <Image
             src={image}
             alt=""
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[82%_30%]"
+            className="object-cover object-[46%_10%]"
           />
-          <HalftoneCanvas tone={tone} focus={[0.82, 0.3]} reveal />
         </div>
       </div>
     </section>

@@ -45,7 +45,7 @@ export type OfferPageConfig = {
   cta: [OfferAction, OfferAction];
   sectors: SectorKey[];
   local: "faq" | "link";
-  art: { hero: string; detail: string; tone: string };
+  art: { statue: string; detail: string };
 };
 
 export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
@@ -61,9 +61,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: ["agencies"],
     local: "faq",
     art: {
-      hero: "/images/offers/sites-hero.jpg",
-      detail: "/images/offers/sites-detail.jpg",
-      tone: "/images/offers/sites-tone.jpg",
+      statue: "/images/offers/sites-statue.webp",
+      detail: "/images/offers/sites-statue-detail.webp",
     },
   },
   agents: {
@@ -79,9 +78,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: ["realEstate", "agencies"],
     local: "link",
     art: {
-      hero: "/images/offers/agents-hero.jpg",
-      detail: "/images/offers/agents-detail.jpg",
-      tone: "/images/offers/agents-tone.jpg",
+      statue: "/images/offers/agents-statue.webp",
+      detail: "/images/offers/agents-statue-detail.webp",
     },
   },
   fde: {
@@ -96,9 +94,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: ["agencies"],
     local: "link",
     art: {
-      hero: "/images/offers/fde-hero.jpg",
-      detail: "/images/offers/fde-detail.jpg",
-      tone: "/images/offers/fde-tone.jpg",
+      statue: "/images/offers/fde-statue.webp",
+      detail: "/images/offers/fde-statue-detail.webp",
     },
   },
   audit: {
@@ -113,9 +110,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: ["services", "realEstate"],
     local: "link",
     art: {
-      hero: "/images/offers/audit-hero.jpg",
-      detail: "/images/offers/audit-detail.jpg",
-      tone: "/images/offers/audit-tone.jpg",
+      statue: "/images/offers/audit-statue.webp",
+      detail: "/images/offers/audit-statue-detail.webp",
     },
   },
   automation: {
@@ -131,9 +127,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: ["services", "realEstate"],
     local: "link",
     art: {
-      hero: "/images/offers/automation-hero.jpg",
-      detail: "/images/offers/automation-detail.jpg",
-      tone: "/images/offers/automation-tone.jpg",
+      statue: "/images/offers/automation-statue.webp",
+      detail: "/images/offers/automation-statue-detail.webp",
     },
   },
   geo: {
@@ -148,9 +143,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: ["agencies"],
     local: "link",
     art: {
-      hero: "/images/offers/geo-hero.jpg",
-      detail: "/images/offers/geo-detail.jpg",
-      tone: "/images/offers/geo-tone.jpg",
+      statue: "/images/offers/geo-statue.webp",
+      detail: "/images/offers/geo-statue-detail.webp",
     },
   },
   content: {
@@ -165,9 +159,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: ["services", "agencies"],
     local: "link",
     art: {
-      hero: "/images/offers/content-hero.jpg",
-      detail: "/images/offers/content-detail.jpg",
-      tone: "/images/offers/content-tone.jpg",
+      statue: "/images/offers/content-statue.webp",
+      detail: "/images/offers/content-statue-detail.webp",
     },
   },
   identity: {
@@ -182,9 +175,8 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     sectors: [],
     local: "link",
     art: {
-      hero: "/images/offers/identity-hero.jpg",
-      detail: "/images/offers/identity-detail.jpg",
-      tone: "/images/offers/identity-tone.jpg",
+      statue: "/images/offers/identity-statue.webp",
+      detail: "/images/offers/identity-statue-detail.webp",
     },
   },
 };

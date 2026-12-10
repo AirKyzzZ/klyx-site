@@ -184,8 +184,7 @@ export async function OfferPage({
       <OfferArtHero
         title={t("hero.title")}
         subtitle={t("hero.subtitle", prices)}
-        image={config.art.hero}
-        tone={config.art.tone}
+        image={config.art.statue}
         priceLabel={anchor.priceLabel}
         price={anchor.price}
         unit={anchor.unit}
@@ -397,8 +396,7 @@ export async function OfferPage({
       />
 
       <OfferArtCta
-        image={config.art.hero}
-        tone={config.art.tone}
+        image={config.art.statue}
         title={t("cta.title")}
         body={t("cta.body")}
         actions={config.cta.map((action, i) => (

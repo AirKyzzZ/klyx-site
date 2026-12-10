@@ -50,19 +50,13 @@ export default async function LegalPage({ params }: LocaleParams) {
           {CREDITS.map((credit) => (
             <li key={credit.key}>
               {t(`credits.items.${credit.key}`)}{" "}
-              <a
-                href={credit.source}
-                className={PROSE_LINK}
-              >
+              <a href={credit.source} className={PROSE_LINK}>
                 {t("credits.source")}
               </a>
               {credit.license && (
                 <>
                   {", "}
-                  <a
-                    href={credit.license}
-                    className={PROSE_LINK}
-                  >
+                  <a href={credit.license} className={PROSE_LINK}>
                     {t("credits.license")}
                   </a>
                 </>
@@ -74,10 +68,7 @@ export default async function LegalPage({ params }: LocaleParams) {
       <LegalSection id="donnees-personnelles" title={t("data.title")}>
         <p>{t("data.body")}</p>
         <p>
-          <Link
-            href="/confidentialite"
-            className={PROSE_LINK}
-          >
+          <Link href="/confidentialite" className={PROSE_LINK}>
             {t("data.link")}
           </Link>
         </p>
