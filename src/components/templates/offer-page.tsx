@@ -17,6 +17,7 @@ import { LighthouseBlock } from "@/components/offer-blocks/lighthouse-block";
 import { BeforeAfterCards } from "@/components/sections/before-after-cards";
 import { Cta } from "@/components/sections/cta";
 import { Faq } from "@/components/sections/faq";
+import { OfferArtHero } from "@/components/sections/offer-art-hero";
 import {
   OfferPageHero,
   OfferPriceCard,
@@ -193,33 +194,66 @@ export async function OfferPage({
         })}
       />
 
-      <OfferPageHero
-        title={t("hero.title")}
-        subtitle={t("hero.subtitle", prices)}
-        actions={
-          <>
-            <ActionButton action="book" size="xl" trackLocation="offer_page">
-              {page("actions.book")}
-            </ActionButton>
-            <ActionButton
-              action="quote"
-              variant="outline"
-              size="xl"
-              trackLocation="offer_page"
-            >
-              {page("actions.quote")}
-            </ActionButton>
-          </>
-        }
-        wideAside={config.key === "content"}
-        aside={
-          config.key === "content" ? (
-            <ContentHeroShowcase locale={locale} priceCard={priceCard} />
-          ) : (
-            priceCard
-          )
-        }
-      />
+      {config.art ? (
+        <OfferArtHero
+          title={t("hero.title")}
+          subtitle={t("hero.subtitle", prices)}
+          image={config.art.hero}
+          priceLabel={anchor.priceLabel}
+          price={anchor.price}
+          unit={anchor.unit}
+          duration={t("hero.duration")}
+          actions={
+            <>
+              <ActionButton
+                action="book"
+                variant="inverse"
+                size="xl"
+                trackLocation="offer_page"
+              >
+                {page("actions.book")}
+              </ActionButton>
+              <ActionButton
+                action="quote"
+                variant="ghost"
+                size="xl"
+                trackLocation="offer_page"
+                className="border border-[#fbfaf8]/70 text-[#fbfaf8] hover:bg-[#fbfaf8]/12 hover:text-[#fbfaf8]"
+              >
+                {page("actions.quote")}
+              </ActionButton>
+            </>
+          }
+        />
+      ) : (
+        <OfferPageHero
+          title={t("hero.title")}
+          subtitle={t("hero.subtitle", prices)}
+          actions={
+            <>
+              <ActionButton action="book" size="xl" trackLocation="offer_page">
+                {page("actions.book")}
+              </ActionButton>
+              <ActionButton
+                action="quote"
+                variant="outline"
+                size="xl"
+                trackLocation="offer_page"
+              >
+                {page("actions.quote")}
+              </ActionButton>
+            </>
+          }
+          wideAside={config.key === "content"}
+          aside={
+            config.key === "content" ? (
+              <ContentHeroShowcase locale={locale} priceCard={priceCard} />
+            ) : (
+              priceCard
+            )
+          }
+        />
+      )}
 
       <PageSection id="probleme">
         <SectionHeader title={t("problem.title")} intro={t("problem.intro")} />
