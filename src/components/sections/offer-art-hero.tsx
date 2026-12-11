@@ -42,7 +42,8 @@ export function OfferArtHero({
             src={image}
             alt=""
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(min-width: 1024px) 90vw, 100vw"
             className="object-cover object-[52%_top] max-lg:object-[80%_top]"
           />
