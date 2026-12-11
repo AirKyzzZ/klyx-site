@@ -18,7 +18,7 @@ export type OffersMenuProps = {
 };
 
 export const OFFERS_TRIGGER_CLASS =
-  "text-text-2 hover:bg-surface-2 hover:text-text data-[state=open]:text-text h-8 rounded-full bg-transparent px-3 font-medium";
+  "text-text-2 hover:bg-text/6 hover:text-text focus:bg-transparent focus-visible:bg-text/6 data-[state=open]:bg-text/6 data-[state=open]:text-text h-8 rounded-full bg-transparent px-3 font-medium";
 
 export const PILL_LINK_CLASS =
-  "inline-flex h-8 items-center rounded-full px-3 text-sm font-medium text-text-2 transition-colors duration-(--d-fast) hover:bg-surface-2 hover:text-text aria-[current=page]:text-text";
+  "inline-flex h-8 items-center rounded-full px-3 text-sm font-medium text-text-2 transition-colors duration-(--d-fast) hover:bg-text/6 hover:text-text aria-[current=page]:text-text";
