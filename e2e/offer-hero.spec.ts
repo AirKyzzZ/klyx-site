@@ -49,7 +49,7 @@ for (const path of [...OFFER_PAGES, "/tarifs", "/en/pricing"]) {
       }
       const priced = OFFER_PAGES.includes(path)
         ? hero.locator("[data-price-card]")
-        : hero.locator("[data-offer-card]").first();
+        : hero.locator("[data-need-card]").first();
       await expect(priced).toBeVisible();
       await expect(priced).toContainText(PRICE);
       const clipped = await hero

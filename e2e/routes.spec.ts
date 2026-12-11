@@ -149,7 +149,7 @@ for (const path of ["/tarifs", "/en/pricing"]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
     const cards = page.locator("main [data-offer-card]");
-    await expect(cards).toHaveCount(17);
+    await expect(cards).toHaveCount(14);
     const clipped = await cards
       .locator("h2, h4, p, a")
       .evaluateAll((els) =>

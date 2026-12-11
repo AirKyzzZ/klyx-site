@@ -55,6 +55,8 @@ import { type OfferPageConfig, offerPages } from "@/lib/offer-pages";
 import { OFFER_POST_SLUGS, PRICING_POST_SLUG } from "@/lib/related-content";
 import {
   formatPrice,
+  getGroupPriceFloors,
+  getOffer,
   getOfferPrice,
   getPriceValues,
   type OfferId,
@@ -766,13 +768,14 @@ async function pricing(locale: Locale): Promise<string> {
     (post) => post.slug === PRICING_POST_SLUG,
   );
   const notes: Partial<Record<PriceGroupKey, Block>> = {
-    sites: t("catalogue.notes.sites"),
     ai:
       guide &&
       `${t("guide")} ${link(
         guide.title,
         absoluteUrl(locale, "/blog/[slug]", { slug: guide.slug }),
       )}`,
+  };
+  const asides: Partial<Record<PriceGroupKey, Block>> = {
     fde: labelled(
       locale,
       t("catalogue.compare"),
@@ -787,12 +790,24 @@ async function pricing(locale: Locale): Promise<string> {
       link(page("actions.quote"), actionUrl(locale, "quote")),
       link(page("actions.book"), actionUrl(locale, "book")),
     ]),
-    ...mainOfferBlocks(locale, "##"),
+    `## ${t("needs.label")}`,
+    list(
+      PRICE_CATALOGUE.map(({ key }) => {
+        const floors = getGroupPriceFloors(key)
+          .map(
+            ({ unit, price }) =>
+              `${t(`catalogue.kinds.${unit}`)} ${t("needs.from", { price: formatPrice(price, locale) })}`,
+          )
+          .join(", ");
+        return `**${t(`needs.items.${key}.title`)}** (${t(`catalogue.groups.${key}`)}). ${floors}`;
+      }),
+    ),
     offersT("vatNote"),
     `## ${t("catalogue.title")}`,
     t("catalogue.intro"),
     ...PRICE_CATALOGUE.flatMap((group) => [
-      `### ${t(`catalogue.groups.${group.key}`)}`,
+      `### ${t(`needs.items.${group.key}.title`)}`,
+      `**${t(`catalogue.groups.${group.key}`)}**. ${t(`needs.items.${group.key}.body`)}`,
       notes[group.key],
       ...group.cards.flatMap(({ id, care }) => {
         const copy = getOfferCopy(offersT, locale, id);
@@ -800,7 +815,7 @@ async function pricing(locale: Locale): Promise<string> {
         return [
           `#### ${copy.name}`,
           `**${t(`catalogue.audience.${copy.key}`)}** ${copy.summary}`,
-          `${copy.price} · ${copy.duration}`,
+          `${t(`catalogue.kinds.${getOffer(id).unit}`)} · ${copy.price} · ${copy.duration}`,
           option &&
             labelled(
               locale,
@@ -810,6 +825,7 @@ async function pricing(locale: Locale): Promise<string> {
           link(home("offers.link"), absoluteUrl(locale, copy.href)),
         ];
       }),
+      asides[group.key],
     ]),
     `## ${t("included.title")}`,
     t("included.intro"),

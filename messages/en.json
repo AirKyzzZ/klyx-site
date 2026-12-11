@@ -1902,20 +1902,47 @@
   "pricing": {
     "hero": {
       "title": "Pricing: website, AI agent and dedicated developer prices",
-      "subtitle": "The starting price of every offer, excluding VAT. The final price depends on scope, written into a free quote before work starts."
+      "subtitle": "Every offer has a public starting price, excluding VAT. The final price is written into a free quote before work starts."
+    },
+    "needs": {
+      "label": "Pick what you need",
+      "from": "from {price}",
+      "items": {
+        "sites": {
+          "title": "Get found online",
+          "body": "A site you can edit yourself, found on Google and cited by ChatGPT."
+        },
+        "ai": {
+          "title": "Automate a task",
+          "body": "From the audit that shows where to start to an AI agent in production."
+        },
+        "content": {
+          "title": "Post on LinkedIn",
+          "body": "Posts and short videos in your voice, approved by you."
+        },
+        "identity": {
+          "title": "Build a digital identity project",
+          "body": "Verifiable credentials and wallets, from scoping to pilot."
+        },
+        "fde": {
+          "title": "Add a developer to your team",
+          "body": "A Klyx developer 2 to 3 days a week, paid by the day."
+        }
+      },
+      "art": {
+        "content": "Written in your voice, approved by you.",
+        "identity": "The credential is issued, then verified."
+      }
     },
     "catalogue": {
       "title": "Every offer, with its price.",
-      "intro": "For each offer: the starting price, what's included and the timeline. Monthly follow-ups are optional.",
+      "intro": "For each offer: the starting price, how it's billed and the timeline. Monthly follow-ups are optional.",
       "groups": {
         "sites": "Websites and AI search",
         "ai": "Agents and automations",
         "content": "LinkedIn and video content",
         "identity": "Digital identity",
         "fde": "Dedicated developer"
-      },
-      "notes": {
-        "sites": "A site you can edit yourself, found on Google and cited by ChatGPT."
       },
       "option": "Optional",
       "compare": "For comparison",
@@ -1938,6 +1965,12 @@
         "identityScoping": "To pick the right standards before coding.",
         "identityPilot": "To prove an identity journey end to end.",
         "identityDev": "To strengthen your team over time."
+      },
+      "nav": "Jump to an offer group",
+      "kinds": {
+        "project": "Fixed price",
+        "day": "Per day",
+        "month": "Per month"
       }
     },
     "market": {
@@ -2004,6 +2037,10 @@
         "final": {
           "question": "Can the price go up during the project?",
           "answer": "Not without your agreement. The price covers the scope written into the quote. If you add something, we send you an extra quote before doing it."
+        },
+        "units": {
+          "question": "Fixed price, per day, per month: what's the difference?",
+          "answer": "A fixed price covers one project with the scope set in the quote, paid once. The day rate applies to dedicated developers, in your team 2 to 3 days a week, for 4 weeks minimum. The monthly price applies to LinkedIn content and to optional follow-ups after a project, with the minimum length shown on each offer."
         }
       }
     },

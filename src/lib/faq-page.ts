@@ -111,6 +111,7 @@ export const FAQ_THEMES: { key: FaqThemeKey; items: FaqRef[] }[] = [
       ["sites", "landingPrice"],
       ["faqPage", "roi"],
       ["pricing", "final"],
+      ["pricing", "units"],
       ["pricing", "sprintVsFde"],
       ["automation", "runCost"],
       ["bordeaux", "agentCost"],

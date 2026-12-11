@@ -15,9 +15,9 @@ import { ActionButton } from "@/components/action-button";
 import { JsonLd } from "@/components/json-ld";
 import { Cta } from "@/components/sections/cta";
 import { Faq } from "@/components/sections/faq";
-import { MainOffers } from "@/components/sections/main-offers";
 import { OfferPageHero } from "@/components/sections/offer-page-hero";
 import { PriceCatalogue } from "@/components/sections/price-catalogue";
+import { PriceOverview } from "@/components/sections/price-overview";
 import { MethodSteps } from "@/components/ui-kit/method-steps";
 import { PageSection } from "@/components/ui-kit/page-section";
 import { SectionHeader } from "@/components/ui-kit/section-header";
@@ -91,7 +91,7 @@ export default async function PricingPage({ params }: LocaleParams) {
           </>
         }
       >
-        <MainOffers locale={locale} as="h2" className="mt-12 lg:mt-16" />
+        <PriceOverview locale={locale} className="mt-12 lg:mt-16" />
         <p className="text-text-3 mt-4 text-sm">{offersT("vatNote")}</p>
       </OfferPageHero>
 
@@ -104,7 +104,6 @@ export default async function PricingPage({ params }: LocaleParams) {
           locale={locale}
           className="mt-12"
           notes={{
-            sites: t("catalogue.notes.sites"),
             ai: guide && (
               <>
                 {t("guide")}{" "}
@@ -124,7 +123,7 @@ export default async function PricingPage({ params }: LocaleParams) {
             fde: (
               <div
                 data-market-note
-                className="bg-surface-2 flex flex-col items-start gap-5 p-6 lg:p-8"
+                className="bg-surface-2 flex flex-col items-start gap-4 p-6 lg:px-8 lg:py-7"
               >
                 <div className="flex flex-col gap-3">
                   <p className="text-text-3 text-[0.8125rem]">
@@ -149,7 +148,7 @@ export default async function PricingPage({ params }: LocaleParams) {
         />
       </PageSection>
 
-      <PageSection id="compris">
+      <PageSection id="compris" containerClassName="pb-16 lg:pb-20">
         <SectionHeader
           title={t("included.title")}
           intro={t("included.intro")}
@@ -164,7 +163,7 @@ export default async function PricingPage({ params }: LocaleParams) {
         />
       </PageSection>
 
-      <PageSection id="devis">
+      <PageSection id="devis" divider={false} containerClassName="pt-0 lg:pt-0">
         <SectionHeader title={t("quote.title")} intro={t("quote.intro")} />
         <MethodSteps
           className="mt-12"
