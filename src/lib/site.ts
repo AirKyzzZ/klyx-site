@@ -24,9 +24,7 @@ export const site = {
     instagram: "https://www.instagram.com/klyx.studio",
     github: "https://github.com/AirKyzzZ",
   },
-  sisterSites: [
-    { name: "Klyx Estate", url: "https://estate.klyx.fr" },
-  ],
+  sisterSites: [{ name: "Klyx Estate", url: "https://estate.klyx.fr" }],
 } as const;
 
 export const SITE_DESCRIPTIONS = {

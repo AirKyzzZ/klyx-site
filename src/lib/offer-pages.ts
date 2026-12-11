@@ -45,6 +45,7 @@ export type OfferPageConfig = {
   cta: [OfferAction, OfferAction];
   sectors: SectorKey[];
   local: "faq" | "link";
+  art: { statue: string; detail: string };
 };
 
 export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
@@ -59,6 +60,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["quote", "book"],
     sectors: ["agencies"],
     local: "faq",
+    art: {
+      statue: "/images/offers/sites-statue.webp",
+      detail: "/images/offers/sites-statue-detail.webp",
+    },
   },
   agents: {
     key: "agents",
@@ -72,6 +77,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["realEstate", "agencies"],
     local: "link",
+    art: {
+      statue: "/images/offers/agents-statue.webp",
+      detail: "/images/offers/agents-statue-detail.webp",
+    },
   },
   fde: {
     key: "fde",
@@ -84,6 +93,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["agencies"],
     local: "link",
+    art: {
+      statue: "/images/offers/fde-statue.webp",
+      detail: "/images/offers/fde-statue-detail.webp",
+    },
   },
   audit: {
     key: "audit",
@@ -96,6 +109,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
     local: "link",
+    art: {
+      statue: "/images/offers/audit-statue.webp",
+      detail: "/images/offers/audit-statue-detail.webp",
+    },
   },
   automation: {
     key: "automation",
@@ -109,6 +126,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "realEstate"],
     local: "link",
+    art: {
+      statue: "/images/offers/automation-statue.webp",
+      detail: "/images/offers/automation-statue-detail.webp",
+    },
   },
   geo: {
     key: "geo",
@@ -121,6 +142,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["agencies"],
     local: "link",
+    art: {
+      statue: "/images/offers/geo-statue.webp",
+      detail: "/images/offers/geo-statue-detail.webp",
+    },
   },
   content: {
     key: "content",
@@ -133,6 +158,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: ["services", "agencies"],
     local: "link",
+    art: {
+      statue: "/images/offers/content-statue.webp",
+      detail: "/images/offers/content-statue-detail.webp",
+    },
   },
   identity: {
     key: "identity",
@@ -145,6 +174,10 @@ export const offerPages: Record<OfferPageKey, OfferPageConfig> = {
     cta: ["book", "quote"],
     sectors: [],
     local: "link",
+    art: {
+      statue: "/images/offers/identity-statue.webp",
+      detail: "/images/offers/identity-statue-detail.webp",
+    },
   },
 };
 

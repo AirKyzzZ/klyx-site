@@ -4,11 +4,11 @@ import { PageSection } from "@/components/ui-kit/page-section";
 import { messageKeys, messageStrings } from "@/i18n/message-list";
 import type { Locale } from "@/i18n/routing";
 
-import { InfoCard } from "./info-card";
+import { NoteList } from "./art-stage";
 
 function DashList({ items }: { items: string[] }) {
   return (
-    <ul className="border-line mt-3 flex flex-col gap-2 border-t pt-4">
+    <ul className="mt-3 flex flex-col gap-2">
       {items.map((item) => (
         <li
           key={item}
@@ -56,20 +56,30 @@ export async function IdentityTrust({ locale }: { locale: Locale }) {
             ))}
           </ol>
         </div>
-        <div className="flex flex-col gap-5">
-          <InfoCard
-            title={t("block.standards.title")}
-            body={t("block.standards.body")}
-          >
-            <DashList items={messageStrings(t, "block.standards.items")} />
-          </InfoCard>
-          <InfoCard
-            title={t("block.limits.title")}
-            body={t("block.limits.body")}
-          >
-            <DashList items={messageStrings(t, "block.limits.items")} />
-          </InfoCard>
-        </div>
+        <NoteList
+          notes={[
+            {
+              title: t("block.standards.title"),
+              body: (
+                <>
+                  {t("block.standards.body")}
+                  <DashList
+                    items={messageStrings(t, "block.standards.items")}
+                  />
+                </>
+              ),
+            },
+            {
+              title: t("block.limits.title"),
+              body: (
+                <>
+                  {t("block.limits.body")}
+                  <DashList items={messageStrings(t, "block.limits.items")} />
+                </>
+              ),
+            },
+          ]}
+        />
       </div>
     </PageSection>
   );

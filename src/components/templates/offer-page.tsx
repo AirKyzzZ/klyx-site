@@ -8,23 +8,21 @@ import { JsonLd } from "@/components/json-ld";
 import { AgentLog } from "@/components/offer-blocks/agent-log";
 import { AuditDocument } from "@/components/offer-blocks/audit-document";
 import { AutomationUseCases } from "@/components/offer-blocks/automation-use-cases";
-import { ContentHeroShowcase } from "@/components/offer-blocks/content/content-hero-showcase";
 import { ContentReview } from "@/components/offer-blocks/content-review";
 import { FdeDefinition } from "@/components/offer-blocks/fde-definition";
 import { GeoVisibility } from "@/components/offer-blocks/geo-visibility";
 import { IdentityTrust } from "@/components/offer-blocks/identity-trust";
 import { LighthouseBlock } from "@/components/offer-blocks/lighthouse-block";
-import { BeforeAfterCards } from "@/components/sections/before-after-cards";
-import { Cta } from "@/components/sections/cta";
 import { Faq } from "@/components/sections/faq";
+import { OfferArtHero } from "@/components/sections/offer-art-hero";
+import { ProcessShowcase } from "@/components/sections/process-showcase";
 import {
-  OfferPageHero,
-  OfferPriceCard,
-} from "@/components/sections/offer-page-hero";
+  OfferArtCta,
+  ProblemComparison,
+} from "@/components/sections/offer-sections";
 import { TermsCard, TierCards } from "@/components/sections/tier-cards";
 import { CaseRow } from "@/components/ui-kit/case-row";
 import { FaqList } from "@/components/ui-kit/faq-list";
-import { MethodSteps } from "@/components/ui-kit/method-steps";
 import { PageSection } from "@/components/ui-kit/page-section";
 import { SectionHeader } from "@/components/ui-kit/section-header";
 import { ToolsStrip } from "@/components/ui-kit/tools-strip";
@@ -171,15 +169,7 @@ export async function OfferPage({
         };
       });
 
-  const priceCard = (
-    <OfferPriceCard
-      label={anchor.priceLabel ?? ""}
-      price={anchor.price}
-      unit={anchor.unit}
-      duration={t("hero.duration")}
-      note={t("hero.note", prices)}
-    />
-  );
+  const steps = messageList(t, "process.steps", ["title", "body"]);
 
   return (
     <>
@@ -193,38 +183,43 @@ export async function OfferPage({
         })}
       />
 
-      <OfferPageHero
+      <OfferArtHero
         title={t("hero.title")}
         subtitle={t("hero.subtitle", prices)}
+        image={config.art.statue}
+        priceLabel={anchor.priceLabel}
+        price={anchor.price}
+        unit={anchor.unit}
+        duration={t("hero.duration")}
+        note={t("hero.note", prices)}
         actions={
           <>
-            <ActionButton action="book" size="xl" trackLocation="offer_page">
+            <ActionButton
+              action="book"
+              variant="inverse"
+              size="xl"
+              trackLocation="offer_page"
+            >
               {page("actions.book")}
             </ActionButton>
             <ActionButton
               action="quote"
-              variant="outline"
+              variant="ghost"
               size="xl"
               trackLocation="offer_page"
+              className="border border-[#fbfaf8]/70 text-[#fbfaf8] hover:bg-[#fbfaf8]/12 hover:text-[#fbfaf8]"
             >
               {page("actions.quote")}
             </ActionButton>
           </>
         }
-        wideAside={config.key === "content"}
-        aside={
-          config.key === "content" ? (
-            <ContentHeroShowcase locale={locale} priceCard={priceCard} />
-          ) : (
-            priceCard
-          )
-        }
       />
 
       <PageSection id="probleme">
-        <SectionHeader title={t("problem.title")} intro={t("problem.intro")} />
-        <BeforeAfterCards
-          className="mt-12"
+        <ProblemComparison
+          eyebrow={page("eyebrows.problem")}
+          title={t("problem.title")}
+          intro={t("problem.intro")}
           items={problems}
           labels={{
             before: page("problem.before"),
@@ -235,6 +230,7 @@ export async function OfferPage({
 
       <PageSection id="offre">
         <SectionHeader
+          eyebrow={page("eyebrows.offers")}
           title={t("deliverables.title")}
           intro={t("deliverables.intro")}
         />
@@ -268,13 +264,17 @@ export async function OfferPage({
         <p className="text-text-3 mt-5 text-sm">{offersT("vatNote")}</p>
       </PageSection>
 
-      <PageSection id="methode">
-        <SectionHeader title={t("process.title")} intro={t("process.intro")} />
-        <MethodSteps
-          className="mt-12"
-          steps={messageList(t, "process.steps", ["title", "body"])}
-        />
-      </PageSection>
+      <ProcessShowcase
+        id="methode"
+        eyebrow={page("eyebrows.process")}
+        title={t("process.title")}
+        intro={t("process.intro")}
+        steps={steps}
+        image={config.art.detail}
+        stepOf={steps.map((_, i) =>
+          page("stepOf", { n: i + 1, total: steps.length }),
+        )}
+      />
 
       <Block locale={locale} />
 
@@ -292,7 +292,11 @@ export async function OfferPage({
 
       {cases.length > 0 && (
         <PageSection id="realisations">
-          <SectionHeader title={t("proof.title")} intro={t("proof.intro")}>
+          <SectionHeader
+            eyebrow={page("eyebrows.cases")}
+            title={t("proof.title")}
+            intro={t("proof.intro")}
+          >
             <Link href="/realisations" className={`${LINK_CLASS} w-fit`}>
               {t("proof.link")}
             </Link>
@@ -314,6 +318,7 @@ export async function OfferPage({
 
       <PageSection id="prix">
         <SectionHeader
+          eyebrow={page("eyebrows.pricing")}
           title={t("pricing.title")}
           intro={t("pricing.body", prices)}
         >
@@ -404,11 +409,27 @@ export async function OfferPage({
         openFirst
       />
 
-      <Cta
+      <OfferArtCta
+        eyebrow={page("eyebrows.cta")}
+        image={config.art.statue}
         title={t("cta.title")}
         body={t("cta.body")}
-        primary={{ action: config.cta[0], label: t("cta.ctaPrimary") }}
-        secondary={{ action: config.cta[1], label: t("cta.ctaSecondary") }}
+        actions={config.cta.map((action, i) => (
+          <ActionButton
+            key={action}
+            action={action}
+            variant={i === 0 ? "inverse" : "ghost"}
+            size="xl"
+            trackLocation="offer_page_cta"
+            className={
+              i === 0
+                ? undefined
+                : "border border-[#fbfaf8]/70 text-[#fbfaf8] hover:bg-[#fbfaf8]/12 hover:text-[#fbfaf8]"
+            }
+          >
+            {t(i === 0 ? "cta.ctaPrimary" : "cta.ctaSecondary")}
+          </ActionButton>
+        ))}
       />
     </>
   );
