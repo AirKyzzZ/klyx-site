@@ -65,11 +65,23 @@ describe("gtag runtime", () => {
       ],
       ["consent", "update", { analytics_storage: "granted" }],
     ]);
+  });
+
+  it("leaves the first page view to gtag.js and sends the next ones", async () => {
+    const { grantGtag, track } = await freshRuntime();
+    const pageViews = () =>
+      dataLayer().filter(([, name]) => name === "page_view");
+
+    grantGtag(ID);
+    expect(pageViews()).toEqual([]);
     expect(dataLayer()).toContainEqual([
-      "event",
-      "page_view",
-      expect.objectContaining({ page_location: "http://localhost:3000/" }),
+      "config",
+      ID,
+      expect.not.objectContaining({ send_page_view: false }),
     ]);
+
+    track("$pageview");
+    expect(pageViews()).toHaveLength(1);
   });
 
   it("forwards track() while granted and stops once revoked", async () => {
@@ -81,10 +93,7 @@ describe("gtag runtime", () => {
     track("cta_quote_click", { location: "hero" });
 
     const events = dataLayer().filter(([command]) => command === "event");
-    expect(events.map(([, name]) => name)).toEqual([
-      "page_view",
-      "cta_book_call_click",
-    ]);
+    expect(events.map(([, name]) => name)).toEqual(["cta_book_call_click"]);
     expect(Reflect.get(window, `ga-disable-${ID}`)).toBe(true);
     expect(dataLayer().at(-1)).toEqual([
       "consent",

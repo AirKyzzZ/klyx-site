@@ -61,7 +61,6 @@ function install(id: string) {
   window.gtag("consent", "update", { analytics_storage: "granted" });
   window.gtag("js", new Date());
   window.gtag("config", id, {
-    send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
@@ -81,7 +80,6 @@ export function grantGtag(id: string) {
   loadedId = id;
   install(id);
   connectGtag(gtagClient);
-  gtagClient.capture("$pageview");
 }
 
 export function revokeGtag(id: string) {
