@@ -264,13 +264,7 @@ test.describe("with a GA4 measurement id", () => {
       "update",
       { analytics_storage: "granted" },
     ]);
-    expect(layer).toContainEqual([
-      "event",
-      "page_view",
-      expect.objectContaining({
-        page_location: expect.stringMatching(/\/en$/),
-      }),
-    ]);
+    expect(layer.filter(([, name]) => name === "page_view")).toEqual([]);
 
     await page
       .getByRole("link", { name: "Pricing", exact: true })
