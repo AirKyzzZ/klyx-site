@@ -52,7 +52,12 @@ import {
   PIPELINE_STEPS,
 } from "@/lib/offer-block-data";
 import { type OfferPageConfig, offerPages } from "@/lib/offer-pages";
-import { OFFER_POST_SLUGS, PRICING_POST_SLUG } from "@/lib/related-content";
+import {
+  OFFER_POST_SLUGS,
+  otherCases,
+  PRICING_POST_SLUG,
+  RELATED_OFFERS,
+} from "@/lib/related-content";
 import {
   formatPrice,
   getOfferPrice,
@@ -630,6 +635,9 @@ async function offerPageMarkdown(
       ? studies.filter((study) => study.slug === slug)
       : [],
   );
+  const moreCases = otherCases(config.key).flatMap((slug) =>
+    studies.filter((study) => study.slug === slug),
+  );
   const post = (await getPosts(locale)).find(
     (item) => item.slug === OFFER_POST_SLUGS[config.key],
   );
@@ -715,6 +723,20 @@ async function offerPageMarkdown(
         post.title,
         absoluteUrl(locale, "/blog/[slug]", { slug: post.slug }),
       )}`,
+    `${page("relatedOffers")} ${RELATED_OFFERS[config.key]
+      .map((key) =>
+        link(nav(key), absoluteUrl(locale, offerPages[key].pathname)),
+      )
+      .join(", ")}`,
+    moreCases.length > 0 &&
+      `${page("moreCases")} ${moreCases
+        .map((study) =>
+          link(
+            study.name,
+            absoluteUrl(locale, "/realisations/[slug]", { slug: study.slug }),
+          ),
+        )
+        .join(", ")}`,
     config.local === "link" &&
       `${page("bordeaux")} ${link(
         page("bordeauxLink"),

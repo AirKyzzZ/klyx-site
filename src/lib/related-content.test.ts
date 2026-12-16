@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import { LOCAL_CASES } from "./bordeaux-page";
 import { getCaseStudies, getPosts } from "./content";
+import { offerPages } from "./offer-pages";
 import {
   caseServices,
   followingItems,
   OFFER_POST_SLUGS,
+  otherCases,
+  RELATED_OFFERS,
 } from "./related-content";
 
 const items = ["a", "b", "c", "d"].map((slug) => ({ slug }));
@@ -35,6 +38,35 @@ describe("OFFER_POST_SLUGS", () => {
       );
     },
   );
+});
+
+describe("RELATED_OFFERS", () => {
+  it("never links an offer to itself", () => {
+    for (const [key, related] of Object.entries(RELATED_OFFERS)) {
+      expect(related, key).not.toContain(key);
+    }
+  });
+});
+
+describe("otherCases", () => {
+  it.each(["fr", "en"] as const)(
+    "links every listed %s case from at least one offer page",
+    async (locale) => {
+      const linked = Object.values(offerPages).flatMap((config) => [
+        ...config.proofSlugs,
+        ...otherCases(config.key),
+      ]);
+      expect(linked).toEqual(
+        expect.arrayContaining(slugs(await getCaseStudies(locale))),
+      );
+    },
+  );
+
+  it("never repeats a case the page already features", () => {
+    for (const { key, proofSlugs } of Object.values(offerPages)) {
+      expect(otherCases(key).filter((s) => proofSlugs.includes(s))).toEqual([]);
+    }
+  });
 });
 
 describe("caseServices", () => {

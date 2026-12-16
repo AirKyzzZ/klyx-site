@@ -11,6 +11,17 @@ export const OFFER_POST_SLUGS: Partial<Record<OfferPageKey, string>> = {
   geo: "etre-cite-par-chatgpt-perplexity",
 };
 
+export const RELATED_OFFERS: Record<OfferPageKey, OfferPageKey[]> = {
+  sites: ["geo", "content"],
+  agents: ["automation", "audit"],
+  fde: ["agents", "identity"],
+  audit: ["automation", "agents"],
+  automation: ["agents", "audit"],
+  geo: ["content", "sites"],
+  content: ["geo", "automation"],
+  identity: ["fde", "agents"],
+};
+
 const UNFEATURED_CASE_SERVICES: Partial<Record<string, OfferPageKey[]>> = {
   "2060-io": ["fde", "agents"],
   cronolyss: ["fde"],
@@ -29,6 +40,12 @@ export function caseServices(slug: string): OfferPageKey[] {
     offerPages[key].proofSlugs.includes(slug),
   );
   return [...new Set([...featured, ...(UNFEATURED_CASE_SERVICES[slug] ?? [])])];
+}
+
+export function otherCases(key: OfferPageKey): string[] {
+  return Object.entries(UNFEATURED_CASE_SERVICES)
+    .filter(([, services]) => services?.includes(key))
+    .map(([slug]) => slug);
 }
 
 export function followingItems<T extends { slug: string }>(

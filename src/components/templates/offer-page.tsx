@@ -45,7 +45,13 @@ import {
   getPriceValues,
   type OfferId,
 } from "@/lib/offers";
-import { caseServices, OFFER_POST_SLUGS } from "@/lib/related-content";
+import { offerPages } from "@/lib/offer-pages";
+import {
+  caseServices,
+  OFFER_POST_SLUGS,
+  otherCases,
+  RELATED_OFFERS,
+} from "@/lib/related-content";
 import { sectorPages } from "@/lib/sector-pages";
 import { buildMetadata } from "@/lib/seo";
 import { DEPLOYED_TECH } from "@/lib/tools";
@@ -143,6 +149,9 @@ export async function OfferPage({
     caseServices(slug).includes(config.key)
       ? studies.filter((study) => study.slug === slug)
       : [],
+  );
+  const moreCases = otherCases(config.key).flatMap((slug) =>
+    studies.filter((study) => study.slug === slug),
   );
   const anchor = offerPriceParts(config.anchor, locale, page, offersT);
   const Block = BLOCKS[config.block];
@@ -340,6 +349,36 @@ export async function OfferPage({
                 >
                   {relatedPost.title}
                 </Link>
+              </li>
+            )}
+            <li>
+              {page("relatedOffers")}{" "}
+              {RELATED_OFFERS[config.key].map((key, i) => (
+                <Fragment key={key}>
+                  {i > 0 && ", "}
+                  <Link href={offerPages[key].pathname} className={LINK_CLASS}>
+                    {nav(key)}
+                  </Link>
+                </Fragment>
+              ))}
+            </li>
+            {moreCases.length > 0 && (
+              <li>
+                {page("moreCases")}{" "}
+                {moreCases.map((study, i) => (
+                  <Fragment key={study.slug}>
+                    {i > 0 && ", "}
+                    <Link
+                      href={{
+                        pathname: "/realisations/[slug]",
+                        params: { slug: study.slug },
+                      }}
+                      className={LINK_CLASS}
+                    >
+                      {study.name}
+                    </Link>
+                  </Fragment>
+                ))}
               </li>
             )}
             {config.local === "link" && (
